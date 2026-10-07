@@ -229,6 +229,27 @@
     .photo-credit { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 6px 9px; color: white; background: linear-gradient(transparent, rgba(12,24,31,.78)); font-size: 9px; line-height: 1.35; }
     .photo-credit a { color: white; text-decoration: none; }
     .photo-credit a:hover { text-decoration: underline; }
+    .learn-screen { position: relative; height: 100%; min-height: 100%; padding: 0 !important; overflow: hidden; background: #111820; }
+    .learning-top { position: absolute; z-index: 7; top: 0; left: 0; right: 0; padding: 13px 10px 15px; background: linear-gradient(rgba(9,18,24,.58), transparent); }
+    .learning-top .topic-name { display: none; }
+    .learning-top .count { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+    .learning-top .icon-button { width: 42px; height: 42px; color: white; background: rgba(16,25,32,.34); backdrop-filter: blur(8px); }
+    .learn-screen > .progress-track { position: absolute; z-index: 7; top: 59px; left: 18px; width: calc(100% - 36px); height: 2px; margin: 0; background: rgba(255,255,255,.35); }
+    .learn-screen .progress-value { background: white; }
+    .learning-card { position: absolute; inset: 0; height: 100%; }
+    .sign-scene { position: absolute; inset: 0; height: auto; border-radius: 0; box-shadow: none; background: #20282d; }
+    .sign-scene::before { z-index: 1; background: linear-gradient(to bottom, rgba(8,14,18,.22), transparent 28%, transparent 55%, rgba(8,14,18,.72)); }
+    .sign-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .scene-food .sign-photo, .scene-shop .sign-photo, .scene-life .sign-photo { object-position: 38% center; }
+    .scene-move .sign-photo { object-position: center 48%; }
+    .photo-credit { bottom: 63px; padding: 5px 9px; text-align: right; font-size: 8px; background: none; opacity: .86; }
+    .korean-word { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 171px; margin: 0; color: white; font-size: 40px; letter-spacing: -.06em; text-shadow: 0 2px 12px rgba(0,0,0,.58); }
+    .show-meaning { position: absolute; z-index: 4; left: 20px; bottom: 91px; width: calc(100% - 40px); min-height: 48px; margin: 0; border: 1px solid rgba(255,255,255,.7); background: rgba(18,31,39,.72); backdrop-filter: blur(10px); }
+    .meaning-panel { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: 145px; max-height: 40%; overflow-y: auto; margin: 0; padding: 13px 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 30px rgba(0,0,0,.22); }
+    .learning-actions { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 16px var(--safe-bottom); margin: 0; background: linear-gradient(transparent, rgba(8,14,18,.82) 32%); }
+    .swipe-hint { display: none; }
+    .answer { min-height: 46px; }
+    .learn-screen > [data-action="report"] { position: absolute !important; z-index: 7; top: 67px; right: 12px; margin: 0 !important; color: white; background: rgba(16,25,32,.3); }
   </style>
 </head>
 <body>
@@ -275,11 +296,11 @@
       { id: 'food-2', topic: 'food', sign: '영업 중', roman: 'YEONGEOP JUNG', meaning: 'Open', context: 'The café or restaurant is open for customers right now.', scene: 'food', sub: 'OPEN' },
       { id: 'food-3', topic: 'food', sign: '주문 마감', roman: 'JUMUN MAGAM', meaning: 'Orders closed', context: 'The shop is no longer taking new orders today.', scene: 'food', sub: 'LAST ORDER' },
       { id: 'food-4', topic: 'food', sign: '셀프 바', roman: 'SELF BAREU', meaning: 'Self-service station', context: 'You can pick up water, napkins, or side dishes yourself here.', scene: 'food', sub: 'SELF SERVICE' },
-      { id: 'move-1', topic: 'move', sign: '출구', roman: 'CHULGU', meaning: 'Exit', context: 'Follow this sign to leave a station or building.', scene: 'move', sub: 'EXIT' },
+      { id: 'move-1', topic: 'move', sign: '출입구', roman: 'CHULIPGU', meaning: 'Entrance / exit', context: 'This sign marks a way in or out of a station.', scene: 'move', sub: 'EXIT' },
       { id: 'move-2', topic: 'move', sign: '환승', roman: 'HWANSEUNG', meaning: 'Transfer', context: 'Change to another subway line or bus here.', scene: 'move', sub: 'TRANSFER' },
       { id: 'move-3', topic: 'move', sign: '승강장', roman: 'SEUNGGANGJANG', meaning: 'Platform', context: 'The place where you wait to board a train.', scene: 'move', sub: 'PLATFORM' },
       { id: 'move-4', topic: 'move', sign: '우측 통행', roman: 'UCHEUK TONGHAENG', meaning: 'Keep right', context: 'Walk or stand on the right side to keep the way clear.', scene: 'move', sub: 'KEEP RIGHT' },
-      { id: 'shop-1', topic: 'shop', sign: '시착 가능', roman: 'SICHAG GANEUNG', meaning: 'Try-on available', context: 'You may try this item on before buying it.', scene: 'shop', sub: 'TRY ON' },
+      { id: 'shop-1', topic: 'shop', sign: '환전', roman: 'HWANJEON', meaning: 'Currency exchange', context: 'This shop exchanges one currency for another.', scene: 'shop', sub: 'TRY ON' },
       { id: 'shop-2', topic: 'shop', sign: '계산대', roman: 'GYESANDAE', meaning: 'Checkout counter', context: 'Pay for your items at this counter.', scene: 'shop', sub: 'CHECKOUT' },
       { id: 'shop-3', topic: 'shop', sign: '할인', roman: 'HALIN', meaning: 'Sale / discount', context: 'The price has been reduced for a limited time.', scene: 'shop', sub: 'SALE' },
       { id: 'shop-4', topic: 'shop', sign: '교환·환불', roman: 'GYOHWAN · HWANBUL', meaning: 'Exchange · refund', context: 'Information about changing or returning a purchase.', scene: 'shop', sub: 'EXCHANGE' },
@@ -499,7 +520,7 @@
           <div class="progress-track" aria-label="Session progress"><div class="progress-value" style="width:${progress}%"></div></div>
           <article class="learning-card ${session.revealed ? 'revealed' : ''}" id="learningCard" aria-label="Learning card for ${escapeHTML(card.sign)}">
             ${scene(card)}
-            <span class="category-tag">${escapeHTML(item.name)}</span>
+            
             <h1 class="korean-word">${escapeHTML(card.sign)}</h1>
             ${session.revealed ? `
               <section class="meaning-panel" aria-label="Meaning revealed">
@@ -508,16 +529,16 @@
                 <p class="context">${escapeHTML(card.context)}</p>
                 <button class="listen" data-action="listen" aria-label="Listen to the pronunciation of ${escapeHTML(card.sign)}">${icon('play')} <span>Listen to pronunciation</span></button>
               </section>` : `
-              <p class="prompt" lang="ko">뜻을 떠올려 보세요.</p>
+              
               <button class="primary show-meaning" data-action="reveal">뜻 확인하기 ${icon('arrowRight')}</button>
-              <p class="learning-help">뜻을 떠올린 뒤 확인해 보세요.</p>`}
+              `}
           </article>
           ${session.revealed ? `
             <div class="learning-actions">
-              <p class="swipe-hint">Swipe left to review · Swipe right if you know it</p>
+              <p class="swipe-hint">← 다시 보기 · 기억나요 →</p>
               <div class="answer-row">
-                <button class="answer review" data-answer="review">${icon('arrowLeft')} Review again</button>
-                <button class="answer know" data-answer="know">I know this ${icon('check')}</button>
+                <button class="answer review" data-answer="review">${icon('arrowLeft')} 다시 보기</button>
+                <button class="answer know" data-answer="know">알겠어요 ${icon('check')}</button>
               </div>
             </div>` : ''}
           <button class="icon-button" style="margin:8px auto 0;display:grid" data-action="report" aria-label="Report a problem with this card">${icon('flag')}</button>
