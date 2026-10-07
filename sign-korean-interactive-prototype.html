@@ -624,24 +624,30 @@
       const card = document.getElementById('learningCard');
       const session = state.currentSession;
       if (!card || !session || !session.revealed) return;
-      let startX = 0; let currentX = 0; let active = false;
-      card.addEventListener('pointerdown', event => { active = true; startX = event.clientX; currentX = startX; card.setPointerCapture(event.pointerId); });
+      let startX = 0; let currentX = 0; let active = false; let pointerId = null;
+      card.addEventListener('pointerdown', event => {
+        if (active || event.button !== 0 || event.target.closest('button, a, input, select, textarea, [data-no-swipe]')) return;
+        active = true; pointerId = event.pointerId; startX = event.clientX; currentX = startX;
+        card.setPointerCapture(pointerId);
+      });
       card.addEventListener('pointermove', event => {
-        if (!active) return;
+        if (!active || event.pointerId !== pointerId) return;
         currentX = event.clientX;
         const delta = currentX - startX;
         card.style.transform = `translateX(${delta}px) rotate(${Math.max(-5, Math.min(5, delta / 50))}deg)`;
       });
-      const end = () => {
-        if (!active) return;
+      const end = (event, cancelled = false) => {
+        if (!active || (event && event.pointerId !== pointerId)) return;
         active = false;
+        pointerId = null;
         const delta = currentX - startX;
         card.style.transform = '';
+        if (cancelled) return;
         if (Math.abs(delta) > 82) answer(delta > 0 ? 'know' : 'review');
         else if (Math.abs(delta) > 8) showToast('Swipe a little further to choose');
       };
-      card.addEventListener('pointerup', end);
-      card.addEventListener('pointercancel', end);
+      card.addEventListener('pointerup', event => end(event));
+      card.addEventListener('pointercancel', event => end(event, true));
     }
 
     function render() {
