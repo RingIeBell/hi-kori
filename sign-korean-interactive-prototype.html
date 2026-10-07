@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign Korean — Interactive prototype</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --navy-2: #254b6e;
+      --teal: #1e908f;
+      --teal-dark: #107574;
+      --lime: #cbe886;
+      --paper: #f6f7f8;
+      --surface: #ffffff;
+      --ink: #1f2a37;
+      --muted: #65727e;
+      --line: #dde3e7;
+      --soft-teal: #e7f5f4;
+      --soft-yellow: #fff8dc;
+      --shadow: 0 16px 42px rgba(19, 41, 61, .13);
+      --safe-bottom: max(18px, env(safe-area-inset-bottom));
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e5ecef;
+      color: var(--ink);
+    }
+    button { font: inherit; }
+    button, .topic-card { -webkit-tap-highlight-color: transparent; }
+    .prototype-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(390px, 430px) minmax(240px, 1fr);
+      gap: 48px;
+      align-items: center;
+      padding: 28px;
+    }
+    .desk-copy { color: var(--navy); max-width: 280px; }
+    .desk-copy.left { justify-self: end; }
+    .desk-copy.right { justify-self: start; }
+    .desk-copy .eyebrow { color: var(--teal-dark); }
+    .desk-copy h1 { font-size: 28px; line-height: 1.12; margin: 12px 0; letter-spacing: -.04em; }
+    .desk-copy p { color: #586875; line-height: 1.55; font-size: 14px; }
+    .design-note { border-top: 1px solid rgba(22, 50, 79, .18); margin-top: 22px; padding-top: 16px; }
+    .design-note strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .phone {
+      width: 390px;
+      height: 844px;
+      max-height: calc(100vh - 56px);
+      min-height: 630px;
+      overflow: hidden;
+      position: relative;
+      background: var(--paper);
+      border: 8px solid #152433;
+      border-radius: 46px;
+      box-shadow: 0 32px 70px rgba(19, 41, 61, .24), inset 0 0 0 1px rgba(255,255,255,.18);
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      z-index: 20;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 25px;
+      border-radius: 0 0 15px 15px;
+      background: #152433;
+    }
+    #app { height: 100%; overflow: hidden; }
+    .screen { min-height: 100%; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 42px 20px var(--safe-bottom); }
+    .screen::-webkit-scrollbar { width: 0; }
+    .topbar { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-size: 18px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; color: white; background: var(--teal); border-radius: 9px 9px 9px 2px; transform: rotate(-4deg); }
+    .brand-mark span { transform: rotate(4deg); font-weight: 900; font-size: 13px; }
+    .icon-button { width: 48px; height: 48px; display: inline-grid; place-items: center; border: 0; border-radius: 50%; color: var(--navy); background: transparent; cursor: pointer; }
+    .icon-button:hover { background: #eaf0f2; }
+    .icon { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .eyebrow { margin: 0; color: var(--teal-dark); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .page-title { margin: 22px 0 6px; font-size: 28px; letter-spacing: -.055em; line-height: 1.06; color: var(--navy); }
+    .page-subtitle { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; background: var(--soft-teal); color: var(--teal-dark); border-radius: 100px; font-size: 11px; font-weight: 750; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+    .quick-card { margin-top: 20px; padding: 17px; color: white; border: 0; border-radius: 20px; background: var(--navy); box-shadow: 0 10px 20px rgba(22,50,79,.18); text-align: left; width: 100%; cursor: pointer; overflow: hidden; position: relative; }
+    .quick-card::after { content: "5"; position: absolute; font-size: 108px; font-weight: 800; color: rgba(203,232,134,.15); line-height: 1; right: 13px; bottom: -21px; }
+    .quick-card:hover { background: #1e405f; }
+    .quick-card > * { position: relative; z-index: 1; }
+    .quick-label { font-size: 11px; opacity: .76; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .quick-title { margin: 8px 0 2px; font-weight: 760; font-size: 19px; letter-spacing: -.035em; }
+    .quick-caption { margin: 0; font-size: 12px; color: rgba(255,255,255,.76); }
+    .quick-arrow { position: absolute; right: 16px; top: 20px; color: var(--lime); }
+    .section-head { margin: 25px 0 11px; display: flex; align-items: center; justify-content: space-between; }
+    .section-head h2 { font-size: 14px; color: var(--navy); letter-spacing: -.02em; margin: 0; }
+    .section-head span { font-size: 11px; color: var(--muted); }
+    .continue-card { width: 100%; border: 1px solid #bee1df; border-radius: 16px; background: var(--soft-teal); padding: 13px 14px; display: flex; text-align: left; align-items: center; gap: 12px; cursor: pointer; color: var(--navy); }
+    .continue-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--teal); color: white; flex: 0 0 auto; }
+    .continue-card strong { font-size: 13px; display: block; }
+    .continue-card small { color: #4e6d70; font-size: 11px; display: block; margin-top: 3px; }
+    .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .topic-card { min-height: 146px; text-align: left; cursor: pointer; position: relative; overflow: hidden; padding: 15px; border: 1px solid var(--line); background: var(--surface); border-radius: 19px; color: var(--navy); transition: transform .16s ease, box-shadow .16s ease; }
+    .topic-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(19,41,61,.09); }
+    .topic-symbol { width: 40px; height: 40px; margin-bottom: 18px; border-radius: 13px; display: grid; place-items: center; font-size: 20px; }
+    .food .topic-symbol { background: #fff0dd; } .move .topic-symbol { background: #e4f3ff; } .shop .topic-symbol { background: #f1eafa; } .life .topic-symbol { background: #e6f4ec; }
+    .topic-card strong { display: block; letter-spacing: -.025em; font-size: 14px; }
+    .topic-card small { color: var(--muted); display: block; font-size: 11px; margin-top: 4px; }
+    .topic-card .topic-state { position: absolute; bottom: 13px; left: 14px; color: var(--teal-dark); font-weight: 750; font-size: 10px; }
+    .topic-card .download-cue { position: absolute; right: 12px; bottom: 10px; padding: 6px; color: var(--teal-dark); border-radius: 9px; background: var(--soft-teal); }
+    .home-footnote { margin: 17px 2px 0; text-align: center; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .progress-track { height: 4px; width: 100%; border-radius: 99px; background: #dce5e6; overflow: hidden; margin: 12px 0 17px; }
+    .progress-value { height: 100%; border-radius: 99px; background: var(--teal); transition: width .25s ease; }
+    .learning-top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; min-height: 48px; }
+    .learning-top .topic-name { text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--navy); font-size: 13px; font-weight: 760; }
+    .count { justify-self: end; color: var(--muted); font-size: 12px; font-weight: 750; }
+    .learning-card { touch-action: pan-y; user-select: none; position: relative; }
+    .sign-scene { height: 238px; border-radius: 22px; overflow: hidden; position: relative; background: linear-gradient(170deg, #a8d6de 0 47%, #ddc9ae 47% 52%, #695f58 52%); box-shadow: 0 12px 24px rgba(19,41,61,.13); }
+    .sign-scene::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(255,255,255,.32), transparent 32%, rgba(9,30,42,.15)); }
+    .scene-building { position: absolute; left: 17px; right: 17px; bottom: 0; height: 132px; border-radius: 11px 11px 0 0; background: #e8e4db; box-shadow: inset 0 -18px #c6b9a8; }
+    .scene-awning { position: absolute; left: 13px; right: 13px; bottom: 110px; height: 28px; border-radius: 7px 7px 0 0; background: repeating-linear-gradient(105deg, #ef744d 0 16px, #fff6e9 16px 32px); }
+    .scene-window { position: absolute; bottom: 14px; left: 35px; right: 35px; height: 78px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #654d3e 0 8px, #8c6b53 8px 11px, #a8815d 11px 48%, #8c6b53 48% 51%, #7b5a47 51%); box-shadow: inset 0 0 0 5px #5d4738; opacity: .86; }
+    .scene-sign { position: absolute; left: 50%; top: 51px; transform: translateX(-50%) rotate(-1deg); min-width: 215px; padding: 16px 22px 14px; text-align: center; border: 5px solid #f0c84f; border-radius: 10px; background: #1c4a5b; box-shadow: 0 9px 0 rgba(31,42,55,.22), 0 13px 20px rgba(31,42,55,.25); color: #fff5c7; text-shadow: 0 1px 0 rgba(0,0,0,.18); font-family: "Malgun Gothic", system-ui, sans-serif; font-weight: 800; letter-spacing: -.06em; font-size: 34px; z-index: 2; }
+    .scene-sign::after { content: attr(data-sub); display: block; color: #9edbd3; font-size: 10px; letter-spacing: .12em; margin-top: 3px; font-family: inherit; }
+    .scene-food { background: linear-gradient(170deg, #c4e3e2 0 47%, #e7c9a7 47% 52%, #66615d 52%); }
+    .scene-food .scene-sign { background: #9f3934; border-color: #f6d797; color: #fff5dc; }
+    .scene-move { background: linear-gradient(170deg, #b7d8ef 0 50%, #929a9d 50%); }
+    .scene-move .scene-building { height: 102px; background: #6c747a; box-shadow: inset 0 -10px #566167; }
+    .scene-move .scene-awning { bottom: 78px; background: #284b74; }
+    .scene-move .scene-window { bottom: 0; height: 74px; background: repeating-linear-gradient(90deg, #bbd2d8 0 23px, #66717a 23px 28px); box-shadow: none; left: 25px; right: 25px; }
+    .scene-move .scene-sign { top: 46px; background: #145f96; border-color: #f7f7ef; color: white; border-radius: 50px; min-width: 174px; }
+    .scene-shop { background: linear-gradient(170deg, #dfcfe3 0 47%, #b6a8a1 47% 52%, #5d5d64 52%); }
+    .scene-shop .scene-sign { background: #593d75; border-color: #e1b9ec; color: #fff0ff; transform: translateX(-50%) rotate(1.3deg); }
+    .scene-life { background: linear-gradient(170deg, #b9ddce 0 47%, #d7cdb6 47% 52%, #646b64 52%); }
+    .scene-life .scene-sign { background: #20705d; border-color: #fff5c8; color: #fbffe9; }
+    .scene-lamp { position: absolute; width: 7px; height: 77px; left: 28px; bottom: 116px; background: #46595e; border-radius: 99px; }
+    .scene-lamp::before { content: ""; position: absolute; width: 21px; height: 13px; left: -7px; top: -3px; border-radius: 9px 9px 5px 5px; background: #ffe490; box-shadow: 0 0 14px #ffe490; }
+    .scene-tree { position: absolute; width: 57px; height: 88px; right: 17px; bottom: 68px; background: radial-gradient(ellipse at 45% 21%, #7ab687 0 28%, transparent 29%), radial-gradient(ellipse at 31% 45%, #5a9d70 0 32%, transparent 33%), radial-gradient(ellipse at 74% 52%, #568b66 0 31%, transparent 32%); }
+    .scene-tree::after { content: ""; position: absolute; height: 38px; width: 8px; bottom: -10px; left: 26px; background: #695841; }
+    .category-tag { margin-top: 18px; display: inline-flex; padding: 5px 8px; border-radius: 8px; background: var(--soft-teal); color: var(--teal-dark); font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+    .korean-word { margin: 7px 0 2px; color: var(--navy); font-family: "Malgun Gothic", system-ui, sans-serif; font-size: 32px; letter-spacing: -.07em; line-height: 1.15; }
+    .prompt { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .primary { width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: var(--navy); color: white; font-weight: 750; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .primary:hover { background: var(--navy-2); }
+    .show-meaning { margin-top: 21px; }
+    .learning-help { text-align: center; margin: 13px 0 0; font-size: 11px; color: var(--muted); }
+    .meaning-panel { margin-top: 14px; padding: 15px 16px; border: 1px solid #cbe8e6; border-radius: 17px; background: white; animation: reveal .18s ease-out both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .meaning-label { color: var(--teal-dark); font-size: 10px; letter-spacing: .1em; font-weight: 800; text-transform: uppercase; }
+    .meaning { margin: 4px 0 5px; font-size: 22px; font-weight: 760; letter-spacing: -.04em; color: var(--navy); line-height: 1.15; }
+    .context { margin: 0; color: var(--muted); line-height: 1.43; font-size: 13px; }
+    .listen { margin-top: 13px; min-height: 44px; width: 100%; border: 1px solid var(--line); border-radius: 11px; color: var(--navy); background: white; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 12px; font-weight: 720; cursor: pointer; }
+    .listen.playing { color: var(--teal-dark); border-color: #99d6d2; background: #f2fbfa; }
+    .learning-actions { position: sticky; bottom: calc(var(--safe-bottom) * -1); padding: 13px 0 var(--safe-bottom); margin-top: 8px; background: linear-gradient(to bottom, rgba(246,247,248,0), var(--paper) 23%); }
+    .swipe-hint { text-align: center; color: var(--muted); font-size: 10.5px; margin: 0 0 9px; }
+    .answer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .answer { min-height: 52px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-weight: 750; font-size: 13px; }
+    .answer.review { color: #6d4b28; background: #fff8e7; border: 1px solid #efd899; }
+    .answer.know { color: white; background: var(--teal); border: 1px solid var(--teal); }
+    .answer.know:hover { background: var(--teal-dark); }
+    .flying-left { animation: flyLeft .22s ease-in forwards; }
+    .flying-right { animation: flyRight .22s ease-in forwards; }
+    @keyframes flyLeft { to { opacity: 0; transform: translateX(-125%) rotate(-5deg); } }
+    @keyframes flyRight { to { opacity: 0; transform: translateX(125%) rotate(5deg); } }
+    .toast { position: absolute; z-index: 35; left: 50%; bottom: 26px; transform: translate(-50%, 16px); opacity: 0; padding: 10px 13px; width: max-content; max-width: calc(100% - 38px); color: white; background: rgba(22,50,79,.94); box-shadow: 0 8px 22px rgba(19,41,61,.22); border-radius: 12px; font-size: 12px; transition: .18s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .summary { text-align: center; padding-top: 59px; }
+    .summary-check { width: 62px; height: 62px; margin: 0 auto; display: grid; place-items: center; border-radius: 23px; background: var(--lime); color: var(--navy); transform: rotate(-5deg); }
+    .summary h1 { margin: 20px 0 7px; color: var(--navy); font-size: 28px; letter-spacing: -.06em; }
+    .summary > p { max-width: 260px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .summary-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 28px 0 17px; text-align: left; }
+    .stat { border: 1px solid var(--line); border-radius: 17px; padding: 15px; background: white; }
+    .stat strong { display: block; color: var(--navy); font-size: 26px; letter-spacing: -.06em; }
+    .stat small { color: var(--muted); font-size: 11px; }
+    .summary-note { text-align: left; padding: 12px 14px; border-radius: 14px; color: #4f676c; background: var(--soft-teal); font-size: 12px; line-height: 1.4; }
+    .secondary { width: 100%; min-height: 52px; margin-top: 10px; border-radius: 14px; color: var(--navy); background: white; border: 1px solid #bfcdd2; font-weight: 750; cursor: pointer; }
+    .settings-list { margin-top: 22px; background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .setting-row { width: 100%; min-height: 64px; display: flex; gap: 12px; align-items: center; padding: 10px 13px; border: 0; border-bottom: 1px solid #edf0f1; background: white; text-align: left; cursor: pointer; color: var(--ink); }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-row:hover { background: #f9fbfb; }
+    .setting-icon { width: 37px; height: 37px; border-radius: 12px; display: grid; place-items: center; background: #eef4f5; color: var(--navy); flex: 0 0 auto; }
+    .setting-row strong { font-size: 13px; display: block; color: var(--navy); }
+    .setting-row small { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; }
+    .setting-trailing { margin-left: auto; color: var(--muted); font-size: 12px; }
+    .switch { width: 40px; height: 24px; border: 0; padding: 3px; border-radius: 99px; background: #c7d0d4; cursor: pointer; }
+    .switch span { display: block; width: 18px; height: 18px; border-radius: 50%; background: white; transition: transform .15s ease; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+    .switch.on { background: var(--teal); }
+    .switch.on span { transform: translateX(16px); }
+    .download-summary { margin-top: 22px; padding: 15px; background: var(--soft-teal); border-radius: 16px; }
+    .download-summary strong { display: block; color: var(--navy); font-size: 14px; }
+    .download-summary p { margin: 4px 0 0; color: #4f6c6f; font-size: 12px; line-height: 1.42; }
+    .pack-list { margin: 16px 0 0; display: grid; gap: 9px; }
+    .pack { background: white; border: 1px solid var(--line); min-height: 77px; padding: 11px 12px; display: flex; align-items: center; gap: 10px; border-radius: 16px; }
+    .pack .pack-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: #edf4f2; font-size: 18px; }
+    .pack strong { color: var(--navy); font-size: 12px; display: block; }
+    .pack small { color: var(--muted); display: block; font-size: 10.5px; margin-top: 3px; }
+    .pack-action { width: 42px; height: 42px; margin-left: auto; border: 0; cursor: pointer; border-radius: 12px; background: var(--soft-teal); color: var(--teal-dark); display: grid; place-items: center; }
+    .included { color: var(--teal-dark); font-size: 11px; font-weight: 800; margin-left: auto; }
+    .sheet-backdrop { position: absolute; inset: 0; z-index: 40; background: rgba(14,31,46,.38); animation: fade .15s ease both; }
+    @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+    .bottom-sheet { position: absolute; z-index: 41; left: 0; right: 0; bottom: 0; padding: 8px 20px var(--safe-bottom); border-radius: 25px 25px 0 0; background: white; box-shadow: 0 -14px 35px rgba(19,41,61,.15); animation: rise .22s ease-out both; }
+    @keyframes rise { from { transform: translateY(100%) } to { transform: translateY(0) } }
+    .grab { width: 36px; height: 4px; background: #d3dcdf; border-radius: 99px; margin: 3px auto 12px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sheet-head h2 { font-size: 18px; color: var(--navy); letter-spacing: -.04em; margin: 0; }
+    .sheet-card-ref { margin: 15px 0; padding: 10px 12px; background: #f2f6f7; border-radius: 12px; color: var(--navy); font-size: 13px; font-weight: 750; }
+    .radio-option { width: 100%; min-height: 44px; border: 0; border-radius: 11px; padding: 0 11px; background: white; display: flex; align-items: center; gap: 10px; text-align: left; color: var(--ink); cursor: pointer; }
+    .radio-option:hover { background: #f5f8f8; }
+    .radio { width: 18px; height: 18px; border: 1.5px solid #a7b5bb; border-radius: 50%; display: grid; place-items: center; }
+    .radio-option.selected .radio { border-color: var(--teal); }
+    .radio-option.selected .radio::after { content: ""; width: 8px; height: 8px; background: var(--teal); border-radius: 50%; }
+    .radio-option span:last-child { font-size: 13px; }
+    .download-modal { padding-bottom: 26px; }
+    .download-modal p { color: var(--muted); font-size: 13px; line-height: 1.42; }
+    .download-modal .primary { margin-top: 12px; }
+    @media (max-width: 930px) {
+      .prototype-shell { grid-template-columns: 1fr; padding: 0; gap: 0; }
+      .desk-copy { display: none; }
+      .phone { width: 100%; max-width: 430px; height: 100vh; max-height: none; min-height: 0; margin: 0 auto; border: 0; border-radius: 0; box-shadow: none; }
+      .phone::before { display: none; }
+      .screen { padding-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="prototype-shell">
+    <aside class="desk-copy left" aria-label="Prototype overview">
+      <p class="eyebrow">Interactive prototype</p>
+      <h1>Learn the Korean you see around you.</h1>
+      <p>A clickable mobile concept for visitors who can read Hangul but want to understand everyday signs in context.</p>
+      <div class="design-note">
+        <strong>Built for short travel moments</strong>
+        <p>Five-sign rounds, saved progress, and offline packs make it useful across a 3–4 hour visit without forcing a long session.</p>
+      </div>
+    </aside>
+
+    <section class="phone" aria-label="Sign Korean mobile app prototype">
+      <div id="app"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <aside class="desk-copy right" aria-label="Interaction guide">
+      <p class="eyebrow">Try it</p>
+      <h1>Tap through the learning loop.</h1>
+      <p>Open a topic or start a five-sign round. Reveal the meaning, then swipe the sign card or use the two answer buttons.</p>
+      <div class="design-note">
+        <strong>Free by design</strong>
+        <p>All 80 signs are free. Twelve essential signs are always on the device; the rest can be downloaded by topic.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const app = document.getElementById('app');
+    const toast = document.getElementById('toast');
+
+    const topics = [
+      { id: 'food', name: 'Food & cafés', icon: '☕', count: 24, size: '8 MB', theme: 'food', base: 3 },
+      { id: 'move', name: 'Getting around', icon: '↔', count: 20, size: '7 MB', theme: 'move', base: 3 },
+      { id: 'shop', name: 'Shopping', icon: '◇', count: 18, size: '6 MB', theme: 'shop', base: 3 },
+      { id: 'life', name: 'Daily life', icon: '⌂', count: 18, size: '6 MB', theme: 'life', base: 3 }
+    ];
+
+    const cards = [
+      { id: 'food-1', topic: 'food', sign: '포장 가능', roman: 'POJANG GANEUNG', meaning: 'Takeout is available.', context: 'The shop can prepare your order to take away.', scene: 'food', sub: 'TAKE OUT' },
+      { id: 'food-2', topic: 'food', sign: '영업 중', roman: 'YEONGEOP JUNG', meaning: 'Open', context: 'The café or restaurant is open for customers right now.', scene: 'food', sub: 'OPEN' },
+      { id: 'food-3', topic: 'food', sign: '주문 마감', roman: 'JUMUN MAGAM', meaning: 'Orders closed', context: 'The shop is no longer taking new orders today.', scene: 'food', sub: 'LAST ORDER' },
+      { id: 'food-4', topic: 'food', sign: '셀프 바', roman: 'SELF BAREU', meaning: 'Self-service station', context: 'You can pick up water, napkins, or side dishes yourself here.', scene: 'food', sub: 'SELF SERVICE' },
+      { id: 'move-1', topic: 'move', sign: '출구', roman: 'CHULGU', meaning: 'Exit', context: 'Follow this sign to leave a station or building.', scene: 'move', sub: 'EXIT' },
+      { id: 'move-2', topic: 'move', sign: '환승', roman: 'HWANSEUNG', meaning: 'Transfer', context: 'Change to another subway line or bus here.', scene: 'move', sub: 'TRANSFER' },
+      { id: 'move-3', topic: 'move', sign: '승강장', roman: 'SEUNGGANGJANG', meaning: 'Platform', context: 'The place where you wait to board a train.', scene: 'move', sub: 'PLATFORM' },
+      { id: 'move-4', topic: 'move', sign: '우측 통행', roman: 'UCHEUK TONGHAENG', meaning: 'Keep right', context: 'Walk or stand on the right side to keep the way clear.', scene: 'move', sub: 'KEEP RIGHT' },
+      { id: 'shop-1', topic: 'shop', sign: '시착 가능', roman: 'SICHAG GANEUNG', meaning: 'Try-on available', context: 'You may try this item on before buying it.', scene: 'shop', sub: 'TRY ON' },
+      { id: 'shop-2', topic: 'shop', sign: '계산대', roman: 'GYESANDAE', meaning: 'Checkout counter', context: 'Pay for your items at this counter.', scene: 'shop', sub: 'CHECKOUT' },
+      { id: 'shop-3', topic: 'shop', sign: '할인', roman: 'HALIN', meaning: 'Sale / discount', context: 'The price has been reduced for a limited time.', scene: 'shop', sub: 'SALE' },
+      { id: 'shop-4', topic: 'shop', sign: '교환·환불', roman: 'GYOHWAN · HWANBUL', meaning: 'Exchange · refund', context: 'Information about changing or returning a purchase.', scene: 'shop', sub: 'EXCHANGE' },
+      { id: 'life-1', topic: 'life', sign: '무인 아이스크림', roman: 'MUIN ICE CREAM', meaning: 'Unstaffed ice cream shop', context: 'A shop where customers choose and pay without staff at the counter.', scene: 'life', sub: 'SELF CHECKOUT' },
+      { id: 'life-2', topic: 'life', sign: '남녀 공용', roman: 'NAMNYEO GONGYONG', meaning: 'All-gender / shared', context: 'This facility is shared by all genders.', scene: 'life', sub: 'SHARED' },
+      { id: 'life-3', topic: 'life', sign: '금연 구역', roman: 'GEUMYEON GUYEOK', meaning: 'No-smoking area', context: 'Smoking is not allowed in this area.', scene: 'life', sub: 'NO SMOKING' },
+      { id: 'life-4', topic: 'life', sign: '휴무', roman: 'HYUMU', meaning: 'Closed today', context: 'The shop is taking a day off and is not open.', scene: 'life', sub: 'CLOSED' }
+    ];
+
+    const stored = JSON.parse(localStorage.getItem('signKoreanPrototype') || '{}');
+    const state = {
+      screen: stored.screen || 'home',
+      downloaded: stored.downloaded || { food: true, move: false, shop: false, life: false },
+      currentSession: stored.currentSession || null,
+      settings: stored.settings || { autoPlay: false, reduceMotion: false },
+      sheet: null,
+      reportType: 'Translation',
+      audioTimer: null
+    };
+
+    function save() {
+      localStorage.setItem('signKoreanPrototype', JSON.stringify({
+        screen: state.screen,
+        downloaded: state.downloaded,
+        currentSession: state.currentSession,
+        settings: state.settings
+      }));
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
+    }
+
+    function icon(name) {
+      const paths = {
+        settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.09 2.09-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.95v-.08A1.7 1.7 0 0 0 10.76 18.36a1.7 1.7 0 0 0-1.88.34l-.06.06-2.09-2.09.06-.06A1.7 1.7 0 0 0 7.13 14.73 1.7 1.7 0 0 0 5.57 13.7H5.5v-2.95h.08A1.7 1.7 0 0 0 7.13 9.72a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.09-2.09.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.56V4.5h2.95v.08a1.7 1.7 0 0 0 1.03 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.09 2.09-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.07v2.95h-.07A1.7 1.7 0 0 0 19.4 15Z"/>',
+        x: '<path d="M6 6l12 12M18 6L6 18"/>',
+        arrowLeft: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+        arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+        check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+        play: '<path d="M8 5v14l11-7z"/>',
+        pause: '<path d="M8 5v14M16 5v14"/>',
+        more: '<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+        flag: '<path d="M5 21V4m0 0c4-3 7 3 14 0v10c-7 3-10-3-14 0"/>',
+        download: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/>',
+        trash: '<path d="M4 7h16M10 11v5m4-5v5M8 7l1-3h6l1 3m-9 0l1 13h8l1-13"/>',
+        back: '<path d="M15 18l-6-6 6-6"/>',
+        reset: '<path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5"/>',
+        cloud: '<path d="M6 18h11a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.3 8.4 4.8 4.8 0 0 0 6 18Z"/><path d="M12 11v6m0 0l-3-3m3 3l3-3"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'
+      };
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.info}</svg>`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 2300);
+    }
+
+    function topic(id) { return topics.find(item => item.id === id); }
+    function cardById(id) { return cards.find(item => item.id === id); }
+    function availableCards(topicId) {
+      const allForTopic = cards.filter(card => card.topic === topicId);
+      return state.downloaded[topicId] ? allForTopic : allForTopic.slice(0, 3);
+    }
+    function allAvailableCards() { return topics.flatMap(item => availableCards(item.id)); }
+
+    function setScreen(screen) {
+      state.screen = screen;
+      state.sheet = null;
+      save();
+      render();
+    }
+
+    function startTopic(topicId) {
+      const cardsForTopic = availableCards(topicId);
+      if (cardsForTopic.length === 3 && !state.downloaded[topicId]) {
+        state.sheet = { type: 'download', topicId };
+        render();
+        return;
+      }
+      state.currentSession = { type: 'topic', title: topic(topicId).name, topicId, queue: cardsForTopic.map(card => card.id), cursor: 0, known: 0, review: 0, revealed: false };
+      setScreen('learn');
+    }
+
+    function startQuickRound() {
+      const available = allAvailableCards();
+      const picks = [];
+      const usedTopics = new Set();
+      [...available].sort(() => Math.random() - .5).forEach(card => {
+        if (!usedTopics.has(card.topic) && picks.length < 4) { picks.push(card); usedTopics.add(card.topic); }
+      });
+      [...available].sort(() => Math.random() - .5).forEach(card => { if (!picks.includes(card) && picks.length < 5) picks.push(card); });
+      state.currentSession = { type: 'quick', title: '5-sign round', topicId: null, queue: picks.map(card => card.id), cursor: 0, known: 0, review: 0, revealed: false };
+      setScreen('learn');
+    }
+
+    function continueSession() { if (state.currentSession) setScreen('learn'); }
+
+    function currentCard() {
+      return state.currentSession ? cardById(state.currentSession.queue[state.currentSession.cursor]) : null;
+    }
+
+    function revealMeaning() {
+      if (!state.currentSession) return;
+      state.currentSession.revealed = true;
+      save(); render();
+      if (state.settings.autoPlay) playAudio();
+    }
+
+    function answer(kind) {
+      const session = state.currentSession;
+      if (!session || !session.revealed) return;
+      const cardEl = document.querySelector('.learning-card');
+      if (cardEl) cardEl.classList.add(kind === 'know' ? 'flying-right' : 'flying-left');
+      if (kind === 'know') session.known += 1;
+      else session.review += 1;
+      const currentId = session.queue[session.cursor];
+      if (kind === 'review' && !session.queue.slice(session.cursor + 1).includes(currentId)) session.queue.push(currentId);
+      session.cursor += 1;
+      session.revealed = false;
+      save();
+      setTimeout(() => {
+        if (session.cursor >= session.queue.length) setScreen('summary');
+        else render();
+      }, state.settings.reduceMotion ? 60 : 210);
+    }
+
+    function playAudio() {
+      const button = document.querySelector('[data-action="listen"]');
+      if (!button) return;
+      clearTimeout(state.audioTimer);
+      button.classList.add('playing');
+      button.innerHTML = `${icon('pause')} <span>Playing pronunciation</span>`;
+      state.audioTimer = setTimeout(() => {
+        const visible = document.querySelector('[data-action="listen"]');
+        if (visible) { visible.classList.remove('playing'); visible.innerHTML = `${icon('play')} <span>Listen to pronunciation</span>`; }
+      }, 1100);
+    }
+
+    function toggleDownload(id) {
+      if (state.downloaded[id]) {
+        state.downloaded[id] = false;
+        showToast(`${topic(id).name} removed from this device`);
+      } else {
+        state.downloaded[id] = true;
+        showToast(`${topic(id).name} is ready offline`);
+      }
+      save(); render();
+    }
+
+    function homeView() {
+      const session = state.currentSession;
+      return `
+        <div class="screen home-screen">
+          <div class="topbar">
+            <div class="brand"><span class="brand-mark"><span>가</span></span>Sign Korean</div>
+            <button class="icon-button" data-nav="settings" aria-label="Open settings">${icon('settings')}</button>
+          </div>
+          <p class="eyebrow">Everyday Korean, in context</p>
+          <h1 class="page-title">What will you notice today?</h1>
+          <p class="page-subtitle">Learn the signs you will see around Korea — one quick card at a time.</p>
+          <button class="quick-card" data-action="quick">
+            <span class="quick-label">Quick learning</span>
+            <span class="quick-title">Start a 5-sign round</span>
+            <span class="quick-caption">A short mix from your saved cards</span>
+            <span class="quick-arrow">${icon('arrowRight')}</span>
+          </button>
+          ${session ? `<div class="section-head"><h2>Pick up where you left off</h2></div>
+          <button class="continue-card" data-action="continue">
+            <span class="continue-icon">${icon('reset')}</span>
+            <span><strong>Continue ${escapeHTML(session.title)}</strong><small>${session.cursor + 1} of ${session.queue.length} cards remaining</small></span>
+            <span class="setting-trailing">${icon('arrowRight')}</span>
+          </button>` : ''}
+          <div class="section-head"><h2>Choose a topic</h2><span>80 signs · Free</span></div>
+          <div class="topic-grid">
+            ${topics.map(item => {
+              const saved = state.downloaded[item.id];
+              return `<button class="topic-card ${item.theme}" data-topic="${item.id}" aria-label="Open ${item.name}">
+                <span class="topic-symbol">${item.icon}</span>
+                <strong>${item.name}</strong>
+                <small>${item.count} signs · Free</small>
+                <span class="topic-state">${saved ? 'Saved offline' : '3 signs offline'}</span>
+                ${saved ? '' : `<span class="download-cue" aria-hidden="true">${icon('download')}</span>`}
+              </button>`;
+            }).join('')}
+          </div>
+          <p class="home-footnote">12 essential signs are included on your device. Download the rest free by topic.</p>
+        </div>`;
+    }
+
+    function scene(card) {
+      return `<div class="sign-scene scene-${card.scene}" role="img" aria-label="Illustrated Korean street sign showing ${escapeHTML(card.sign)}">
+        <div class="scene-lamp"></div><div class="scene-tree"></div><div class="scene-building"></div><div class="scene-window"></div><div class="scene-awning"></div>
+        <div class="scene-sign" data-sub="${escapeHTML(card.sub)}">${escapeHTML(card.sign)}</div>
+      </div>`;
+    }
+
+    function learnView() {
+      const session = state.currentSession;
+      const card = currentCard();
+      if (!session || !card) { setScreen('home'); return ''; }
+      const item = topic(card.topic);
+      const progress = Math.min(100, Math.round((session.cursor / session.queue.length) * 100));
+      return `
+        <div class="screen learn-screen">
+          <div class="learning-top">
+            <button class="icon-button" data-nav="home" aria-label="Save and return home">${icon('x')}</button>
+            <div class="topic-name">${escapeHTML(session.title)}</div>
+            <div class="count">${session.cursor + 1} / ${session.queue.length}</div>
+          </div>
+          <div class="progress-track" aria-label="Session progress"><div class="progress-value" style="width:${progress}%"></div></div>
+          <article class="learning-card ${session.revealed ? 'revealed' : ''}" id="learningCard" aria-label="Learning card for ${escapeHTML(card.sign)}">
+            ${scene(card)}
+            <span class="category-tag">${escapeHTML(item.name)}</span>
+            <h1 class="korean-word">${escapeHTML(card.sign)}</h1>
+            ${session.revealed ? `
+              <section class="meaning-panel" aria-label="Meaning revealed">
+                <div class="meaning-label">Meaning</div>
+                <p class="meaning">${escapeHTML(card.meaning)}</p>
+                <p class="context">${escapeHTML(card.context)}</p>
+                <button class="listen" data-action="listen" aria-label="Listen to the pronunciation of ${escapeHTML(card.sign)}">${icon('play')} <span>Listen to pronunciation</span></button>
+              </section>` : `
+              <p class="prompt">What does this sign mean?</p>
+              <button class="primary show-meaning" data-action="reveal">Show meaning ${icon('arrowRight')}</button>
+              <p class="learning-help">Take a guess before you check.</p>`}
+          </article>
+          ${session.revealed ? `
+            <div class="learning-actions">
+              <p class="swipe-hint">Swipe left to review · Swipe right if you know it</p>
+              <div class="answer-row">
+                <button class="answer review" data-answer="review">${icon('arrowLeft')} Review again</button>
+                <button class="answer know" data-answer="know">I know this ${icon('check')}</button>
+              </div>
+            </div>` : ''}
+          <button class="icon-button" style="margin:8px auto 0;display:grid" data-action="report" aria-label="Report a problem with this card">${icon('flag')}</button>
+        </div>`;
+    }
+
+    function summaryView() {
+      const session = state.currentSession;
+      const known = session ? session.known : 0;
+      const review = session ? session.review : 0;
+      const total = Math.max(known + review, 1);
+      return `
+        <div class="screen summary">
+          <button class="icon-button" style="position:absolute;top:42px;left:18px" data-nav="home" aria-label="Done and return home">${icon('x')}</button>
+          <div class="summary-check">${icon('check')}</div>
+          <h1>Session complete</h1>
+          <p>You explored ${total} sign${total === 1 ? '' : 's'} in this round. Your progress is saved on this device.</p>
+          <div class="summary-stats">
+            <div class="stat"><strong>${known}</strong><small>I know this</small></div>
+            <div class="stat"><strong>${review}</strong><small>Reviewed again</small></div>
+          </div>
+          <div class="summary-note">The cards you marked for review are in your next round, so you can meet them again when you are ready.</div>
+          <button class="primary" style="margin-top:23px" data-action="quick">Start another 5-sign round ${icon('arrowRight')}</button>
+          <button class="secondary" data-nav="home">Choose another topic</button>
+        </div>`;
+    }
+
+    function settingsView() {
+      return `
+        <div class="screen settings-screen">
+          <div class="topbar"><button class="icon-button" data-nav="home" aria-label="Back to home">${icon('back')}</button><strong style="color:var(--navy);font-size:17px;letter-spacing:-.03em">Settings</strong><span style="width:48px"></span></div>
+          <p class="eyebrow">Your device</p><h1 class="page-title">Make it yours</h1>
+          <div class="settings-list">
+            <button class="setting-row" data-nav="downloads"><span class="setting-icon">${icon('download')}</span><span><strong>Offline content</strong><small>${topics.filter(item => state.downloaded[item.id]).length} of 4 topics saved</small></span><span class="setting-trailing">${icon('arrowRight')}</span></button>
+            <div class="setting-row"><span class="setting-icon">${icon('play')}</span><span><strong>Play pronunciation automatically</strong><small>When you reveal the meaning</small></span><button class="switch ${state.settings.autoPlay ? 'on' : ''}" data-toggle="autoPlay" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.autoPlay}"><span></span></button></div>
+            <div class="setting-row"><span class="setting-icon">${icon('reset')}</span><span><strong>Reduce motion</strong><small>Use softer transitions</small></span><button class="switch ${state.settings.reduceMotion ? 'on' : ''}" data-toggle="reduceMotion" aria-label="Toggle reduce motion" aria-pressed="${state.settings.reduceMotion}"><span></span></button></div>
+          </div>
+          <div class="settings-list" style="margin-top:13px"><div class="setting-row"><span class="setting-icon">${icon('info')}</span><span><strong>About</strong><small>Free to use · No ads · No subscription</small></span></div></div>
+          <p class="home-footnote" style="margin-top:20px">Your learning history stays on this device. The prototype uses browser storage only.</p>
+        </div>`;
+    }
+
+    function downloadsView() {
+      const savedTopics = topics.filter(item => state.downloaded[item.id]);
+      const usedMB = 12 + savedTopics.reduce((sum, item) => sum + Number(item.size.split(' ')[0]), 0);
+      return `
+        <div class="screen downloads-screen">
+          <div class="topbar"><button class="icon-button" data-nav="settings" aria-label="Back to settings">${icon('back')}</button><strong style="color:var(--navy);font-size:17px;letter-spacing:-.03em">Offline content</strong><span style="width:48px"></span></div>
+          <p class="eyebrow">Free downloads</p><h1 class="page-title">Take signs with you</h1>
+          <div class="download-summary"><strong>Using ${usedMB} MB on this device</strong><p>Downloaded topics work without data. Every sign in the app is free.</p></div>
+          <div class="section-head"><h2>Always included</h2></div>
+          <div class="pack"><span class="pack-icon">✦</span><span><strong>12 essential signs</strong><small>3 signs from each topic · On device</small></span><span class="included">Included</span></div>
+          <div class="section-head"><h2>Topic downloads</h2><span>Free</span></div>
+          <div class="pack-list">
+            ${topics.map(item => `<div class="pack"><span class="pack-icon">${item.icon}</span><span><strong>${item.name}</strong><small>${item.count} signs · ${item.size} · ${state.downloaded[item.id] ? 'Saved offline' : 'Not downloaded'}</small></span><button class="pack-action" data-download="${item.id}" aria-label="${state.downloaded[item.id] ? 'Remove' : 'Download'} ${item.name}">${state.downloaded[item.id] ? icon('trash') : icon('download')}</button></div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function reportSheet() {
+      const card = currentCard();
+      if (!card) return '';
+      const types = ['Translation', 'Korean text', 'Illustration or source', 'Audio', 'Other'];
+      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet" aria-modal="true" role="dialog" aria-label="Report a problem"><div class="grab"></div><div class="sheet-head"><h2>Report a problem</h2><button class="icon-button" data-action="close-sheet" aria-label="Close report">${icon('x')}</button></div><div class="sheet-card-ref">${escapeHTML(card.sign)} · ${escapeHTML(topic(card.topic).name)}</div><div>${types.map(type => `<button class="radio-option ${state.reportType === type ? 'selected' : ''}" data-report-type="${type}"><span class="radio"></span><span>${type}</span></button>`).join('')}</div><button class="primary" style="margin-top:14px" data-action="send-report">Send report</button></section>`;
+    }
+
+    function downloadSheet(topicId) {
+      const item = topic(topicId);
+      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet download-modal" aria-modal="true" role="dialog" aria-label="Download ${escapeHTML(item.name)}"><div class="grab"></div><div class="sheet-head"><h2>Download ${escapeHTML(item.name)}</h2><button class="icon-button" data-action="close-sheet" aria-label="Close download">${icon('x')}</button></div><p>You already have 3 essential signs from this topic. Download the full ${item.count}-sign pack free for offline learning.</p><div class="sheet-card-ref">${item.count} signs · ${item.size} · Free</div><button class="primary" data-action="download-start" data-topic-id="${item.id}">${icon('download')} Download & start</button><button class="secondary" data-action="close-sheet">Not now</button></section>`;
+    }
+
+    function attachEvents() {
+      app.querySelectorAll('[data-nav]').forEach(button => button.addEventListener('click', () => setScreen(button.dataset.nav)));
+      app.querySelectorAll('[data-topic]').forEach(button => button.addEventListener('click', () => startTopic(button.dataset.topic)));
+      app.querySelectorAll('[data-action="quick"]').forEach(button => button.addEventListener('click', startQuickRound));
+      app.querySelectorAll('[data-action="continue"]').forEach(button => button.addEventListener('click', continueSession));
+      app.querySelectorAll('[data-action="reveal"]').forEach(button => button.addEventListener('click', revealMeaning));
+      app.querySelectorAll('[data-answer]').forEach(button => button.addEventListener('click', () => answer(button.dataset.answer)));
+      app.querySelectorAll('[data-action="listen"]').forEach(button => button.addEventListener('click', playAudio));
+      app.querySelectorAll('[data-action="report"]').forEach(button => button.addEventListener('click', () => { state.sheet = { type: 'report' }; render(); }));
+      app.querySelectorAll('[data-action="close-sheet"]').forEach(button => button.addEventListener('click', () => { state.sheet = null; render(); }));
+      app.querySelectorAll('[data-report-type]').forEach(button => button.addEventListener('click', () => { state.reportType = button.dataset.reportType; render(); }));
+      app.querySelectorAll('[data-action="send-report"]').forEach(button => button.addEventListener('click', () => { state.sheet = null; render(); showToast('Thanks. We will review this card.'); }));
+      app.querySelectorAll('[data-download]').forEach(button => button.addEventListener('click', () => toggleDownload(button.dataset.download)));
+      app.querySelectorAll('[data-toggle]').forEach(button => button.addEventListener('click', () => { state.settings[button.dataset.toggle] = !state.settings[button.dataset.toggle]; save(); render(); }));
+      app.querySelectorAll('[data-action="download-start"]').forEach(button => button.addEventListener('click', () => { const id = button.dataset.topicId; state.downloaded[id] = true; state.sheet = null; save(); showToast(`${topic(id).name} is ready offline`); startTopic(id); }));
+      attachSwipe();
+    }
+
+    function attachSwipe() {
+      const card = document.getElementById('learningCard');
+      const session = state.currentSession;
+      if (!card || !session || !session.revealed) return;
+      let startX = 0; let currentX = 0; let active = false;
+      card.addEventListener('pointerdown', event => { active = true; startX = event.clientX; currentX = startX; card.setPointerCapture(event.pointerId); });
+      card.addEventListener('pointermove', event => {
+        if (!active) return;
+        currentX = event.clientX;
+        const delta = currentX - startX;
+        card.style.transform = `translateX(${delta}px) rotate(${Math.max(-5, Math.min(5, delta / 50))}deg)`;
+      });
+      const end = () => {
+        if (!active) return;
+        active = false;
+        const delta = currentX - startX;
+        card.style.transform = '';
+        if (Math.abs(delta) > 82) answer(delta > 0 ? 'know' : 'review');
+        else if (Math.abs(delta) > 8) showToast('Swipe a little further to choose');
+      };
+      card.addEventListener('pointerup', end);
+      card.addEventListener('pointercancel', end);
+    }
+
+    function render() {
+      const views = { home: homeView, learn: learnView, summary: summaryView, settings: settingsView, downloads: downloadsView };
+      app.innerHTML = (views[state.screen] || homeView)();
+      if (state.sheet?.type === 'report') app.insertAdjacentHTML('beforeend', reportSheet());
+      if (state.sheet?.type === 'download') app.insertAdjacentHTML('beforeend', downloadSheet(state.sheet.topicId));
+      attachEvents();
+    }
+
+    render();
+  </script>
+</body>
+</html>
