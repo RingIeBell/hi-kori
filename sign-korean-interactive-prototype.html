@@ -285,6 +285,7 @@
   <script>
     const app = document.getElementById('app');
     const toast = document.getElementById('toast');
+    let activeAudio = null;
 
     const topics = [
       { id: 'food', name: 'Food & menus', icon: '☕', count: 4, size: '2.7 MB', theme: 'food', base: 4 },
@@ -294,16 +295,16 @@
     ];
 
     const cards = [
-      { id: 'food-1', topic: 'food', sign: '김밥', meaning: 'Gimbap (seaweed rice roll)', context: 'A common menu item at snack shops and casual restaurants.', scene: 'food', photo: 'assets/gimbap-sign.jpg', alt: '실제 음식점 간판에 적힌 김밥', source: 'https://commons.wikimedia.org/wiki/File:Gimbap_sign_logo.jpg', author: 'Hippietrail', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', contain: true },
-      { id: 'food-2', topic: 'food', sign: '오징어 먹물 파스타', meaning: 'Squid ink pasta', context: '메뉴에서 재료와 음식 종류를 함께 읽어 보세요.', scene: 'food', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 오징어 먹물 파스타', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '22% center' },
-      { id: 'food-3', topic: 'food', sign: '크림 치킨 리조또', meaning: 'Cream chicken risotto', context: '메뉴판에 실제로 적힌 음식 이름입니다.', scene: 'food', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 크림 치킨 리조또', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '62% center' },
-      { id: 'food-4', topic: 'food', sign: '씨푸드 라이스', meaning: 'Seafood rice', context: '메뉴에 적힌 음식 이름을 사진에서 찾아보세요.', scene: 'food', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 씨푸드 라이스', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '65% 72%' },
-      { id: 'move-1', topic: 'move', sign: '출입구', meaning: 'Entrance / exit', context: '역이나 건물의 들어가고 나오는 곳을 가리킵니다.', scene: 'move', photo: 'assets/sinchon-exit-sign.jpg', alt: '서울 신촌역 7번 출입구 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: 'center 38%' },
-      { id: 'move-2', topic: 'move', sign: '환승', meaning: 'Transfer', context: '다른 지하철 노선이나 버스로 갈아타는 곳에서 봅니다.', scene: 'move', photo: 'assets/transfer-gate.jpg', alt: '동작역 환승 게이트와 환승 안내', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 12%' },
-      { id: 'move-3', topic: 'move', sign: '출구', meaning: 'Exit', context: '역에서 지상이나 거리로 나가는 길을 찾을 때 봅니다.', scene: 'move', photo: 'assets/transfer-gate.jpg', alt: '동작역 안내판에 적힌 출구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: '31% 10%' },
-      { id: 'move-4', topic: 'move', sign: '환승게이트', meaning: 'Transfer gate', context: '환승 통로에 있는 개찰구에서 반복해서 보이는 표현입니다.', scene: 'move', photo: 'assets/transfer-gate.jpg', alt: '환승게이트라고 적힌 지하철 개찰구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 88%' },
-      { id: 'shop-1', topic: 'shop', sign: '환전', meaning: 'Currency exchange', context: '여행 중 현금을 바꿀 수 있는 곳을 찾을 때 봅니다.', scene: 'shop', photo: 'assets/seoul-shop-signs.jpg', alt: '명동 환전소 간판의 환전 문구', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: '38% 68%' },
-      { id: 'life-1', topic: 'life', sign: '화장실', meaning: 'Restroom', context: '식당, 역, 쇼핑몰에서 화장실을 찾을 때 필요한 표현입니다.', scene: 'life', photo: 'assets/restroom-sign.jpg', alt: '남녀 표시가 함께 있는 화장실 간판', source: 'https://commons.wikimedia.org/wiki/File:화장실.jpg', author: 'sarang 사탕', license: 'Public domain text', licenseUrl: 'https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%9E%A5%EC%8B%A4.jpg', contain: true }
+      { id: 'food-1', topic: 'food', sign: '김밥', meaning: 'Gimbap (seaweed rice roll)', context: 'A common menu item at snack shops and casual restaurants.', scene: 'food', audio: 'assets/audio/food-gimbap.mp3', photo: 'assets/gimbap-sign.jpg', alt: '실제 음식점 간판에 적힌 김밥', source: 'https://commons.wikimedia.org/wiki/File:Gimbap_sign_logo.jpg', author: 'Hippietrail', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', contain: true },
+      { id: 'food-2', topic: 'food', sign: '오징어 먹물 파스타', meaning: 'Squid ink pasta', context: '메뉴에서 재료와 음식 종류를 함께 읽어 보세요.', scene: 'food', audio: 'assets/audio/food-squid-ink-pasta.mp3', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 오징어 먹물 파스타', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '22% center' },
+      { id: 'food-3', topic: 'food', sign: '크림 치킨 리조또', meaning: 'Cream chicken risotto', context: '메뉴판에 실제로 적힌 음식 이름입니다.', scene: 'food', audio: 'assets/audio/food-cream-chicken-risotto.mp3', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 크림 치킨 리조또', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '62% center' },
+      { id: 'food-4', topic: 'food', sign: '씨푸드 라이스', meaning: 'Seafood rice', context: '메뉴에 적힌 음식 이름을 사진에서 찾아보세요.', scene: 'food', audio: 'assets/audio/food-seafood-rice.mp3', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 씨푸드 라이스', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '65% 72%' },
+      { id: 'move-1', topic: 'move', sign: '출입구', meaning: 'Entrance / exit', context: '역이나 건물의 들어가고 나오는 곳을 가리킵니다.', scene: 'move', audio: 'assets/audio/transport-entrance-exit.mp3', photo: 'assets/sinchon-exit-sign.jpg', alt: '서울 신촌역 7번 출입구 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: 'center 38%' },
+      { id: 'move-2', topic: 'move', sign: '환승', meaning: 'Transfer', context: '다른 지하철 노선이나 버스로 갈아타는 곳에서 봅니다.', scene: 'move', audio: 'assets/audio/transport-transfer.mp3', photo: 'assets/transfer-gate.jpg', alt: '동작역 환승 게이트와 환승 안내', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 12%' },
+      { id: 'move-3', topic: 'move', sign: '출구', meaning: 'Exit', context: '역에서 지상이나 거리로 나가는 길을 찾을 때 봅니다.', scene: 'move', audio: 'assets/audio/transport-exit.mp3', photo: 'assets/transfer-gate.jpg', alt: '동작역 안내판에 적힌 출구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: '31% 10%' },
+      { id: 'move-4', topic: 'move', sign: '환승게이트', meaning: 'Transfer gate', context: '환승 통로에 있는 개찰구에서 반복해서 보이는 표현입니다.', scene: 'move', audio: 'assets/audio/transport-transfer-gate.mp3', photo: 'assets/transfer-gate.jpg', alt: '환승게이트라고 적힌 지하철 개찰구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 88%' },
+      { id: 'shop-1', topic: 'shop', sign: '환전', meaning: 'Currency exchange', context: '여행 중 현금을 바꿀 수 있는 곳을 찾을 때 봅니다.', scene: 'shop', audio: 'assets/audio/shopping-currency-exchange.mp3', photo: 'assets/seoul-shop-signs.jpg', alt: '명동 환전소 간판의 환전 문구', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: '38% 68%' },
+      { id: 'life-1', topic: 'life', sign: '화장실', meaning: 'Restroom', context: '식당, 역, 쇼핑몰에서 화장실을 찾을 때 필요한 표현입니다.', scene: 'life', audio: 'assets/audio/daily-restroom.mp3', photo: 'assets/restroom-sign.jpg', alt: '남녀 표시가 함께 있는 화장실 간판', source: 'https://commons.wikimedia.org/wiki/File:화장실.jpg', author: 'sarang 사탕', license: 'Public domain text', licenseUrl: 'https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%9E%A5%EC%8B%A4.jpg', contain: true }
     ];
 
     const stored = JSON.parse(localStorage.getItem('signKoreanPrototypeV2') || '{}');
@@ -314,7 +315,6 @@
       settings: stored.settings || { autoPlay: false, reduceMotion: false },
       sheet: null,
       reportType: 'Translation',
-      audioTimer: null
     };
 
     function save() {
@@ -366,6 +366,7 @@
     function allAvailableCards() { return topics.flatMap(item => availableCards(item.id)); }
 
     function setScreen(screen) {
+      stopAudio();
       state.screen = screen;
       state.sheet = null;
       save();
@@ -411,6 +412,7 @@
     function answer(kind) {
       const session = state.currentSession;
       if (!session || !session.revealed) return;
+      stopAudio();
       const cardEl = document.querySelector('.learning-card');
       if (cardEl) cardEl.classList.add(kind === 'know' ? 'flying-right' : 'flying-left');
       if (kind === 'know') session.known += 1;
@@ -426,16 +428,38 @@
       }, state.settings.reduceMotion ? 60 : 210);
     }
 
-    function playAudio() {
+    function stopAudio() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
       const button = document.querySelector('[data-action="listen"]');
-      if (!button) return;
-      clearTimeout(state.audioTimer);
+      if (button) {
+        button.classList.remove('playing');
+        button.innerHTML = `${icon('play')} <span>발음 듣기</span>`;
+      }
+    }
+
+    async function playAudio() {
+      const button = document.querySelector('[data-action="listen"]');
+      const card = currentCard();
+      if (!button || !card?.audio) return;
+      stopAudio();
+      const player = new Audio(card.audio);
+      activeAudio = player;
       button.classList.add('playing');
-      button.innerHTML = `${icon('pause')} <span>Playing pronunciation</span>`;
-      state.audioTimer = setTimeout(() => {
-        const visible = document.querySelector('[data-action="listen"]');
-        if (visible) { visible.classList.remove('playing'); visible.innerHTML = `${icon('play')} <span>Listen to pronunciation</span>`; }
-      }, 1100);
+      button.innerHTML = `${icon('pause')} <span>재생 중</span>`;
+      player.addEventListener('ended', stopAudio, { once: true });
+      player.addEventListener('error', () => {
+        if (activeAudio === player) stopAudio();
+        showToast('음성을 재생할 수 없어요.');
+      }, { once: true });
+      try { await player.play(); }
+      catch {
+        if (activeAudio === player) stopAudio();
+        showToast('음성을 재생할 수 없어요.');
+      }
     }
 
     function toggleDownload(id) {
@@ -519,7 +543,7 @@
                 <div class="meaning-label">Meaning</div>
                 <p class="meaning">${escapeHTML(card.meaning)}</p>
                 <p class="context">${escapeHTML(card.context)}</p>
-                <button class="listen" data-action="listen" aria-label="Listen to the pronunciation of ${escapeHTML(card.sign)}">${icon('play')} <span>Listen to pronunciation</span></button>
+                <button class="listen" data-action="listen" aria-label="${escapeHTML(card.sign)} 발음 듣기">${icon('play')} <span>발음 듣기</span></button>
               </section>` : `
               
               <button class="primary show-meaning" data-action="reveal">뜻 확인하기 ${icon('arrowRight')}</button>
