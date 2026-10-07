@@ -156,7 +156,6 @@
     .listen.playing { color: var(--teal-dark); border-color: #99d6d2; background: #f2fbfa; }
     .learning-actions { position: sticky; bottom: calc(var(--safe-bottom) * -1); padding: 13px 0 var(--safe-bottom); margin-top: 8px; background: linear-gradient(to bottom, rgba(246,247,248,0), var(--paper) 23%); }
     .swipe-hint { text-align: center; color: var(--muted); font-size: 10.5px; margin: 0 0 9px; }
-    .answer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .answer { min-height: 52px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-weight: 750; font-size: 13px; }
     .answer.review { color: #6d4b28; background: #fff8e7; border: 1px solid #efd899; }
     .answer.know { color: white; background: var(--teal); border: 1px solid var(--teal); }
@@ -247,11 +246,15 @@
     .photo-credit { bottom: 63px; padding: 5px 9px; text-align: right; font-size: 8px; background: none; opacity: .86; }
     .korean-word { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 171px; margin: 0; color: white; font-size: clamp(24px, 7.5vw, 40px); letter-spacing: -.06em; text-shadow: 0 2px 12px rgba(0,0,0,.58); }
     .sign-listen { position: absolute; z-index: 4; right: 18px; bottom: 127px; width: auto; min-height: 40px; margin: 0; padding: 0 12px; color: white; border-color: rgba(255,255,255,.7); background: rgba(18,31,39,.62); backdrop-filter: blur(8px); }
+    .swipe-feedback { position: absolute; z-index: 8; top: 47%; left: 14px; right: 14px; display: flex; justify-content: space-between; pointer-events: none; visibility: hidden; }
+    .swipe-feedback span { padding: 9px 12px; border-radius: 999px; color: white; background: rgba(20,32,42,.72); border: 1px solid rgba(255,255,255,.8); font-size: 14px; font-weight: 800; opacity: 0; transform: scale(.94); transition: opacity .08s linear, transform .12s ease, background .12s ease; }
+    .learn-screen.is-dragging .swipe-feedback { visibility: visible; }
+    .learn-screen.swiping-left [data-swipe-target="unknown"], .learn-screen.swiping-right [data-swipe-target="know"] { opacity: 1; transform: scale(1.06); background: rgba(13,95,85,.94); }
+    .learn-screen.swiping-left [data-swipe-target="know"], .learn-screen.swiping-right [data-swipe-target="unknown"] { opacity: .28; }
     .show-meaning { position: absolute; z-index: 4; left: 20px; bottom: 91px; width: calc(100% - 40px); min-height: 48px; margin: 0; border: 1px solid rgba(255,255,255,.7); background: rgba(18,31,39,.72); backdrop-filter: blur(10px); }
     .meaning-panel { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: 145px; max-height: 40%; overflow-y: auto; margin: 0; padding: 13px 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 30px rgba(0,0,0,.22); }
     .learning-actions { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 16px var(--safe-bottom); margin: 0; background: linear-gradient(transparent, rgba(8,14,18,.82) 32%); }
     .swipe-hint { display: block; color: rgba(255,255,255,.82); text-align: center; font-size: 11px; margin: 0 0 8px; }
-    .answer { min-height: 46px; }
     .learn-screen > [data-action="report"] { display: none; }
   </style>
 </head>
@@ -278,7 +281,7 @@
       <p>Swipe right when you know a word, or left to save it for review. You can also use the answer buttons.</p>
       <div class="design-note">
         <strong>Free by design</strong>
-        <p>10개의 실제 간판과 메뉴 사진을 살펴보세요.</p>
+        <p>Explore real Korean signs and menu photos.</p>
       </div>
     </aside>
   </main>
@@ -422,7 +425,7 @@
     function startUnknownReview() {
       const ids = [...(state.currentSession?.unknown || [])];
       if (!ids.length) return;
-      state.currentSession = { type: 'review', title: '모르는 단어 복습', topicId: null, queue: ids, cursor: 0, known: 0, unknown: [], revealed: false, answering: false };
+      state.currentSession = { type: 'review', title: 'Review unknown words', topicId: null, queue: ids, cursor: 0, known: 0, unknown: [], revealed: false, answering: false };
       setScreen('learn');
     }
 
@@ -470,7 +473,7 @@
       const button = document.querySelector('[data-action="listen"]');
       if (button) {
         button.classList.remove('playing');
-        button.innerHTML = `${icon('play')} <span>발음 듣기</span>`;
+        button.innerHTML = `${icon('play')} <span>Listen</span>`;
       }
     }
 
@@ -482,16 +485,16 @@
       const player = new Audio(card.audio);
       activeAudio = player;
       button.classList.add('playing');
-      button.innerHTML = `${icon('pause')} <span>재생 중</span>`;
+      button.innerHTML = `${icon('pause')} <span>Playing</span>`;
       player.addEventListener('ended', stopAudio, { once: true });
       player.addEventListener('error', () => {
         if (activeAudio === player) stopAudio();
-        showToast('음성을 재생할 수 없어요.');
+        showToast('Could not play audio.');
       }, { once: true });
       try { await player.play(); }
       catch {
         if (activeAudio === player) stopAudio();
-        showToast('음성을 재생할 수 없어요.');
+        showToast('Could not play audio.');
       }
     }
 
@@ -529,18 +532,18 @@
             <span><strong>Continue ${escapeHTML(session.title)}</strong><small>${session.cursor + 1} of ${session.queue.length} cards remaining</small></span>
             <span class="setting-trailing">${icon('arrowRight')}</span>
           </button>` : ''}
-          <div class="section-head"><h2>Choose a topic</h2><span>${cards.length}개</span></div>
+          <div class="section-head"><h2>Choose a topic</h2><span>${cards.length} cards</span></div>
           <div class="topic-grid">
             ${topics.map(item => {
               return `<button class="topic-card ${item.theme}" data-topic="${item.id}" aria-label="Open ${item.name}">
                 <span class="topic-symbol">${item.icon}</span>
                 <strong>${item.name}</strong>
                 <small>${item.count} signs · Free</small>
-                <span class="topic-state">${item.count}개 카드</span>
+                <span class="topic-state">${item.count} cards</span>
               </button>`;
             }).join('')}
           </div>
-          <p class="home-footnote">Real 간판과 메뉴 사진으로 익혀요.</p>
+          <p class="home-footnote">Learn from real Korean signs and menus.</p>
         </div>`;
     }
 
@@ -549,7 +552,7 @@
       const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
       return `<figure class="sign-scene${photoClass}" style="--photo-bg: url('${card.photo}')">
         <img class="sign-photo" src="${card.photo}" alt="${card.alt}" draggable="false" loading="eager"${photoStyle}>
-        ${card.source ? `<figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">사진: ${card.author} · <span>${card.license}</span></a></figcaption>` : ''}
+        ${card.source ? `<figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">Photo: ${card.author} · <span>${card.license}</span></a></figcaption>` : ''}
       </figure>`;
     }
 
@@ -561,22 +564,20 @@
       return `
         <div class="screen learn-screen">
           <div class="learning-top">
-            <button class="icon-button" data-nav="home" aria-label="홈으로">${icon('x')}</button>
+            <button class="icon-button" data-nav="home" aria-label="Go home">${icon('x')}</button>
             <div class="topic-name">${escapeHTML(session.title)}</div>
             <div class="count">${session.cursor + 1} / ${session.queue.length}</div>
           </div>
-          <div class="progress-track" aria-label="진행률"><div class="progress-value" style="width:${progress}%"></div></div>
-          <article class="learning-card" id="learningCard" aria-label="${escapeHTML(card.sign)} 카드">
+          <div class="progress-track" aria-label="Progress"><div class="progress-value" style="width:${progress}%"></div></div>
+          <article class="learning-card" id="learningCard" aria-label="${escapeHTML(card.sign)} card">
             ${scene(card)}
             <h1 class="korean-word">${escapeHTML(card.sign)}</h1>
-            <button class="listen sign-listen" data-action="listen" aria-label="${escapeHTML(card.sign)} 발음 듣기">${icon('play')} <span>발음 듣기</span></button>
+            <button class="listen sign-listen" data-action="listen" aria-label="Listen to ${escapeHTML(card.sign)}">${icon('play')} <span>Listen</span></button>
+
           </article>
+          <div class="swipe-feedback" aria-live="polite"><span data-swipe-target="unknown">← Not sure</span><span data-swipe-target="know">I know →</span></div>
           <div class="learning-actions">
-            <p class="swipe-hint">← 몰라요 · 알아요 →</p>
-            <div class="answer-row">
-              <button class="answer review" data-answer="unknown">${icon('arrowLeft')} 몰라요</button>
-              <button class="answer know" data-answer="know">알아요 ${icon('check')}</button>
-            </div>
+            <p class="swipe-hint">Swipe left: Not sure · Right: I know</p>
           </div>
         </div>`;
     }
@@ -589,15 +590,15 @@
       return `
         <div class="screen summary">
           <div class="summary-check">${icon('check')}</div>
-          <h1>학습 완료</h1>
-          <p>모르는 단어를 따로 모아두었어요.</p>
+          <h1>Round complete</h1>
+          <p>Words you missed are saved for review.</p>
           <div class="summary-stats">
-            <div class="stat"><strong>${known}</strong><small>아는 단어</small></div>
-            <div class="stat"><strong>${unknownIds.length}</strong><small>다시 볼 단어</small></div>
+            <div class="stat"><strong>${known}</strong><small>Known</small></div>
+            <div class="stat"><strong>${unknownIds.length}</strong><small>To review</small></div>
           </div>
-          ${unknownCards.length ? `<div class="summary-note"><strong>다시 볼 단어</strong><br>${unknownCards.map(card => escapeHTML(card.sign)).join(' · ')}</div>
-          <button class="primary" style="margin-top:18px" data-action="review-unknown">모르는 단어 다시 테스트</button>` : `<div class="summary-note">모르는 단어가 없어요.</div>`}
-          <button class="secondary" data-action="finish-home">메인 화면으로 돌아가기</button>
+          ${unknownCards.length ? `<div class="summary-note"><strong>Words to review</strong><br>${unknownCards.map(card => escapeHTML(card.sign)).join(' · ')}</div>
+          <button class="primary" style="margin-top:18px" data-action="review-unknown">Retest unknown words</button>` : `<div class="summary-note">No words to review.</div>`}
+          <button class="secondary" data-action="finish-home">Return home</button>
         </div>`;
     }
     function settingsView() {
@@ -651,7 +652,6 @@
       app.querySelectorAll('[data-action="review-unknown"]').forEach(button => button.addEventListener('click', startUnknownReview));
       app.querySelectorAll('[data-action="finish-home"]').forEach(button => button.addEventListener('click', finishToHome));
       app.querySelectorAll('[data-action="continue"]').forEach(button => button.addEventListener('click', continueSession));
-      app.querySelectorAll('[data-answer]').forEach(button => button.addEventListener('click', () => answer(button.dataset.answer)));
       app.querySelectorAll('[data-action="listen"]').forEach(button => button.addEventListener('click', playAudio));
       app.querySelectorAll('[data-action="report"]').forEach(button => button.addEventListener('click', () => { state.sheet = { type: 'report' }; render(); }));
       app.querySelectorAll('[data-action="close-sheet"]').forEach(button => button.addEventListener('click', () => { state.sheet = null; render(); }));
@@ -667,7 +667,8 @@
     function attachSwipe() {
       const card = document.getElementById('learningCard');
       const session = state.currentSession;
-      if (!card || !session) return;
+      const screen = card?.closest('.learn-screen');
+      if (!card || !session || !screen) return;
       let startX = 0; let currentX = 0; let active = false; let pointerId = null;
       card.addEventListener('pointerdown', event => {
         if (active || event.button !== 0 || event.target.closest('button, a, input, select, textarea, [data-no-swipe]')) return;
@@ -679,6 +680,14 @@
         if (!active || event.pointerId !== pointerId) return;
         currentX = event.clientX;
         const delta = currentX - startX;
+        const progress = Math.min(Math.abs(delta) / 105, 1);
+        const leftCue = screen.querySelector('[data-swipe-target="unknown"]');
+        const rightCue = screen.querySelector('[data-swipe-target="know"]');
+        screen.classList.toggle('is-dragging', progress > 0.04);
+        screen.classList.toggle('swiping-left', delta < -4);
+        screen.classList.toggle('swiping-right', delta > 4);
+        leftCue.style.opacity = delta < -4 ? String(progress) : delta > 4 ? String(progress * .22) : '0';
+        rightCue.style.opacity = delta > 4 ? String(progress) : delta < -4 ? String(progress * .22) : '0';
         card.style.transform = `translateX(${delta}px) rotate(${Math.max(-5, Math.min(5, delta / 50))}deg)`;
       });
       const end = (event, cancelled = false) => {
@@ -688,9 +697,11 @@
         pointerId = null;
         const delta = currentX - startX;
         card.style.transform = '';
+        screen.classList.remove('is-dragging', 'swiping-left', 'swiping-right');
+        screen.querySelectorAll('[data-swipe-target]').forEach(cue => { cue.style.opacity = ''; });
         if (cancelled) return;
         if (Math.abs(delta) > 82) answer(delta > 0 ? 'know' : 'unknown');
-        else if (Math.abs(delta) > 8) showToast('Swipe a little further to choose');
+        else if (Math.abs(delta) > 8) showToast('Swipe farther to choose');
       };
       card.addEventListener('pointerup', event => end(event));
       card.addEventListener('pointercancel', event => end(event, true));
@@ -708,6 +719,11 @@
   </script>
 </body>
 </html>
+
+
+
+
+
 
 
 
