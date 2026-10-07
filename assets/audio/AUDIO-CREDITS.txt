@@ -9,9 +9,9 @@ Integration attribution: source=api-page; generated_by=codex
 
 Audio files:
 - food-gimbap.mp3 — 김밥
-- food-squid-ink-pasta.mp3 — 오징어 먹물 파스타
-- food-cream-chicken-risotto.mp3 — 크림 치킨 리조또
-- food-seafood-rice.mp3 — 씨푸드 라이스
+- food-tteokbokki.mp3 — 떡볶이
+- food-bibimbap.mp3 — 비빔밥
+- food-bulgogi.mp3 — 불고기
 - transport-entrance-exit.mp3 — 출입구
 - transport-transfer.mp3 — 환승
 - transport-exit.mp3 — 출구
