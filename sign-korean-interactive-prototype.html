@@ -275,7 +275,94 @@
     .learning-actions { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 16px var(--safe-bottom); margin: 0; background: linear-gradient(transparent, rgba(8,14,18,.82) 32%); }
     .swipe-hint { display: block; color: rgba(255,255,255,.82); text-align: center; font-size: 11px; margin: 0 0 8px; }
     .learn-screen > [data-action="report"] { display: none; }
-  </style>
+    :root { --navy:#20211f; --navy-2:#353632; --teal:#ff684d; --teal-dark:#db4d37; --lime:#e5f678; --paper:#f5f3ed; --surface:#fffdfa; --ink:#252622; --muted:#85847c; --line:#e5e2d9; --soft-teal:#edf0e8; --safe-bottom:max(16px,env(safe-area-inset-bottom)); }
+    body { background:#e4e1d9; }
+    .prototype-shell { min-height:100dvh; display:flex; justify-content:center; align-items:center; padding:20px; }
+    .desk-copy { display:none; }
+    .phone { width:min(430px,100vw); height:min(900px,calc(100dvh - 40px)); min-height:620px; max-height:none; border:6px solid #20211f; border-radius:36px; background:var(--paper); box-shadow:0 28px 90px rgba(27,27,24,.24); }
+    .phone::before { width:92px; height:19px; background:#20211f; }
+    #app { height:100%; }
+    .screen { padding:42px 22px 24px; }
+    .home-screen { height:100%; overflow-y:auto; background:var(--paper); }
+    .home-topbar { display:flex; align-items:center; justify-content:space-between; min-height:43px; }
+    .brand { gap:9px; color:#21231f; font-size:16px; font-weight:800; letter-spacing:-.045em; }
+    .brand-mark { width:29px; height:29px; background:#ff684d; border-radius:10px 10px 10px 3px; transform:rotate(-5deg); }
+    .brand-mark span { transform:rotate(5deg); font-size:13px; }
+    .home-topbar .icon-button { color:#31332e; width:42px; height:42px; }
+    .home-kicker { display:flex; justify-content:space-between; margin:30px 1px 0; color:#807f76; font-size:9px; font-weight:850; letter-spacing:.14em; }
+    .home-kicker span { color:#a7a49a; }
+    .home-title { margin:12px 0 8px; color:#22231f; font-size:43px; line-height:.98; letter-spacing:-.075em; font-weight:850; }
+    .home-subtitle { margin:0; color:#797971; font-size:13px; }
+    .home-feature { position:relative; isolation:isolate; display:block; overflow:hidden; width:100%; height:214px; margin:23px 0 23px; padding:0; border:0; border-radius:22px; background:#333; color:#fff; text-align:left; cursor:pointer; }
+    .home-feature-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%; transition:transform .45s ease; }
+    .home-feature:hover .home-feature-photo { transform:scale(1.035); }
+    .feature-shade { position:absolute; z-index:1; inset:0; background:linear-gradient(180deg,rgba(13,17,13,.34),transparent 38%,rgba(13,17,13,.72)); }
+    .feature-meta { position:absolute; z-index:2; top:15px; left:16px; right:16px; display:flex; justify-content:space-between; font-size:9px; font-weight:800; letter-spacing:.12em; }
+    .feature-meta span:last-child { color:#e9ebdf; }
+    .feature-cta { position:absolute; z-index:2; left:17px; right:16px; bottom:16px; display:flex; align-items:center; justify-content:space-between; }
+    .feature-cta strong { display:block; font-size:21px; letter-spacing:-.055em; }
+    .feature-cta small { display:block; margin-top:3px; color:rgba(255,255,255,.78); font-size:11px; }
+    .feature-arrow { width:39px; height:39px; display:grid; place-items:center; border-radius:50%; background:#e5f678; color:#252622; }
+    .home-resume { width:100%; display:flex; align-items:center; gap:11px; padding:12px 0 16px; border:0; border-top:1px solid var(--line); background:transparent; color:#252622; text-align:left; cursor:pointer; }
+    .home-resume > span:nth-child(2) { flex:1; } .resume-mark { width:33px; height:33px; display:grid; place-items:center; border-radius:11px; background:#fce4dc; color:#d8513d; font-size:17px; }
+    .home-resume strong,.home-resume small { display:block; } .home-resume strong { font-size:12px; } .home-resume small { margin-top:3px; color:#85847c; font-size:10px; }
+    .home-resume > .icon { width:16px; color:#9a9991; }
+    .topic-heading { display:flex; align-items:center; justify-content:space-between; margin:3px 1px 8px; }
+    .topic-heading h2 { margin:0; color:#282924; font-size:15px; letter-spacing:-.035em; }
+    .topic-heading span { color:#96948b; font-size:9px; font-weight:800; letter-spacing:.1em; }
+    .topic-list { display:flex; flex-direction:column; }
+    .topic-row { position:relative; width:100%; min-height:67px; display:flex; align-items:center; gap:11px; padding:9px 2px; border:0; border-bottom:1px solid #e6e3da; background:transparent; color:#292a25; text-align:left; cursor:pointer; }
+    .topic-row:hover { background:rgba(255,255,255,.48); }
+    .topic-index { width:19px; color:#a6a399; font-size:9px; font-weight:750; }
+    .topic-symbol { width:37px; height:37px; margin:0; display:grid; place-items:center; border-radius:12px; background:#ebe9df!important; font-size:18px; }
+    .topic-copy { flex:1; }.topic-copy strong,.topic-copy small { display:block; }
+    .topic-copy strong { font-size:12px; letter-spacing:-.02em; }.topic-copy small { margin-top:3px; color:#8a8980; font-size:10px; }
+    .topic-arrow { color:#aaa89f; }.topic-arrow .icon { width:17px; height:17px; }
+    .home-footnote { margin:15px 0 0; color:#aaa89f; font-size:9px; text-align:center; }
+    .learn-screen { position:relative; width:100%; height:100%; min-height:100%; padding:0!important; overflow:hidden; background:#111; }
+    .learning-top { position:absolute; z-index:7; top:0; left:0; right:0; padding:14px 13px 16px; background:linear-gradient(rgba(9,13,12,.55),transparent); }
+    .learning-top .topic-name { display:none; }.learning-top .count { color:#fff; text-shadow:0 1px 8px #0008; font-size:12px; }
+    .learning-top .icon-button { width:42px; height:42px; color:white; background:rgba(22,25,22,.42); backdrop-filter:blur(10px); }
+    .learn-screen > .progress-track { position:absolute; z-index:7; top:61px; left:19px; width:calc(100% - 38px); height:2px; margin:0; background:rgba(255,255,255,.4); }
+    .learn-screen .progress-value { background:#e5f678; }
+    .learning-card { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; }
+    .sign-scene { position:absolute; inset:0; height:auto; margin:0; border-radius:0; box-shadow:none; background:#202522; }
+    .sign-scene::before { z-index:1; background:linear-gradient(to bottom,rgba(8,12,10,.18),transparent 24%,transparent 58%,rgba(8,12,10,.68)); }
+    .sign-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:0; user-select:none; -webkit-user-drag:none; }
+    .sign-scene.photo-contain { background-image:var(--photo-bg); background-size:cover; background-position:center; }
+    .sign-scene.photo-contain .sign-photo { object-fit:contain; }
+    .photo-credit { position:absolute; z-index:2; left:0; right:0; bottom:68px; padding:5px 13px; text-align:right; font-size:8px; background:none; opacity:.8; }
+    .photo-credit a { color:#fff; text-decoration:none; }
+    .korean-word { position:absolute; z-index:3; left:22px; right:22px; bottom:169px; margin:0; color:white; font-family:"Malgun Gothic",system-ui,sans-serif; font-size:clamp(29px,8vw,42px); line-height:1.08; letter-spacing:-.075em; text-shadow:0 2px 16px rgba(0,0,0,.65); }
+    .dictionary-trigger { position:absolute; z-index:4; left:18px; bottom:112px; min-height:42px; display:flex; align-items:center; gap:8px; padding:0 13px 0 8px; border:1px solid rgba(255,255,255,.6); border-radius:99px; color:#fff; background:rgba(18,23,19,.68); backdrop-filter:blur(10px); font-size:11px; font-weight:750; cursor:pointer; }
+    .dictionary-glyph { width:27px; height:27px; display:grid; place-items:center; border-radius:50%; background:#e5f678; color:#272922; font-size:11px; font-weight:900; }
+    .sign-listen { position:absolute; z-index:4; right:18px; bottom:112px; width:auto; min-height:42px; margin:0; padding:0 14px; border:1px solid rgba(255,255,255,.6); border-radius:99px; color:white; background:rgba(18,23,19,.68); backdrop-filter:blur(10px); font-size:11px; }
+    .sign-listen:hover { color:white; background:rgba(18,23,19,.9); }
+    .swipe-feedback { z-index:8; top:47%; left:16px; right:16px; }
+    .swipe-feedback span { padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.76); color:white; background:rgba(22,25,22,.74); backdrop-filter:blur(8px); font-size:13px; }
+    .learn-screen.swiping-left [data-swipe-target="unknown"],.learn-screen.swiping-right [data-swipe-target="know"] { background:#ff684d; }
+    .learning-actions { position:absolute; z-index:7; left:0; right:0; bottom:0; padding:15px 14px var(--safe-bottom); margin:0; background:linear-gradient(transparent,rgba(8,12,10,.88) 40%); }
+    .swipe-hint { display:block; margin:0; color:rgba(255,255,255,.86); font-size:10px; text-align:center; }
+    .swipe-result.good::before { background:radial-gradient(circle at center,rgba(229,246,120,.8),rgba(255,104,77,.23) 28%,transparent 65%); }
+    .swipe-result.bad::before { background:radial-gradient(ellipse at center,rgba(20,23,20,.35),rgba(9,10,9,.9)); }
+    .primary { background:#22231f; }.primary:hover { background:#3a3b35; }
+    .secondary { color:#292a25; border-color:#dedbd2; }
+    .sheet-backdrop { backdrop-filter:blur(5px); background:rgba(20,21,18,.48); }
+    .bottom-sheet { background:#faf9f5; border-radius:28px 28px 0 0; padding:12px 23px calc(22px + env(safe-area-inset-bottom)); box-shadow:0 -18px 60px rgba(18,20,16,.26); }
+    .grab { width:36px; height:4px; border-radius:8px; background:#d8d6cd; margin:0 auto 16px; }
+    .sheet-head { margin-bottom:16px; }.sheet-head h2 { color:#242520; }
+    .sheet-kicker { align-self:center; color:#99978e; font-size:9px; font-weight:850; letter-spacing:.16em; }
+    .dictionary-headword { padding:18px; border-radius:19px; background:#efeee7; }
+    .dictionary-word-label,.meaning-label { color:#8d8a7e; font-size:9px; font-weight:850; letter-spacing:.14em; }
+    .dictionary-headword h2 { margin:7px 0 10px; color:#242520; font-family:"Malgun Gothic",system-ui,sans-serif; font-size:38px; line-height:1.1; letter-spacing:-.06em; }
+    .dictionary-pronunciation { display:flex; align-items:center; gap:9px; margin:0 0 12px; color:#66675e; font-size:12px; }
+    .dictionary-pronunciation span { color:#96948a; font-size:9px; font-weight:850; letter-spacing:.12em; }.dictionary-pronunciation strong { color:#373831; font-size:13px; font-weight:650; }
+    .dictionary-category { display:inline-flex; border-radius:99px; padding:6px 10px; background:#fffdfa; color:#77766e; font-size:10px; }
+    .dictionary-section { padding:21px 3px 12px; }.dictionary-section .meaning { margin:7px 0; color:#242520; font-size:22px; }.dictionary-section .context { color:#77766f; font-size:13px; }
+    .dictionary-audio { width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:0 15px; border:1px solid #e2dfd5; border-radius:15px; background:#fffdfa; color:#292a25; text-align:left; font-size:13px; font-weight:750; cursor:pointer; }
+    .dictionary-audio .icon { width:20px; height:20px; color:#e35a43; }.dictionary-audio.playing { border-color:#ffad9c; background:#fff4f0; }.audio-chevron { margin-left:auto; color:#a4a198; font-size:24px; }
+    .dictionary-back { margin-top:10px; }
+    @media(max-width:600px) { .prototype-shell { padding:0; min-height:100dvh; align-items:stretch; } .phone { width:100vw; height:100dvh; min-height:0; max-height:none; border:0; border-radius:0; box-shadow:none; } .phone::before { display:none; } .home-screen { padding: max(24px,env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom)); } }  </style>
 </head>
 <body>
   <main class="prototype-shell">
@@ -319,15 +406,15 @@
 
     const cards = [
       { id: 'food-1', topic: 'food', sign: '김밥', meaning: 'Gimbap (seaweed rice roll)', context: 'A common menu item at snack shops and casual restaurants.', scene: 'food', audio: 'assets/audio/food-gimbap.mp3', photo: 'assets/focus/food-1.jpg', alt: '한식 메뉴 사진 위에 강조한 김밥 간판', source: 'https://commons.wikimedia.org/wiki/File:%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5_%ED%96%89%EC%8B%A0%EC%97%AD%EC%A0%90_%EA%B8%B0%EB%B3%B8_%EA%B9%80%EB%B0%A5%2C_%EB%9D%BC%EB%B3%B6%EC%9D%B4.jpg', author: '우영맨 (upload: Explicit)', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', contain: true },
-      { id: 'food-2', topic: 'food', sign: '떡볶이', meaning: 'Spicy rice cakes', context: '분식집이나 시장에서 많이 찾는 매콤한 떡 요리입니다.', scene: 'food', audio: 'assets/audio/food-tteokbokki.mp3', photo: 'assets/focus/food-2.jpg', alt: '떡볶이 실제 음식 사진과 한글 이름', source: 'https://commons.wikimedia.org/wiki/File:Tteokbokki_in_korea.jpg', author: 'Suohros', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', contain: true },
-      { id: 'food-3', topic: 'food', sign: '비빔밥', meaning: 'Mixed rice with vegetables', context: '밥과 여러 가지 나물을 함께 비벼 먹는 대표 한식입니다.', scene: 'food', audio: 'assets/audio/food-bibimbap.mp3', photo: 'assets/focus/food-3.jpg', alt: '비빔밥 실제 음식 사진과 한글 이름', source: 'https://commons.wikimedia.org/wiki/File:Korean_Bibimbap.jpg', author: 'Shene81', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', contain: true },
-      { id: 'food-4', topic: 'food', sign: '불고기', meaning: 'Marinated beef', context: '양념한 소고기 요리로 밥과 함께 자주 먹습니다.', scene: 'food', audio: 'assets/audio/food-bulgogi.mp3', photo: 'assets/focus/food-4.jpg', alt: '불고기 실제 음식 사진과 한글 이름', source: 'https://commons.wikimedia.org/wiki/File:Bulgogi_in_Seoul.jpg', author: 'Brücke-Osteuropa', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', contain: true },
-      { id: 'move-1', topic: 'move', sign: '출입구', meaning: 'Entrance / exit', context: '역이나 건물의 들어가고 나오는 곳을 가리킵니다.', scene: 'move', audio: 'assets/audio/transport-entrance-exit.mp3', photo: 'assets/focus/move-1.jpg', alt: '서울 신촌역 7번 출입구 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: 'center 38%', contain: true },
-      { id: 'move-2', topic: 'move', sign: '환승', meaning: 'Transfer', context: '다른 지하철 노선이나 버스로 갈아타는 곳에서 봅니다.', scene: 'move', audio: 'assets/audio/transport-transfer.mp3', photo: 'assets/transfer-gate.jpg', alt: '동작역 환승 게이트와 환승 안내', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 12%' },
-      { id: 'move-3', topic: 'move', sign: '출구', meaning: 'Exit', context: '역에서 지상이나 거리로 나가는 길을 찾을 때 봅니다.', scene: 'move', audio: 'assets/audio/transport-exit.mp3', photo: 'assets/focus/move-3.jpg', alt: '동작역 안내판에 적힌 출구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: '31% 10%', contain: true },
-      { id: 'move-4', topic: 'move', sign: '환승게이트', meaning: 'Transfer gate', context: '환승 통로에 있는 개찰구에서 반복해서 보이는 표현입니다.', scene: 'move', audio: 'assets/audio/transport-transfer-gate.mp3', photo: 'assets/transfer-gate.jpg', alt: '환승게이트라고 적힌 지하철 개찰구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 88%' },
-      { id: 'shop-1', topic: 'shop', sign: '환전', meaning: 'Currency exchange', context: '여행 중 현금을 바꿀 수 있는 곳을 찾을 때 봅니다.', scene: 'shop', audio: 'assets/audio/shopping-currency-exchange.mp3', photo: 'assets/seoul-shop-signs.jpg', alt: '명동 환전소 간판의 환전 문구', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: '38% 68%' },
-      { id: 'life-1', topic: 'life', sign: '화장실', meaning: 'Restroom', context: '식당, 역, 쇼핑몰에서 화장실을 찾을 때 필요한 표현입니다.', scene: 'life', audio: 'assets/audio/daily-restroom.mp3', photo: 'assets/gusan-restroom-context.jpg', alt: '구산역 화장실 안내판과 역 내부 통로', source: 'https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG', author: '쉰지식인', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' }
+      { id: 'food-2', topic: 'food', sign: '떡볶이', meaning: 'Spicy rice cakes', context: 'A popular spicy rice cake dish sold at snack shops and markets.', scene: 'food', audio: 'assets/audio/food-tteokbokki.mp3', photo: 'assets/focus/food-2.jpg', alt: '떡볶이 실제 음식 사진과 한글 이름', source: 'https://commons.wikimedia.org/wiki/File:Tteokbokki_in_korea.jpg', author: 'Suohros', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', contain: true },
+      { id: 'food-3', topic: 'food', sign: '비빔밥', meaning: 'Mixed rice with vegetables', context: 'A classic Korean dish of rice mixed with vegetables.', scene: 'food', audio: 'assets/audio/food-bibimbap.mp3', photo: 'assets/focus/food-3.jpg', alt: '비빔밥 실제 음식 사진과 한글 이름', source: 'https://commons.wikimedia.org/wiki/File:Korean_Bibimbap.jpg', author: 'Shene81', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', contain: true },
+      { id: 'food-4', topic: 'food', sign: '불고기', meaning: 'Marinated beef', context: 'Thinly sliced marinated beef, often served with rice.', scene: 'food', audio: 'assets/audio/food-bulgogi.mp3', photo: 'assets/focus/food-4.jpg', alt: '불고기 실제 음식 사진과 한글 이름', source: 'https://commons.wikimedia.org/wiki/File:Bulgogi_in_Seoul.jpg', author: 'Brücke-Osteuropa', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', contain: true },
+      { id: 'move-1', topic: 'move', sign: '출입구', meaning: 'Entrance / exit', context: 'Marks an entrance or exit in a station or building.', scene: 'move', audio: 'assets/audio/transport-entrance-exit.mp3', photo: 'assets/focus/move-1.jpg', alt: '서울 신촌역 7번 출입구 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: 'center 38%', contain: true },
+      { id: 'move-2', topic: 'move', sign: '환승', meaning: 'Transfer', context: 'Follow this sign to change subway lines or transfer to a bus.', scene: 'move', audio: 'assets/audio/transport-transfer.mp3', photo: 'assets/transfer-gate.jpg', alt: '동작역 환승 게이트와 환승 안내', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 12%' },
+      { id: 'move-3', topic: 'move', sign: '출구', meaning: 'Exit', context: 'Follow this sign to find your way out of a station.', scene: 'move', audio: 'assets/audio/transport-exit.mp3', photo: 'assets/focus/move-3.jpg', alt: '동작역 안내판에 적힌 출구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: '31% 10%', contain: true },
+      { id: 'move-4', topic: 'move', sign: '환승게이트', meaning: 'Transfer gate', context: 'Look for this at gates along a subway transfer route.', scene: 'move', audio: 'assets/audio/transport-transfer-gate.mp3', photo: 'assets/transfer-gate.jpg', alt: '환승게이트라고 적힌 지하철 개찰구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 88%' },
+      { id: 'shop-1', topic: 'shop', sign: '환전', meaning: 'Currency exchange', context: 'Look for this when you need to exchange cash.', scene: 'shop', audio: 'assets/audio/shopping-currency-exchange.mp3', photo: 'assets/seoul-shop-signs.jpg', alt: '명동 환전소 간판의 환전 문구', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: '38% 68%' },
+      { id: 'life-1', topic: 'life', sign: '화장실', meaning: 'Restroom', context: 'Use this word to find a restroom in restaurants, stations, and malls.', scene: 'life', audio: 'assets/audio/daily-restroom.mp3', photo: 'assets/gusan-restroom-context.jpg', alt: '구산역 화장실 안내판과 역 내부 통로', source: 'https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG', author: '쉰지식인', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' }
     ];
 
     const stored = JSON.parse(localStorage.getItem('signKoreanPrototypeV2') || '{}');
@@ -506,22 +593,21 @@
         activeAudio.currentTime = 0;
         activeAudio = null;
       }
-      const button = document.querySelector('[data-action="listen"]');
-      if (button) {
+      document.querySelectorAll('[data-action="listen"]').forEach(button => {
         button.classList.remove('playing');
-        button.innerHTML = `${icon('play')} <span>Listen</span>`;
-      }
+        button.innerHTML = `${icon('play')}<span>${button.classList.contains('dictionary-audio') ? 'Hear pronunciation' : 'Listen'}</span>`;
+      });
     }
 
-    async function playAudio() {
-      const button = document.querySelector('[data-action="listen"]');
+    async function playAudio(event) {
+      const button = event?.currentTarget || document.querySelector('.sign-listen');
       const card = currentCard();
       if (!button || !card?.audio) return;
       stopAudio();
       const player = new Audio(card.audio);
       activeAudio = player;
       button.classList.add('playing');
-      button.innerHTML = `${icon('pause')} <span>Playing</span>`;
+      button.innerHTML = `${icon('pause')}<span>Playing</span>`;
       player.addEventListener('ended', stopAudio, { once: true });
       player.addEventListener('error', () => {
         if (activeAudio === player) stopAudio();
@@ -533,7 +619,6 @@
         showToast('Could not play audio.');
       }
     }
-
     function toggleDownload(id) {
       if (state.downloaded[id]) {
         state.downloaded[id] = false;
@@ -547,47 +632,27 @@
 
     function homeView() {
       const session = state.currentSession;
+      const feature = cards[0];
       return `
         <div class="screen home-screen">
-          <div class="topbar">
-            <div class="brand"><span class="brand-mark"><span>가</span></span>Sign Korean</div>
-            <button class="icon-button" data-nav="settings" aria-label="Open settings">${icon('settings')}</button>
-          </div>
-          <p class="eyebrow">Everyday Korean, in context</p>
-          <h1 class="page-title">What will you notice today?</h1>
-          <p class="page-subtitle">Learn the signs you will see around Korea — one quick card at a time.</p>
-          <button class="quick-card" data-action="quick">
-            <span class="quick-label">Quick learning</span>
-            <span class="quick-title">Start a 5-sign round</span>
-            <span class="quick-caption">A short mix from your saved cards</span>
-            <span class="quick-arrow">${icon('arrowRight')}</span>
-          </button>
-          ${session ? `<div class="section-head"><h2>Pick up where you left off</h2></div>
-          <button class="continue-card" data-action="continue">
-            <span class="continue-icon">${icon('reset')}</span>
-            <span><strong>Continue ${escapeHTML(session.title)}</strong><small>${session.cursor + 1} of ${session.queue.length} cards remaining</small></span>
-            <span class="setting-trailing">${icon('arrowRight')}</span>
-          </button>` : ''}
-          <div class="section-head"><h2>Choose a topic</h2><span>${cards.length} cards</span></div>
-          <div class="topic-grid">
-            ${topics.map(item => {
-              return `<button class="topic-card ${item.theme}" data-topic="${item.id}" aria-label="Open ${item.name}">
-                <span class="topic-symbol">${item.icon}</span>
-                <strong>${item.name}</strong>
-                <small>${item.count} signs · Free</small>
-                <span class="topic-state">${item.count} cards</span>
-              </button>`;
-            }).join('')}
-          </div>
-          <p class="home-footnote">Learn from real Korean signs and menus.</p>
+          <header class="home-topbar"><div class="brand"><span class="brand-mark"><span>가</span></span><span>Sign Korean</span></div><button class="icon-button" data-nav="settings" aria-label="Settings">${icon('settings')}</button></header>
+          <div class="home-kicker">YOUR KOREAN FIELD GUIDE <span>01 / 10</span></div>
+          <h1 class="home-title">Korea, one<br>sign at a time.</h1>
+          <p class="home-subtitle">Learn what you see. Use it as you go.</p>
+          <button class="home-feature" data-action="quick" aria-label="Start a quick round"><img class="home-feature-photo" src="${feature.photo}" alt="A Korean sign in its everyday setting" draggable="false"><span class="feature-shade"></span><span class="feature-meta"><span>FIELD NOTES</span><span>02 MIN · 5 SIGNS</span></span><span class="feature-cta"><span><strong>Take a quick round</strong><small>Useful Korean for your day</small></span><span class="feature-arrow">${icon('arrowRight')}</span></span></button>
+          ${session ? `<button class="home-resume" data-action="continue"><span class="resume-mark">↗</span><span><strong>Pick up where you left off</strong><small>${escapeHTML(session.title)} · ${session.cursor + 1} of ${session.queue.length}</small></span>${icon('arrowRight')}</button>` : ''}
+          <div class="topic-heading"><h2>Choose a situation</h2><span>${cards.length} WORDS</span></div>
+          <div class="topic-list">${topics.map((item,index) => `<button class="topic-row ${item.theme}" data-topic="${item.id}"><span class="topic-index">0${index+1}</span><span class="topic-symbol">${item.icon}</span><span class="topic-copy"><strong>${item.name}</strong><small>${item.count} words for real life</small></span><span class="topic-arrow">${icon('arrowRight')}</span></button>`).join('')}</div>
+          <p class="home-footnote">Made for the moments you need it.</p>
         </div>`;
     }
-
     function scene(card) {
       const photoClass = card.contain ? ' photo-contain' : '';
       const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
       return `<figure class="sign-scene${photoClass}" style="--photo-bg: url('${card.photo}')">
         <img class="sign-photo" src="${card.photo}" alt="${card.alt}" draggable="false" loading="eager"${photoStyle}>
+        <button class="dictionary-trigger" data-action="dictionary"><span class="dictionary-glyph">Aa</span><span>Meaning &amp; pronunciation</span></button>
+        <button class="listen sign-listen" data-action="listen" aria-label="Listen to ${escapeHTML(card.sign)}">${icon('play')} <span>Listen</span></button>
         ${card.source ? `<figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">Photo: ${card.author} · <span>${card.license}</span></a></figcaption>` : ''}
       </figure>`;
     }
@@ -608,7 +673,8 @@
           <article class="learning-card" id="learningCard" aria-label="${escapeHTML(card.sign)} card">
             ${scene(card)}
             <h1 class="korean-word">${escapeHTML(card.sign)}</h1>
-            <button class="listen sign-listen" data-action="listen" aria-label="Listen to ${escapeHTML(card.sign)}">${icon('play')} <span>Listen</span></button>
+
+
 
           </article>
           <div class="swipe-feedback" aria-live="polite"><span data-swipe-target="unknown">← Not sure</span><span data-swipe-target="know">I know →</span></div>
@@ -669,6 +735,12 @@
         </div>`;
     }
 
+    function dictionarySheet() {
+      const card = currentCard();
+      if (!card) return '';
+      const pronunciation = { '김밥':'gim-bap', '떡볶이':'tteok-bokki', '비빔밥':'bibim-bap', '불고기':'bul-go-gi', '출입구':'chu-rip-gu', '환승':'hwan-seung', '출구':'chul-gu', '환승게이트':'hwan-seung-gei-teu', '환전':'hwan-jeon', '화장실':'hwa-jang-sil' }[card.sign] || '';
+      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet dictionary-modal" aria-modal="true" role="dialog" aria-label="Word meaning and pronunciation"><div class="grab"></div><div class="sheet-head"><span class="sheet-kicker">WORD GUIDE</span><button class="icon-button" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div><div class="dictionary-headword"><span class="dictionary-word-label">KOREAN</span><h2>${escapeHTML(card.sign)}</h2><div class="dictionary-pronunciation"><span>PRONUNCIATION</span><strong>${pronunciation}</strong></div><span class="dictionary-category">${escapeHTML(topic(card.topic).name)}</span></div><div class="dictionary-section"><span class="meaning-label">MEANING</span><p class="meaning">${escapeHTML(card.meaning)}</p><p class="context">${escapeHTML(card.context || '')}</p></div><button class="dictionary-audio" data-action="listen">${icon('play')}<span>Hear pronunciation</span><span class="audio-chevron">›</span></button><button class="secondary dictionary-back" data-action="close-sheet">Back to sign</button></section>`;
+    }
     function reportSheet() {
       const card = currentCard();
       if (!card) return '';
@@ -687,6 +759,7 @@
       app.querySelectorAll('[data-action="quick"]').forEach(button => button.addEventListener('click', startQuickRound));
       app.querySelectorAll('[data-action="review-unknown"]').forEach(button => button.addEventListener('click', startUnknownReview));
       app.querySelectorAll('[data-action="finish-home"]').forEach(button => button.addEventListener('click', finishToHome));
+      app.querySelectorAll('[data-action="dictionary"]') .forEach(button => button.addEventListener('click', () => { state.sheet = { type: 'dictionary' }; render(); }));
       app.querySelectorAll('[data-action="continue"]').forEach(button => button.addEventListener('click', continueSession));
       app.querySelectorAll('[data-action="listen"]').forEach(button => button.addEventListener('click', playAudio));
       app.querySelectorAll('[data-action="report"]').forEach(button => button.addEventListener('click', () => { state.sheet = { type: 'report' }; render(); }));
@@ -748,6 +821,7 @@
       app.innerHTML = (views[state.screen] || homeView)();
       if (state.sheet?.type === 'report') app.insertAdjacentHTML('beforeend', reportSheet());
       if (state.sheet?.type === 'download') app.insertAdjacentHTML('beforeend', downloadSheet(state.sheet.topicId));
+      if (state.sheet?.type === 'dictionary') app.insertAdjacentHTML('beforeend', dictionarySheet());
       attachEvents();
     }
 
@@ -755,6 +829,12 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
