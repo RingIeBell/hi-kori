@@ -47,3 +47,9 @@ Photo credits
    Source: https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%9E%A5%EC%8B%A4.jpg
    License: Depicted sign text marked public domain as ineligible for copyright under Korean law.
    Changes: None.
+
+9. Gusan Station Public toilet.JPG (assets/gusan-restroom-context.jpg)
+   Author: 쉰지식인
+   Source: https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG
+   License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+   Changes: Used as a single unmodified photograph showing the 화장실 sign in the station corridor.
