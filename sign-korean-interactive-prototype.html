@@ -164,6 +164,25 @@
     .flying-right { animation: flyRight .22s ease-in forwards; }
     @keyframes flyLeft { to { opacity: 0; transform: translateX(-125%) rotate(-5deg); } }
     @keyframes flyRight { to { opacity: 0; transform: translateX(125%) rotate(5deg); } }
+    .swipe-result { position: absolute; z-index: 12; inset: 0; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
+    .swipe-result strong { position: relative; z-index: 2; color: white; font-size: clamp(48px, 15vw, 76px); line-height: 1; font-weight: 900; letter-spacing: -.065em; text-align: center; text-shadow: 0 5px 26px rgba(0,0,0,.45); animation: resultTextPop .46s cubic-bezier(.16,1.4,.4,1) both; }
+    .swipe-result.good::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255,244,177,.78), rgba(255,190,78,.22) 24%, transparent 62%); animation: goodFlash 1.05s ease-out both; }
+    .swipe-result.bad::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(12,16,22,.35), rgba(8,10,15,.88)); animation: badGloom 1.05s ease-out both; }
+    .swipe-result.bad strong { color: #f2eee9; text-shadow: 0 3px 25px #000; }
+    .confetti-burst { position: absolute; z-index: 3; left: 50%; top: 48%; width: 1px; height: 1px; }
+    .confetti-burst i { position: absolute; left: 0; top: 0; width: 9px; height: 15px; border-radius: 2px; background: hsl(var(--hue) 92% 60%); animation: confettiPop .95s cubic-bezier(.15,.7,.3,1) var(--delay) both; }
+    .confetti-burst i:nth-child(3n) { width: 12px; height: 8px; border-radius: 50%; }
+    .crack-lines { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0,0,0,.9)); animation: crackFlash 1.05s ease-out both; }
+    .crack-lines path { fill: none; stroke: rgba(255,255,255,.96); stroke-width: 3; stroke-linecap: square; stroke-linejoin: bevel; stroke-dasharray: 900; stroke-dashoffset: 900; animation: crackDraw .48s cubic-bezier(.2,.8,.3,1) both; }
+    .crack-lines path:nth-child(2) { animation-delay: .08s; stroke-width: 2; }
+    .crack-lines path:nth-child(3) { animation-delay: .14s; stroke-width: 2; }
+    @keyframes resultTextPop { 0% { opacity: 0; transform: scale(.35) rotate(-8deg); } 70% { opacity: 1; transform: scale(1.12) rotate(2deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes goodFlash { 0% { opacity: 0; transform: scale(.25); } 24% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+    @keyframes badGloom { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: .15; } }
+    @keyframes confettiPop { 0% { opacity: 0; transform: rotate(var(--angle)) translateX(0) scale(.2); } 12% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--angle)) translateX(var(--distance)) rotate(420deg) scale(.55); } }
+    @keyframes crackDraw { to { stroke-dashoffset: 0; } }
+    @keyframes crackFlash { 0% { opacity: 0; } 16% { opacity: 1; } 100% { opacity: .78; } }
+    @media (prefers-reduced-motion: reduce) { .swipe-result *, .swipe-result::before { animation-duration: .01ms !important; animation-delay: 0ms !important; } }
     .toast { position: absolute; z-index: 35; left: 50%; bottom: 26px; transform: translate(-50%, 16px); opacity: 0; padding: 10px 13px; width: max-content; max-width: calc(100% - 38px); color: white; background: rgba(22,50,79,.94); box-shadow: 0 8px 22px rgba(19,41,61,.22); border-radius: 12px; font-size: 12px; transition: .18s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .summary { text-align: center; padding-top: 59px; }
@@ -445,12 +464,29 @@
       if (state.settings.autoPlay) playAudio();
     }
 
+    function showSwipeResult(kind) {
+      const screen = document.querySelector('.learn-screen');
+      if (!screen) return;
+      if (kind === 'know') {
+        const sparks = Array.from({ length: 22 }, (_, i) => {
+          const angle = Math.round((360 / 22) * i + (i % 3) * 7);
+          const distance = 105 + ((i * 37) % 190);
+          const hue = (i * 47 + 18) % 360;
+          const delay = (i % 4) * 18;
+          return `<i style="--angle:${angle}deg;--distance:${distance}px;--hue:${hue};--delay:${delay}ms"></i>`;
+        }).join('');
+        screen.insertAdjacentHTML('beforeend', `<div class="swipe-result good" aria-live="assertive"><strong>I know!</strong><div class="confetti-burst">${sparks}</div></div>`);
+      } else {
+        screen.insertAdjacentHTML('beforeend', `<div class="swipe-result bad" aria-live="assertive"><svg class="crack-lines" viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M225 355 197 391 218 414 180 447 205 473 168 509 188 535 151 579 176 600 151 649"/><path d="M198 391 158 382 139 350 110 337M218 414 259 399 276 369 311 351M180 447 145 460 125 492 92 510M205 473 246 478 271 510 307 518M168 509 128 529 117 559 82 579M188 535 227 548 248 580 285 599M176 600 213 615 226 650 257 672"/><path d="M225 355 250 326 244 294 270 265 260 231M151 649 129 683 139 714 116 744"/></svg><strong>Not sure...</strong></div>`);
+      }
+    }
     function answer(kind) {
       const session = state.currentSession;
       if (!session || session.answering) return;
       session.unknown ||= [];
       stopAudio();
       session.answering = true;
+      showSwipeResult(kind);
       const cardEl = document.querySelector('.learning-card');
       if (cardEl) cardEl.classList.add(kind === 'know' ? 'flying-right' : 'flying-left');
       const currentId = session.queue[session.cursor];
@@ -462,7 +498,7 @@
       setTimeout(() => {
         if (session.cursor >= session.queue.length) setScreen('summary');
         else { session.answering = false; render(); }
-      }, state.settings.reduceMotion ? 60 : 210);
+      }, state.settings.reduceMotion ? 80 : 1050);
     }
     function stopAudio() {
       if (activeAudio) {
@@ -719,6 +755,9 @@
   </script>
 </body>
 </html>
+
+
+
 
 
 
