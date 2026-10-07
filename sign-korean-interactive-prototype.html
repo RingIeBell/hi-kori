@@ -239,7 +239,7 @@
     .learning-card { position: absolute; inset: 0; height: 100%; }
     .sign-scene { position: absolute; inset: 0; height: auto; border-radius: 0; box-shadow: none; background: #20282d; }
     .sign-scene::before { z-index: 1; background: linear-gradient(to bottom, rgba(8,14,18,.22), transparent 28%, transparent 55%, rgba(8,14,18,.72)); }
-    .sign-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .sign-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; -webkit-user-drag: none; user-select: none; }
     .sign-scene.photo-contain { background-image: var(--photo-bg); background-size: cover; background-position: center; }
     .sign-scene.photo-contain .sign-photo { object-fit: contain; }
     .scene-food .sign-photo, .scene-shop .sign-photo, .scene-life .sign-photo { object-position: 38% center; }
@@ -491,7 +491,7 @@
       const photoClass = card.contain ? ' photo-contain' : '';
       const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
       return `<figure class="sign-scene${photoClass}" style="--photo-bg: url('${card.photo}')">
-        <img class="sign-photo" src="${card.photo}" alt="${card.alt}" loading="eager"${photoStyle}>
+        <img class="sign-photo" src="${card.photo}" alt="${card.alt}" draggable="false" loading="eager"${photoStyle}>
         <figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">사진: ${card.author} · <span>${card.license}</span></a></figcaption>
       </figure>`;
     }
@@ -627,6 +627,7 @@
       let startX = 0; let currentX = 0; let active = false; let pointerId = null;
       card.addEventListener('pointerdown', event => {
         if (active || event.button !== 0 || event.target.closest('button, a, input, select, textarea, [data-no-swipe]')) return;
+        event.preventDefault();
         active = true; pointerId = event.pointerId; startX = event.clientX; currentX = startX;
         card.setPointerCapture(pointerId);
       });
@@ -638,6 +639,7 @@
       });
       const end = (event, cancelled = false) => {
         if (!active || (event && event.pointerId !== pointerId)) return;
+        if (event && Number.isFinite(event.clientX)) currentX = event.clientX;
         active = false;
         pointerId = null;
         const delta = currentX - startX;
