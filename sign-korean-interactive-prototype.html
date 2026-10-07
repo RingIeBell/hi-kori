@@ -240,16 +240,18 @@
     .sign-scene { position: absolute; inset: 0; height: auto; border-radius: 0; box-shadow: none; background: #20282d; }
     .sign-scene::before { z-index: 1; background: linear-gradient(to bottom, rgba(8,14,18,.22), transparent 28%, transparent 55%, rgba(8,14,18,.72)); }
     .sign-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .sign-scene.photo-contain { background-image: var(--photo-bg); background-size: cover; background-position: center; }
+    .sign-scene.photo-contain .sign-photo { object-fit: contain; }
     .scene-food .sign-photo, .scene-shop .sign-photo, .scene-life .sign-photo { object-position: 38% center; }
     .scene-move .sign-photo { object-position: center 48%; }
     .photo-credit { bottom: 63px; padding: 5px 9px; text-align: right; font-size: 8px; background: none; opacity: .86; }
-    .korean-word { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 171px; margin: 0; color: white; font-size: 40px; letter-spacing: -.06em; text-shadow: 0 2px 12px rgba(0,0,0,.58); }
+    .korean-word { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 171px; margin: 0; color: white; font-size: clamp(24px, 7.5vw, 40px); letter-spacing: -.06em; text-shadow: 0 2px 12px rgba(0,0,0,.58); }
     .show-meaning { position: absolute; z-index: 4; left: 20px; bottom: 91px; width: calc(100% - 40px); min-height: 48px; margin: 0; border: 1px solid rgba(255,255,255,.7); background: rgba(18,31,39,.72); backdrop-filter: blur(10px); }
     .meaning-panel { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: 145px; max-height: 40%; overflow-y: auto; margin: 0; padding: 13px 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 30px rgba(0,0,0,.22); }
     .learning-actions { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 16px var(--safe-bottom); margin: 0; background: linear-gradient(transparent, rgba(8,14,18,.82) 32%); }
     .swipe-hint { display: none; }
     .answer { min-height: 46px; }
-    .learn-screen > [data-action="report"] { position: absolute !important; z-index: 7; top: 67px; right: 12px; margin: 0 !important; color: white; background: rgba(16,25,32,.3); }
+    .learn-screen > [data-action="report"] { display: none; }
   </style>
 </head>
 <body>
@@ -275,7 +277,7 @@
       <p>Open a topic or start a five-sign round. Reveal the meaning, then swipe the sign card or use the two answer buttons.</p>
       <div class="design-note">
         <strong>Free by design</strong>
-        <p>All 80 signs are free. Twelve essential signs are always on the device; the rest can be downloaded by topic.</p>
+        <p>10개의 실제 간판과 메뉴 사진을 살펴보세요.</p>
       </div>
     </aside>
   </main>
@@ -285,35 +287,29 @@
     const toast = document.getElementById('toast');
 
     const topics = [
-      { id: 'food', name: 'Food & cafés', icon: '☕', count: 24, size: '8 MB', theme: 'food', base: 3 },
-      { id: 'move', name: 'Getting around', icon: '↔', count: 20, size: '7 MB', theme: 'move', base: 3 },
-      { id: 'shop', name: 'Shopping', icon: '◇', count: 18, size: '6 MB', theme: 'shop', base: 3 },
-      { id: 'life', name: 'Daily life', icon: '⌂', count: 18, size: '6 MB', theme: 'life', base: 3 }
+      { id: 'food', name: 'Food & menus', icon: '☕', count: 4, size: '2.7 MB', theme: 'food', base: 4 },
+      { id: 'move', name: 'Transport', icon: '↔', count: 4, size: '3.1 MB', theme: 'move', base: 4 },
+      { id: 'shop', name: 'Shopping', icon: '◇', count: 1, size: '2.1 MB', theme: 'shop', base: 1 },
+      { id: 'life', name: 'Daily essentials', icon: '⌂', count: 1, size: '0.2 MB', theme: 'life', base: 1 }
     ];
 
     const cards = [
-      { id: 'food-1', topic: 'food', sign: '포장 가능', roman: 'POJANG GANEUNG', meaning: 'Takeout is available.', context: 'The shop can prepare your order to take away.', scene: 'food', sub: 'TAKE OUT' },
-      { id: 'food-2', topic: 'food', sign: '영업 중', roman: 'YEONGEOP JUNG', meaning: 'Open', context: 'The café or restaurant is open for customers right now.', scene: 'food', sub: 'OPEN' },
-      { id: 'food-3', topic: 'food', sign: '주문 마감', roman: 'JUMUN MAGAM', meaning: 'Orders closed', context: 'The shop is no longer taking new orders today.', scene: 'food', sub: 'LAST ORDER' },
-      { id: 'food-4', topic: 'food', sign: '셀프 바', roman: 'SELF BAREU', meaning: 'Self-service station', context: 'You can pick up water, napkins, or side dishes yourself here.', scene: 'food', sub: 'SELF SERVICE' },
-      { id: 'move-1', topic: 'move', sign: '출입구', roman: 'CHULIPGU', meaning: 'Entrance / exit', context: 'This sign marks a way in or out of a station.', scene: 'move', sub: 'EXIT' },
-      { id: 'move-2', topic: 'move', sign: '환승', roman: 'HWANSEUNG', meaning: 'Transfer', context: 'Change to another subway line or bus here.', scene: 'move', sub: 'TRANSFER' },
-      { id: 'move-3', topic: 'move', sign: '승강장', roman: 'SEUNGGANGJANG', meaning: 'Platform', context: 'The place where you wait to board a train.', scene: 'move', sub: 'PLATFORM' },
-      { id: 'move-4', topic: 'move', sign: '우측 통행', roman: 'UCHEUK TONGHAENG', meaning: 'Keep right', context: 'Walk or stand on the right side to keep the way clear.', scene: 'move', sub: 'KEEP RIGHT' },
-      { id: 'shop-1', topic: 'shop', sign: '환전', roman: 'HWANJEON', meaning: 'Currency exchange', context: 'This shop exchanges one currency for another.', scene: 'shop', sub: 'TRY ON' },
-      { id: 'shop-2', topic: 'shop', sign: '계산대', roman: 'GYESANDAE', meaning: 'Checkout counter', context: 'Pay for your items at this counter.', scene: 'shop', sub: 'CHECKOUT' },
-      { id: 'shop-3', topic: 'shop', sign: '할인', roman: 'HALIN', meaning: 'Sale / discount', context: 'The price has been reduced for a limited time.', scene: 'shop', sub: 'SALE' },
-      { id: 'shop-4', topic: 'shop', sign: '교환·환불', roman: 'GYOHWAN · HWANBUL', meaning: 'Exchange · refund', context: 'Information about changing or returning a purchase.', scene: 'shop', sub: 'EXCHANGE' },
-      { id: 'life-1', topic: 'life', sign: '무인 아이스크림', roman: 'MUIN ICE CREAM', meaning: 'Unstaffed ice cream shop', context: 'A shop where customers choose and pay without staff at the counter.', scene: 'life', sub: 'SELF CHECKOUT' },
-      { id: 'life-2', topic: 'life', sign: '남녀 공용', roman: 'NAMNYEO GONGYONG', meaning: 'All-gender / shared', context: 'This facility is shared by all genders.', scene: 'life', sub: 'SHARED' },
-      { id: 'life-3', topic: 'life', sign: '금연 구역', roman: 'GEUMYEON GUYEOK', meaning: 'No-smoking area', context: 'Smoking is not allowed in this area.', scene: 'life', sub: 'NO SMOKING' },
-      { id: 'life-4', topic: 'life', sign: '휴무', roman: 'HYUMU', meaning: 'Closed today', context: 'The shop is taking a day off and is not open.', scene: 'life', sub: 'CLOSED' }
+      { id: 'food-1', topic: 'food', sign: '김밥', meaning: 'Gimbap (seaweed rice roll)', context: 'A common menu item at snack shops and casual restaurants.', scene: 'food', photo: 'assets/gimbap-sign.jpg', alt: '실제 음식점 간판에 적힌 김밥', source: 'https://commons.wikimedia.org/wiki/File:Gimbap_sign_logo.jpg', author: 'Hippietrail', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', contain: true },
+      { id: 'food-2', topic: 'food', sign: '오징어 먹물 파스타', meaning: 'Squid ink pasta', context: '메뉴에서 재료와 음식 종류를 함께 읽어 보세요.', scene: 'food', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 오징어 먹물 파스타', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '22% center' },
+      { id: 'food-3', topic: 'food', sign: '크림 치킨 리조또', meaning: 'Cream chicken risotto', context: '메뉴판에 실제로 적힌 음식 이름입니다.', scene: 'food', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 크림 치킨 리조또', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '62% center' },
+      { id: 'food-4', topic: 'food', sign: '씨푸드 라이스', meaning: 'Seafood rice', context: '메뉴에 적힌 음식 이름을 사진에서 찾아보세요.', scene: 'food', photo: 'assets/pasta-menu.png', alt: '한국 식당 메뉴판의 씨푸드 라이스', source: 'https://commons.wikimedia.org/wiki/File:라고파스타_메뉴판_1.png', author: 'Aaron95kor', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', position: '65% 72%' },
+      { id: 'move-1', topic: 'move', sign: '출입구', meaning: 'Entrance / exit', context: '역이나 건물의 들어가고 나오는 곳을 가리킵니다.', scene: 'move', photo: 'assets/sinchon-exit-sign.jpg', alt: '서울 신촌역 7번 출입구 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: 'center 38%' },
+      { id: 'move-2', topic: 'move', sign: '환승', meaning: 'Transfer', context: '다른 지하철 노선이나 버스로 갈아타는 곳에서 봅니다.', scene: 'move', photo: 'assets/transfer-gate.jpg', alt: '동작역 환승 게이트와 환승 안내', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 12%' },
+      { id: 'move-3', topic: 'move', sign: '출구', meaning: 'Exit', context: '역에서 지상이나 거리로 나가는 길을 찾을 때 봅니다.', scene: 'move', photo: 'assets/transfer-gate.jpg', alt: '동작역 안내판에 적힌 출구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: '31% 10%' },
+      { id: 'move-4', topic: 'move', sign: '환승게이트', meaning: 'Transfer gate', context: '환승 통로에 있는 개찰구에서 반복해서 보이는 표현입니다.', scene: 'move', photo: 'assets/transfer-gate.jpg', alt: '환승게이트라고 적힌 지하철 개찰구', source: 'https://commons.wikimedia.org/wiki/File:920_동작_환승_게이트.jpg', author: 'Pectus Solentis', license: 'CC BY-SA 2.0 KR', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/kr/', position: 'center 88%' },
+      { id: 'shop-1', topic: 'shop', sign: '환전', meaning: 'Currency exchange', context: '여행 중 현금을 바꿀 수 있는 곳을 찾을 때 봅니다.', scene: 'shop', photo: 'assets/seoul-shop-signs.jpg', alt: '명동 환전소 간판의 환전 문구', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', position: '38% 68%' },
+      { id: 'life-1', topic: 'life', sign: '화장실', meaning: 'Restroom', context: '식당, 역, 쇼핑몰에서 화장실을 찾을 때 필요한 표현입니다.', scene: 'life', photo: 'assets/restroom-sign.jpg', alt: '남녀 표시가 함께 있는 화장실 간판', source: 'https://commons.wikimedia.org/wiki/File:화장실.jpg', author: 'sarang 사탕', license: 'Public domain text', licenseUrl: 'https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%9E%A5%EC%8B%A4.jpg', contain: true }
     ];
 
-    const stored = JSON.parse(localStorage.getItem('signKoreanPrototype') || '{}');
+    const stored = JSON.parse(localStorage.getItem('signKoreanPrototypeV2') || '{}');
     const state = {
       screen: stored.screen || 'home',
-      downloaded: stored.downloaded || { food: true, move: false, shop: false, life: false },
+      downloaded: { food: true, move: true, shop: true, life: true },
       currentSession: stored.currentSession || null,
       settings: stored.settings || { autoPlay: false, reduceMotion: false },
       sheet: null,
@@ -322,7 +318,7 @@
     };
 
     function save() {
-      localStorage.setItem('signKoreanPrototype', JSON.stringify({
+      localStorage.setItem('signKoreanPrototypeV2', JSON.stringify({
         screen: state.screen,
         downloaded: state.downloaded,
         currentSession: state.currentSession,
@@ -365,8 +361,7 @@
     function topic(id) { return topics.find(item => item.id === id); }
     function cardById(id) { return cards.find(item => item.id === id); }
     function availableCards(topicId) {
-      const allForTopic = cards.filter(card => card.topic === topicId);
-      return state.downloaded[topicId] ? allForTopic : allForTopic.slice(0, 3);
+      return cards.filter(card => card.topic === topicId);
     }
     function allAvailableCards() { return topics.flatMap(item => availableCards(item.id)); }
 
@@ -477,30 +472,27 @@
             <span><strong>Continue ${escapeHTML(session.title)}</strong><small>${session.cursor + 1} of ${session.queue.length} cards remaining</small></span>
             <span class="setting-trailing">${icon('arrowRight')}</span>
           </button>` : ''}
-          <div class="section-head"><h2>Choose a topic</h2><span>80 signs · Free</span></div>
+          <div class="section-head"><h2>Choose a topic</h2><span>${cards.length}개</span></div>
           <div class="topic-grid">
             ${topics.map(item => {
-              const saved = state.downloaded[item.id];
               return `<button class="topic-card ${item.theme}" data-topic="${item.id}" aria-label="Open ${item.name}">
                 <span class="topic-symbol">${item.icon}</span>
                 <strong>${item.name}</strong>
                 <small>${item.count} signs · Free</small>
-                <span class="topic-state">${saved ? 'Saved offline' : '3 signs offline'}</span>
-                ${saved ? '' : `<span class="download-cue" aria-hidden="true">${icon('download')}</span>`}
+                <span class="topic-state">${item.count}개 카드</span>
               </button>`;
             }).join('')}
           </div>
-          <p class="home-footnote">12 essential signs are included on your device. Download the rest free by topic.</p>
+          <p class="home-footnote">Real 간판과 메뉴 사진으로 익혀요.</p>
         </div>`;
     }
 
     function scene(card) {
-      const photo = card.scene === 'move'
-        ? { src: 'assets/sinchon-exit-sign.jpg', alt: '서울 신촌역 7번 출구의 실제 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴' }
-        : { src: 'assets/seoul-shop-signs.jpg', alt: '서울 명동 거리의 실제 상점 간판들', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso' };
-      return `<figure class="sign-scene">
-        <img class="sign-photo" src="${photo.src}" alt="${photo.alt}" loading="eager">
-        <figcaption class="photo-credit"><a href="${photo.source}" target="_blank" rel="noopener">사진: ${photo.author} · CC BY-SA 3.0</a></figcaption>
+      const photoClass = card.contain ? ' photo-contain' : '';
+      const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
+      return `<figure class="sign-scene${photoClass}" style="--photo-bg: url('${card.photo}')">
+        <img class="sign-photo" src="${card.photo}" alt="${card.alt}" loading="eager"${photoStyle}>
+        <figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">사진: ${card.author} · <span>${card.license}</span></a></figcaption>
       </figure>`;
     }
 
