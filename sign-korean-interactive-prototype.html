@@ -223,6 +223,12 @@
       .phone::before { display: none; }
       .screen { padding-top: 18px; }
     }
+    .sign-scene { margin: 0; background: #dbe4e6; }
+    .sign-scene::before { z-index: 1; pointer-events: none; }
+    .sign-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .photo-credit { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 6px 9px; color: white; background: linear-gradient(transparent, rgba(12,24,31,.78)); font-size: 9px; line-height: 1.35; }
+    .photo-credit a { color: white; text-decoration: none; }
+    .photo-credit a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -468,10 +474,13 @@
     }
 
     function scene(card) {
-      return `<div class="sign-scene scene-${card.scene}" role="img" aria-label="Illustrated Korean street sign showing ${escapeHTML(card.sign)}">
-        <div class="scene-lamp"></div><div class="scene-tree"></div><div class="scene-building"></div><div class="scene-window"></div><div class="scene-awning"></div>
-        <div class="scene-sign" data-sub="${escapeHTML(card.sub)}">${escapeHTML(card.sign)}</div>
-      </div>`;
+      const photo = card.scene === 'move'
+        ? { src: 'assets/sinchon-exit-sign.jpg', alt: '서울 신촌역 7번 출구의 실제 간판', source: 'https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg', author: '阿貴' }
+        : { src: 'assets/seoul-shop-signs.jpg', alt: '서울 명동 거리의 실제 상점 간판들', source: 'https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG', author: 'Noulovanarderso' };
+      return `<figure class="sign-scene">
+        <img class="sign-photo" src="${photo.src}" alt="${photo.alt}" loading="eager">
+        <figcaption class="photo-credit"><a href="${photo.source}" target="_blank" rel="noopener">사진: ${photo.author} · CC BY-SA 3.0</a></figcaption>
+      </figure>`;
     }
 
     function learnView() {
@@ -499,9 +508,9 @@
                 <p class="context">${escapeHTML(card.context)}</p>
                 <button class="listen" data-action="listen" aria-label="Listen to the pronunciation of ${escapeHTML(card.sign)}">${icon('play')} <span>Listen to pronunciation</span></button>
               </section>` : `
-              <p class="prompt">What does this sign mean?</p>
-              <button class="primary show-meaning" data-action="reveal">Show meaning ${icon('arrowRight')}</button>
-              <p class="learning-help">Take a guess before you check.</p>`}
+              <p class="prompt" lang="ko">뜻을 떠올려 보세요.</p>
+              <button class="primary show-meaning" data-action="reveal">뜻 확인하기 ${icon('arrowRight')}</button>
+              <p class="learning-help">뜻을 떠올린 뒤 확인해 보세요.</p>`}
           </article>
           ${session.revealed ? `
             <div class="learning-actions">
