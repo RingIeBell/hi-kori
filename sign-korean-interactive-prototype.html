@@ -520,7 +520,16 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .photo-credit{bottom:0;padding:2px 12px 1px;line-height:1.2;font-size:8px}
 .plate{margin-top:-60px}
 .learning-actions{background:none;padding:12px 16px var(--safe-bottom)}
-@media(prefers-reduced-motion:reduce){.home-screen>*,.summary-check{animation:none}}
+/* Swipe-only: no answer buttons, card grows into the freed space, quiet guide underneath */
+.learning-card{bottom:calc(64px + var(--safe-bottom))}
+.learn-screen::before{bottom:calc(52px + var(--safe-bottom))}
+.learning-actions{padding:0 22px calc(18px + var(--safe-bottom));pointer-events:none}
+.swipe-guide{display:flex;justify-content:space-between;font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.05em}
+.swipe-guide span{animation:nudge 2s ease-in-out infinite}
+.sg-left{color:#ff8a73}.sg-right{color:var(--lime);animation-name:nudgeR}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.home-screen>*,.summary-check,.swipe-guide span{animation:none}}
 @media(max-width:600px){.prototype-shell{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.phone::before{display:none}.home-title{font-size:42px}}
 </style>
 </head>
@@ -850,7 +859,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           </article>
           <div class="swipe-feedback" aria-live="polite"><span data-swipe-target="unknown">← Not sure</span><span data-swipe-target="know">I know →</span></div>
           <div class="learning-actions">
-            <div class="answer-row"><button class="answer review" data-action="answer-unknown">${icon('arrowLeft')}<span>Not sure</span></button><button class="answer know" data-action="answer-know"><span>I know</span>${icon('arrowRight')}</button></div><p class="swipe-hint">or swipe the card</p>
+            <div class="swipe-guide" aria-hidden="true"><span class="sg-left">← Not sure</span><span class="sg-right">I know →</span></div>
           </div>
         </div>`;
     }
