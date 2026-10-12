@@ -487,6 +487,28 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .included{background:var(--ink);color:var(--lime);padding:6px 11px;border-radius:99px;font-size:10.5px}
 .section-head h2{font-size:16px;font-weight:800}
 .toast{background:var(--ink);border-radius:99px;padding:12px 20px;font-size:13px;font-weight:700;bottom:32px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* "Not sure": unmistakable miss — red edge flash, white-ringed ✕ badge, head-shake; no confetti */
+.swipe-result.bad::before{background:radial-gradient(circle at center,rgba(20,0,0,.28) 30%,rgba(255,40,30,.82) 100%);animation:missFlash .9s ease-out both}
+@keyframes missFlash{0%{opacity:0}18%{opacity:1}34%{opacity:.45}52%{opacity:.9}100%{opacity:0}}
+.bad-text{position:relative;z-index:2;display:grid;justify-items:center;gap:14px;text-align:center}
+.bad-x{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#ff3b30;color:#fff;border:5px solid #fff;box-shadow:0 6px 0 #b3170f,0 0 50px rgba(255,59,48,.75);animation:xPop .45s cubic-bezier(.2,1.6,.4,1) both,headShake .5s .42s ease-in-out}
+.bad-x svg{width:46px;height:46px}
+@keyframes xPop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes headShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-14px) rotate(-6deg)}35%{transform:translateX(12px) rotate(5deg)}55%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+.swipe-result.bad strong{color:#fff;font-size:34px;text-shadow:0 3px 20px rgba(120,0,0,.75);animation:resultTextPop .46s .12s cubic-bezier(.16,1.4,.4,1) both}
+.bad-text small{margin:0;font:700 14px "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;color:#fff;opacity:.92;text-shadow:0 2px 12px rgba(120,0,0,.7);animation:up .4s .3s both}
+.bad-ring,.good-ring{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-64px 0 0 -22px;border-radius:50%;border:6px solid rgba(255,59,48,.9);animation:ringOut .8s ease-out both}
+@keyframes ringOut{from{transform:scale(.3);opacity:1}to{transform:scale(9);opacity:0}}
+/* "I know": mirror of the miss — green edge glow, ✓ badge that hops, green confetti */
+.swipe-result.good::before{background:radial-gradient(circle at center,rgba(0,28,6,.2) 30%,rgba(34,197,94,.82) 100%);animation:hitFlash .95s ease-out both}
+@keyframes hitFlash{0%{opacity:0}24%{opacity:1}100%{opacity:0}}
+.good-text{position:relative;z-index:2;display:grid;justify-items:center;gap:14px;text-align:center}
+.good-check{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff;border:5px solid #fff;box-shadow:0 6px 0 #138a3e,0 0 50px rgba(34,197,94,.75);animation:xPop .45s cubic-bezier(.2,1.6,.4,1) both,hop .55s .42s ease-out}
+.good-check svg{width:48px;height:48px}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-16px) scale(1.06)}65%{transform:translateY(0)}82%{transform:translateY(-5px)}}
+.swipe-result.good strong{color:#fff;font-size:34px;text-shadow:0 3px 20px rgba(0,70,25,.75);animation:resultTextPop .46s .12s cubic-bezier(.16,1.4,.4,1) both}
+.good-text small{margin:0;font:700 14px "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;color:#fff;opacity:.92;text-shadow:0 2px 12px rgba(0,70,25,.7);animation:up .4s .3s both}
+.good-ring{border-color:rgba(34,197,94,.9)}
 @media(prefers-reduced-motion:reduce){.home-screen>*,.summary-check{animation:none}}
 @media(max-width:600px){.prototype-shell{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.phone::before{display:none}.home-title{font-size:42px}}
 </style>
@@ -685,16 +707,18 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const screen = document.querySelector('.learn-screen');
       if (!screen) return;
       if (kind === 'know') {
-        const sparks = Array.from({ length: 22 }, (_, i) => {
-          const angle = Math.round((360 / 22) * i + (i % 3) * 7);
-          const distance = 105 + ((i * 37) % 190);
-          const hue = (i * 47 + 18) % 360;
+        if (navigator.vibrate) navigator.vibrate(30);
+        const sparks = Array.from({ length: 16 }, (_, i) => {
+          const angle = Math.round((360 / 16) * i + (i % 3) * 8);
+          const distance = 105 + ((i * 37) % 170);
+          const hue = 70 + ((i * 29) % 90);
           const delay = (i % 4) * 18;
           return `<i style="--angle:${angle}deg;--distance:${distance}px;--hue:${hue};--delay:${delay}ms"></i>`;
         }).join('');
-        screen.insertAdjacentHTML('beforeend', `<div class="swipe-result good" aria-live="assertive"><strong>I know!</strong><div class="confetti-burst">${sparks}</div></div>`);
+        screen.insertAdjacentHTML('beforeend', `<div class="swipe-result good" aria-live="assertive"><div class="good-ring"></div><div class="good-text"><span class="good-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.5"/></svg></span><strong>I know!</strong><small>Nice work</small></div><div class="confetti-burst">${sparks}</div></div>`);
       } else {
-        screen.insertAdjacentHTML('beforeend', `<div class="swipe-result bad" aria-live="assertive"><svg class="crack-lines" viewBox="0 0 430 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M225 355 197 391 218 414 180 447 205 473 168 509 188 535 151 579 176 600 151 649"/><path d="M198 391 158 382 139 350 110 337M218 414 259 399 276 369 311 351M180 447 145 460 125 492 92 510M205 473 246 478 271 510 307 518M168 509 128 529 117 559 82 579M188 535 227 548 248 580 285 599M176 600 213 615 226 650 257 672"/><path d="M225 355 250 326 244 294 270 265 260 231M151 649 129 683 139 714 116 744"/></svg><strong>Not sure...</strong></div>`);
+        if (navigator.vibrate) navigator.vibrate([50, 40, 50]);
+        screen.insertAdjacentHTML('beforeend', `<div class="swipe-result bad" aria-live="assertive"><div class="bad-ring"></div><div class="bad-text"><span class="bad-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><strong>Review later</strong><small>We'll show it again</small></div></div>`);
       }
     }
     function answer(kind) {
