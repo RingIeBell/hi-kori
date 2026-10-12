@@ -594,7 +594,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       screen: stored.screen || 'home',
       downloaded: { food: true, move: true, shop: true, life: true },
       currentSession: stored.currentSession || null,
-      settings: stored.settings || { autoPlay: false, reduceMotion: false },
+      settings: Object.assign({ autoPlay: false, reduceMotion: false, sfx: true }, stored.settings || {}),
       sheet: null,
       reportType: 'Translation',
     };
@@ -727,7 +727,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const screen = document.querySelector('.learn-screen');
       if (!screen) return;
       if (kind === 'know') {
-        if (navigator.vibrate) navigator.vibrate(30);
+        sfx('know'); if (navigator.vibrate) navigator.vibrate(30);
         const sparks = Array.from({ length: 16 }, (_, i) => {
           const angle = Math.round((360 / 16) * i + (i % 3) * 8);
           const distance = 105 + ((i * 37) % 170);
@@ -737,7 +737,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
         }).join('');
         screen.insertAdjacentHTML('beforeend', `<div class="swipe-result good" aria-live="assertive"><div class="good-ring"></div><div class="good-text"><span class="good-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.5"/></svg></span><strong>I know!</strong><small>Nice work</small></div><div class="confetti-burst">${sparks}</div></div>`);
       } else {
-        if (navigator.vibrate) navigator.vibrate([50, 40, 50]);
+        sfx('miss'); if (navigator.vibrate) navigator.vibrate([50, 40, 50]);
         screen.insertAdjacentHTML('beforeend', `<div class="swipe-result bad" aria-live="assertive"><div class="bad-ring"></div><div class="bad-text"><span class="bad-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><strong>Review later</strong><small>We'll show it again</small></div></div>`);
       }
     }
@@ -773,6 +773,41 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       });
     }
 
+    let sfxCtx;
+    function sfx(kind) {
+      if (!state.settings.sfx) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        sfxCtx = sfxCtx || new AC(); if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const t0 = sfxCtx.currentTime, out = sfxCtx.destination;
+        const tone = (f, at, dur, type, vol, to) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, t0 + at);
+          if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + at + dur);
+          g.gain.setValueAtTime(0.0001, t0 + at);
+          g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+          o.connect(g); g.connect(out); o.start(t0 + at); o.stop(t0 + at + dur + 0.03);
+        };
+        // whoosh as the card leaves
+        const len = Math.floor(sfxCtx.sampleRate * 0.22), buf = sfxCtx.createBuffer(1, len, sfxCtx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const n = sfxCtx.createBufferSource(), bp = sfxCtx.createBiquadFilter(), ng = sfxCtx.createGain();
+        n.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 0.9;
+        bp.frequency.setValueAtTime(kind === 'know' ? 500 : 1800, t0); bp.frequency.exponentialRampToValueAtTime(kind === 'know' ? 2800 : 400, t0 + 0.2);
+        ng.gain.value = 0.16; n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t0);
+        if (kind === 'know') {
+          // coin / level-up arpeggio
+          [[1047, .1], [1319, .17], [1568, .24], [2093, .31]].forEach(([f, at], i) => {
+            const dur = i === 3 ? .4 : .14;
+            tone(f, at, dur, 'square', .055); tone(f / 2, at, dur, 'triangle', .09);
+          });
+        } else {
+          // wrong-answer buzzer: two falling low tones
+          tone(233, .1, .17, 'sawtooth', .085, 160); tone(175, .26, .34, 'sawtooth', .085, 105); tone(88, .26, .34, 'square', .05);
+        }
+      } catch (e) {}
+    }
     function speakFallback(card) {
       if (!('speechSynthesis' in window)) { showToast('Could not play audio.'); return; }
       speechSynthesis.cancel();
@@ -891,6 +926,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           <div class="settings-list">
             <button class="setting-row" data-nav="downloads"><span class="setting-icon">${icon('download')}</span><span><strong>Offline content</strong><small>${topics.filter(item => state.downloaded[item.id]).length} of 4 topics saved</small></span><span class="setting-trailing">${icon('arrowRight')}</span></button>
             <div class="setting-row"><span class="setting-icon">${icon('play')}</span><span><strong>Play pronunciation automatically</strong><small>When a card appears</small></span><button class="switch ${state.settings.autoPlay ? 'on' : ''}" data-toggle="autoPlay" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.autoPlay}"><span></span></button></div>
+            <div class="setting-row"><span class="setting-icon">🔊</span><span><strong>Sound effects</strong><small>Game-style sounds when you swipe</small></span><button class="switch ${state.settings.sfx ? 'on' : ''}" data-toggle="sfx" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.sfx}"><span></span></button></div>
             <div class="setting-row"><span class="setting-icon">${icon('reset')}</span><span><strong>Reduce motion</strong><small>Use softer transitions</small></span><button class="switch ${state.settings.reduceMotion ? 'on' : ''}" data-toggle="reduceMotion" aria-label="Toggle reduce motion" aria-pressed="${state.settings.reduceMotion}"><span></span></button></div>
           </div>
           <div class="settings-list" style="margin-top:13px"><div class="setting-row"><span class="setting-icon">${icon('info')}</span><span><strong>About</strong><small>Free to use · No ads · No subscription</small></span></div></div>
