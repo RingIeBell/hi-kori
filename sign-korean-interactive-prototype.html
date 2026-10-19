@@ -527,10 +527,19 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .swipe-guide{display:flex;justify-content:space-between;font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.05em}
 .swipe-guide span{animation:nudge 2s ease-in-out infinite}
 .sg-left{color:#ff8a73}.sg-right{color:var(--lime);animation-name:nudgeR}
+.card-stack{position:absolute;inset:0;pointer-events:none;z-index:1}
+.card-stack-item{position:absolute;left:25px;right:25px;top:88px;bottom:calc(120px + var(--safe-bottom));overflow:hidden;border:4px solid #fffdf8;border-radius:27px;background:#20282d;box-shadow:0 16px 34px rgba(0,0,0,.42)}
+.card-stack-item:nth-child(1){z-index:1;transform:translateY(15px) scale(.94);opacity:.72}
+.card-stack-item:nth-child(2){z-index:2;transform:translateY(8px) scale(.97);opacity:.88}
+.card-stack-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.learning-card{z-index:3}
+.learning-top,.learn-screen>.progress-track,.swipe-feedback,.learning-actions{z-index:4}
+.dictionary-category{display:none}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
 @keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.home-screen>*,.summary-check,.swipe-guide span{animation:none}}
 @media(max-width:600px){.prototype-shell{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.phone::before{display:none}.home-title{font-size:42px}}
+@media(max-width:600px){.card-stack-item{bottom:calc(72px + var(--safe-bottom))}}
 </style>
 </head>
 <body>
@@ -869,15 +878,13 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           <p class="home-subtitle">Learn what you see. Use it as you go.</p>
           <button class="home-feature" data-action="quick" aria-label="Start a quick round"><img class="home-feature-photo" src="${feature.photo}" alt="A Korean sign in its everyday setting" draggable="false" onerror="this.parentNode.classList.add('no-photo');this.remove()"><span class="feature-plate">간판</span><span class="feature-shade"></span><span class="feature-meta"><span>FIELD NOTES</span><span>02 MIN · 5 SIGNS</span></span><span class="feature-cta"><span><strong>Take a quick round</strong><small>Useful Korean for your day</small></span><span class="feature-arrow">${icon('arrowRight')}</span></span></button>
           ${session ? `<button class="home-resume" data-action="continue"><span class="resume-mark">↗</span><span><strong>Pick up where you left off</strong><small>${escapeHTML(session.title)} · ${session.cursor + 1} of ${session.queue.length}</small></span>${icon('arrowRight')}</button>` : ''}
-          <div class="topic-heading"><h2>Choose a situation</h2><span>${cards.length} WORDS</span></div>
-          <div class="topic-list">${topics.map((item,index) => `<button class="topic-row ${item.theme}" data-topic="${item.id}"><span class="topic-index">0${index+1}</span><span class="topic-symbol">${item.icon}</span><span class="topic-copy"><strong>${item.name}</strong><small>${item.count} words for real life</small></span><span class="topic-arrow">${icon('arrowRight')}</span></button>`).join('')}</div>
           <p class="home-footnote">Made for the moments you need it.</p>
         </div>`;
     }
     function scene(card) {
       const photoClass = card.contain ? ' photo-contain' : '';
       const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
-      return `<figure class="sign-scene${photoClass}" data-theme="${card.scene}" style="--photo-bg: url('${card.photo}')"><div class="sign-fallback"><div class="plate"><b>${topic(card.topic).icon}</b><em>${escapeHTML(topic(card.topic).name)}</em></div></div>
+      return `<figure class="sign-scene${photoClass}" data-theme="${card.scene}" style="--photo-bg: url('${card.photo}')"><div class="sign-fallback"><div class="plate"><b>가</b><em>KOREAN SIGN</em></div></div>
         <img class="sign-photo" src="${card.photo}" alt="${card.alt}" draggable="false" loading="eager"${photoStyle} onerror="this.parentNode.classList.add('no-photo');this.remove()">
         <button class="dictionary-trigger" data-action="dictionary"><span class="dictionary-glyph">Aa</span><span>Meaning &amp; pronunciation</span></button>
         <button class="listen sign-listen" data-action="listen" aria-label="Listen to ${escapeHTML(card.sign)}">${icon('play')} <span>Listen</span></button>
@@ -890,14 +897,16 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const card = currentCard();
       if (!session || !card) { setScreen('home'); return ''; }
       const progress = Math.min(100, Math.round((session.cursor / session.queue.length) * 100));
+      const stackCards = session.queue.slice(session.cursor + 1, session.cursor + 3).map(cardById).filter(Boolean);
       return `
         <div class="screen learn-screen">
           <div class="learning-top">
             <button class="icon-button" data-nav="home" aria-label="Go home">${icon('x')}</button>
-            <div class="topic-name">${escapeHTML(session.title)}</div>
+            <div class="topic-name">Learning</div>
             <div class="count">${session.cursor + 1} / ${session.queue.length}</div>
           </div>
           <div class="progress-track" aria-label="Progress"><div class="progress-value" style="width:${progress}%"></div></div>
+          <div class="card-stack" aria-hidden="true">${stackCards.map(next => `<div class="card-stack-item"><img src="${escapeHTML(next.photo)}" alt="" draggable="false"></div>`).join('')}</div>
           <article class="learning-card" id="learningCard" aria-label="${escapeHTML(card.sign)} card">
             ${scene(card)}
             <h1 class="korean-word">${escapeHTML(card.sign)}</h1>
@@ -932,7 +941,6 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           <div class="topbar"><button class="icon-button" data-nav="home" aria-label="Back to home">${icon('back')}</button><strong style="color:var(--navy);font-size:17px;letter-spacing:-.03em">Settings</strong><span style="width:48px"></span></div>
           <p class="eyebrow">Your device</p><h1 class="page-title">Make it yours</h1>
           <div class="settings-list">
-            <button class="setting-row" data-nav="downloads"><span class="setting-icon">${icon('download')}</span><span><strong>Offline content</strong><small>${topics.filter(item => state.downloaded[item.id]).length} of 4 topics saved</small></span><span class="setting-trailing">${icon('arrowRight')}</span></button>
             <div class="setting-row"><span class="setting-icon">${icon('play')}</span><span><strong>Play pronunciation automatically</strong><small>When a card appears</small></span><button class="switch ${state.settings.autoPlay ? 'on' : ''}" data-toggle="autoPlay" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.autoPlay}"><span></span></button></div>
             <div class="setting-row"><span class="setting-icon">🔊</span><span><strong>Sound effects</strong><small>Game-style sounds when you swipe</small></span><button class="switch ${state.settings.sfx ? 'on' : ''}" data-toggle="sfx" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.sfx}"><span></span></button></div>
             <div class="setting-row"><span class="setting-icon">${icon('reset')}</span><span><strong>Reduce motion</strong><small>Use softer transitions</small></span><button class="switch ${state.settings.reduceMotion ? 'on' : ''}" data-toggle="reduceMotion" aria-label="Toggle reduce motion" aria-pressed="${state.settings.reduceMotion}"><span></span></button></div>
@@ -963,7 +971,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const card = state.sheet?.cardId ? cardById(state.sheet.cardId) : currentCard();
       if (!card) return '';
       const pronunciation = { '김밥':'gim-bap', '떡볶이':'tteok-bokki', '비빔밥':'bibim-bap', '불고기':'bul-go-gi', '출입구':'chu-rip-gu', '환승':'hwan-seung', '출구':'chul-gu', '환승게이트':'hwan-seung-gei-teu', '환전':'hwan-jeon', '화장실':'hwa-jang-sil' }[card.sign] || '';
-      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet dictionary-modal" aria-modal="true" role="dialog" aria-label="Word meaning and pronunciation"><div class="grab"></div><div class="sheet-head"><span class="sheet-kicker">WORD GUIDE</span><button class="icon-button" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div><div class="dictionary-headword"><span class="dictionary-word-label">KOREAN</span><h2>${escapeHTML(card.sign)}</h2><div class="dictionary-pronunciation"><span>PRONUNCIATION</span><strong>${pronunciation}</strong></div><span class="dictionary-category">${escapeHTML(topic(card.topic).name)}</span></div><div class="dictionary-section"><span class="meaning-label">MEANING</span><p class="meaning">${escapeHTML(card.meaning)}</p><p class="context">${escapeHTML(card.context || '')}</p></div><button class="dictionary-audio" data-action="listen">${icon('play')}<span>Hear pronunciation</span><span class="audio-chevron">›</span></button><button class="secondary dictionary-back" data-action="close-sheet">${state.sheet?.afterUnknown ? 'Next word' : 'Back to sign'}</button></section>`;
+      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet dictionary-modal" aria-modal="true" role="dialog" aria-label="Word meaning and pronunciation"><div class="grab"></div><div class="sheet-head"><span class="sheet-kicker">WORD GUIDE</span><button class="icon-button" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div><div class="dictionary-headword"><span class="dictionary-word-label">KOREAN</span><h2>${escapeHTML(card.sign)}</h2><div class="dictionary-pronunciation"><span>PRONUNCIATION</span><strong>${pronunciation}</strong></div></div><div class="dictionary-section"><span class="meaning-label">MEANING</span><p class="meaning">${escapeHTML(card.meaning)}</p><p class="context">${escapeHTML(card.context || '')}</p></div><button class="dictionary-audio" data-action="listen">${icon('play')}<span>Hear pronunciation</span><span class="audio-chevron">›</span></button><button class="secondary dictionary-back" data-action="close-sheet">${state.sheet?.afterUnknown ? 'Next word' : 'Back to sign'}</button></section>`;
     }
     function reportSheet() {
       const card = currentCard();
