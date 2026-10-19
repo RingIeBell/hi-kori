@@ -528,10 +528,10 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .swipe-guide span{animation:nudge 2s ease-in-out infinite}
 .sg-left{color:#ff8a73}.sg-right{color:var(--lime);animation-name:nudgeR}
 .card-stack{position:absolute;inset:0;pointer-events:none;z-index:1}
-.card-stack-item{position:absolute;left:25px;right:25px;top:88px;bottom:calc(120px + var(--safe-bottom));overflow:hidden;border:4px solid #fffdf8;border-radius:27px;background:#20282d;box-shadow:0 16px 34px rgba(0,0,0,.42)}
-.card-stack-item:nth-child(1){z-index:1;transform:translateY(15px) scale(.94);opacity:.72}
-.card-stack-item:nth-child(2){z-index:2;transform:translateY(8px) scale(.97);opacity:.88}
-.card-stack-item:only-child{z-index:2;transform:translateY(8px) scale(.97);opacity:.88}
+.card-stack-item{position:absolute;overflow:hidden;border:4px solid #fffdf8;border-radius:27px;background:#25272a;box-shadow:0 16px 34px rgba(0,0,0,.42)}
+.card-stack-item:nth-child(1){z-index:1;left:30px;right:1px;top:100px;bottom:calc(84px + var(--safe-bottom));background:#25272a}
+.card-stack-item:nth-child(2){z-index:2;left:22px;right:8px;top:90px;bottom:calc(98px + var(--safe-bottom));background:#303236}
+.card-stack-item:only-child{z-index:2;left:22px;right:8px;top:90px;bottom:calc(98px + var(--safe-bottom));background:#303236}
 .learning-card{z-index:3}
 .learning-top,.learn-screen>.progress-track,.swipe-feedback,.learning-actions{z-index:4}
 .dictionary-category{display:none}
@@ -539,7 +539,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 @keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.home-screen>*,.summary-check,.swipe-guide span{animation:none}}
 @media(max-width:600px){.prototype-shell{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.phone::before{display:none}.home-title{font-size:42px}}
-@media(max-width:600px){.card-stack-item{bottom:calc(72px + var(--safe-bottom))}}
+@media(max-width:600px){.card-stack-item:nth-child(1){bottom:calc(36px + var(--safe-bottom))}.card-stack-item:nth-child(2),.card-stack-item:only-child{bottom:calc(52px + var(--safe-bottom))}}
 </style>
 </head>
 <body>
