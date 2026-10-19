@@ -1,0 +1,20 @@
+Typecast audio credits
+
+Voice: 은경 (Eunkyung)
+Voice ID: tc_6a7446c19f2d7dfed990a900
+Model: ssfm-v30
+Language: Korean (kor)
+Format: MP3, tempo 0.9, target loudness -14 LUFS
+Integration attribution: source=api-page; generated_by=codex
+
+Audio files:
+- food-gimbap.mp3 — 김밥
+- food-tteokbokki.mp3 — 떡볶이
+- food-bibimbap.mp3 — 비빔밥
+- food-bulgogi.mp3 — 불고기
+- transport-entrance-exit.mp3 — 출입구
+- transport-transfer.mp3 — 환승
+- transport-exit.mp3 — 출구
+- transport-transfer-gate.mp3 — 환승게이트
+- shopping-currency-exchange.mp3 — 환전
+- daily-restroom.mp3 — 화장실

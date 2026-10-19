@@ -1,0 +1,55 @@
+Photo credits
+
+1. 김밥 간판 그래픽과 김가네김밥 사진 (assets/focus/food-1.jpg)
+   Photo author: 우영맨 (uploaded by Explicit)
+   Source: https://commons.wikimedia.org/wiki/File:%EA%B9%80%EA%B0%80%EB%84%A4%EA%B9%80%EB%B0%A5_%ED%96%89%EC%8B%A0%EC%97%AD%EC%A0%90_%EA%B8%B0%EB%B3%B8_%EA%B9%80%EB%B0%A5%2C_%EB%9D%BC%EB%B3%B6%EC%9D%B4.jpg
+   License: CC BY-SA 2.0 KR https://creativecommons.org/licenses/by-sa/2.0/kr/
+   Changes: A matching 김밥 sign graphic was made because the original file labeled as a gimbap sign showed 두부. The graphic is layered over this real gimbap-and-rabokki restaurant photo.
+
+2. 떡볶이 음식 사진 (assets/tteokbokki-photo.jpg; focus/food-2.jpg)
+   Author: Suohros
+   Source: https://commons.wikimedia.org/wiki/File:Tteokbokki_in_korea.jpg
+   License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+   Changes: Cropped for portrait display and paired with a Korean name plaque.
+
+3. 비빔밥 음식 사진 (assets/bibimbap-photo.jpg; focus/food-3.jpg)
+   Author: Shene81
+   Source: https://commons.wikimedia.org/wiki/File:Korean_Bibimbap.jpg
+   License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+   Changes: Cropped for portrait display and paired with a Korean name plaque.
+
+4. 불고기 음식 사진 (assets/bulgogi-photo.jpg; focus/food-4.jpg)
+   Author: Brücke-Osteuropa
+   Source: https://commons.wikimedia.org/wiki/File:Bulgogi_in_Seoul.jpg
+   License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+   Changes: Cropped for portrait display and paired with a Korean name plaque.
+
+5. Sinchon Station Exit 7.jpg
+   Author: 阿貴
+   Source: https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg
+   License: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+   Changes: Focused on 출입구 while retaining the station exit pillar and street scene; incidental lettering is defocused.
+
+6. 920 동작 환승 게이트.jpg
+   Author: Pectus Solentis
+   Source: https://commons.wikimedia.org/wiki/File:920_%EB%8F%99%EC%9E%91_%ED%99%98%EC%8A%B9_%EA%B2%8C%EC%9D%B4%ED%8A%B8.jpg
+   License: CC BY-SA 2.0 KR https://creativecommons.org/licenses/by-sa/2.0/kr/
+   Changes: Focused on the tested Korean text while retaining station signage, gates, and passengers in the defocused background.
+
+7. SK 南韓 Korea tour 明洞 Myeong-dong July-2013 shop signs.JPG
+   Author: Noulovanarderso
+   Source: https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shop_signs.JPG
+   License: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+   Changes: Focused on 환전 while retaining the storefront and neighboring exchange-shop scene in the defocused background.
+
+8. 화장실.jpg
+   Author: sarang 사탕
+   Source: https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%9E%A5%EC%8B%A4.jpg
+   License: Depicted sign text marked public domain as ineligible for copyright under Korean law.
+   Changes: None.
+
+9. Gusan Station Public toilet.JPG (assets/gusan-restroom-context.jpg)
+   Author: 쉰지식인
+   Source: https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG
+   License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+   Changes: Used as a single unmodified photograph showing the 화장실 sign in the station corridor.
