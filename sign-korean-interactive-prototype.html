@@ -543,11 +543,13 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .home-top-actions{display:flex;align-items:center;gap:4px}
 .favorite-home-button{position:relative}
 .favorite-count{position:absolute;right:2px;top:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--lime);color:var(--ink);font-size:9px;font-weight:900;line-height:16px;text-align:center}
-.favorite-toggle{position:absolute;z-index:6;top:16px;right:16px;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.64);border-radius:50%;background:rgba(18,23,19,.66);color:#fff;backdrop-filter:blur(8px);cursor:pointer}
-.favorite-toggle .icon,.favorite-sheet-star .icon,.favorite-detail-star .icon{width:22px;height:22px}
-.favorite-toggle.is-favorite,.favorite-sheet-star.is-favorite,.favorite-detail-star.is-favorite{color:#e5f678}
+.favorite-toggle{position:absolute;z-index:6;top:16px;right:16px;width:48px;height:48px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:rgba(10,10,12,.88);color:#ffdc38;backdrop-filter:blur(8px);cursor:pointer}
+.favorite-toggle .icon,.favorite-sheet-star .icon,.favorite-detail-star .icon{width:25px;height:25px;stroke-width:2.5}
+.favorite-toggle.is-favorite{color:#ffe04b}
+.favorite-sheet-star,.favorite-detail-star{color:#ffdc38}
+.favorite-sheet-star.is-favorite,.favorite-detail-star.is-favorite{color:#ffe04b}
 .favorite-toggle.is-favorite .icon path,.favorite-sheet-star.is-favorite .icon path,.favorite-detail-star.is-favorite .icon path{fill:currentColor}
-.favorite-sheet-star,.favorite-detail-star{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#88877f;cursor:pointer}
+.favorite-sheet-star,.favorite-detail-star{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;background:var(--surface);box-shadow:0 2px 0 rgba(34,31,25,.08);cursor:pointer}
 .favorites-screen>.topbar,.favorite-detail-screen>.topbar{margin-bottom:18px}
 .favorites-screen>.topbar strong,.favorite-detail-screen>.topbar strong{flex:1;color:var(--ink);font-size:17px;text-align:center}
 .favorites-total{min-width:36px;text-align:center;color:var(--muted);font-weight:800}
