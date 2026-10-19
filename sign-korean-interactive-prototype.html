@@ -755,7 +755,14 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
     function toggleFavorite(cardId) {
       if (isFavorite(cardId)) state.favorites = state.favorites.filter(id => id !== cardId);
       else state.favorites = [...state.favorites, cardId];
-      save(); render();
+      save();
+      const selected = isFavorite(cardId);
+      app.querySelectorAll('[data-favorite-toggle]').forEach(button => {
+        if (button.dataset.favoriteToggle !== cardId) return;
+        button.classList.toggle('is-favorite', selected);
+        button.setAttribute('aria-pressed', String(selected));
+        button.setAttribute('aria-label', `${selected ? 'Remove from' : 'Add to'} favorites`);
+      });
     }
     function openFavoriteDetail(cardId) {
       if (!cardById(cardId)) return;
