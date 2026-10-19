@@ -540,6 +540,33 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.home-screen>*,.summary-check,.swipe-guide span{animation:none}}
 @media(max-width:600px){.prototype-shell{padding:0}.phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}.phone::before{display:none}.home-title{font-size:42px}}
 @media(max-width:600px){.card-stack-item:nth-child(1){bottom:calc(36px + var(--safe-bottom))}.card-stack-item:nth-child(2),.card-stack-item:only-child{bottom:calc(52px + var(--safe-bottom))}}
+.home-top-actions{display:flex;align-items:center;gap:4px}
+.favorite-home-button{position:relative}
+.favorite-count{position:absolute;right:2px;top:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--lime);color:var(--ink);font-size:9px;font-weight:900;line-height:16px;text-align:center}
+.favorite-toggle{position:absolute;z-index:6;top:16px;right:16px;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.64);border-radius:50%;background:rgba(18,23,19,.66);color:#fff;backdrop-filter:blur(8px);cursor:pointer}
+.favorite-toggle .icon,.favorite-sheet-star .icon,.favorite-detail-star .icon{width:22px;height:22px}
+.favorite-toggle.is-favorite,.favorite-sheet-star.is-favorite,.favorite-detail-star.is-favorite{color:#e5f678}
+.favorite-toggle.is-favorite .icon path,.favorite-sheet-star.is-favorite .icon path,.favorite-detail-star.is-favorite .icon path{fill:currentColor}
+.favorite-sheet-star,.favorite-detail-star{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#88877f;cursor:pointer}
+.favorites-screen>.topbar,.favorite-detail-screen>.topbar{margin-bottom:18px}
+.favorites-screen>.topbar strong,.favorite-detail-screen>.topbar strong{flex:1;color:var(--ink);font-size:17px;text-align:center}
+.favorites-total{min-width:36px;text-align:center;color:var(--muted);font-weight:800}
+.favorites-list{display:grid;gap:10px}
+.favorite-row{width:100%;min-height:88px;display:flex;align-items:center;gap:13px;padding:9px 12px;border:2px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.favorite-row img{width:66px;height:66px;flex:0 0 auto;border-radius:13px;object-fit:cover}
+.favorite-row-copy{flex:1;min-width:0}.favorite-row-copy strong{display:block;font-size:17px;font-weight:850}.favorite-row-copy small{display:block;margin-top:4px;overflow:hidden;color:var(--muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.favorite-row>.icon{color:var(--muted);flex:0 0 auto}
+.favorites-empty{margin:22vh auto 0;max-width:270px;text-align:center;color:var(--muted)}
+.favorites-empty>span{width:64px;height:64px;margin:auto;display:grid;place-items:center;border-radius:22px;background:var(--soft-yellow);color:#b5a51c}.favorites-empty>span .icon{width:30px;height:30px}
+.favorites-empty h2{margin:18px 0 6px;color:var(--ink);font-size:20px}.favorites-empty p{margin:0;font-size:13px;line-height:1.5}
+.favorite-detail-screen{padding-top:28px}
+.favorite-detail-screen>.topbar{margin-bottom:12px}
+.favorite-detail-photo{display:block;width:100%;height:min(40vh,340px);border-radius:22px;object-fit:cover;background:#e8e5dd}
+.favorite-detail-copy{padding:20px 2px 8px}
+.favorite-detail-copy h1{margin:5px 0 10px;color:var(--ink);font-size:36px}
+.favorite-detail-copy .dictionary-section{margin-top:18px}
+.favorite-detail-copy .dictionary-audio{width:100%;margin-top:16px}
+.favorite-photo-credit{display:block;margin-top:16px;color:var(--muted);font-size:10px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -603,6 +630,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       screen: stored.screen || 'home',
       downloaded: { food: true, move: true, shop: true, life: true },
       currentSession: stored.currentSession || null,
+      favorites: [...new Set(stored.favorites || [])],
+      favoriteDetailId: stored.favoriteDetailId || null,
       settings: Object.assign({ autoPlay: false, reduceMotion: false, sfx: true }, stored.settings || {}),
       sheet: null,
       reportType: 'Translation',
@@ -623,6 +652,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
         screen: state.screen,
         downloaded: state.downloaded,
         currentSession: state.currentSession,
+        favorites: state.favorites,
+        favoriteDetailId: state.favoriteDetailId,
         settings: state.settings
       })); } catch (e) {}
     }
@@ -633,6 +664,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 
     function icon(name) {
       const paths = {
+        star: '<path d="m12 3 2.75 5.57 6.15.9-4.45 4.34 1.05 6.13L12 17.05l-5.5 2.89 1.05-6.13L3.1 9.47l6.15-.9L12 3Z"/>',
         settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.09 2.09-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.95v-.08A1.7 1.7 0 0 0 10.76 18.36a1.7 1.7 0 0 0-1.88.34l-.06.06-2.09-2.09.06-.06A1.7 1.7 0 0 0 7.13 14.73 1.7 1.7 0 0 0 5.57 13.7H5.5v-2.95h.08A1.7 1.7 0 0 0 7.13 9.72a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.09-2.09.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.56V4.5h2.95v.08a1.7 1.7 0 0 0 1.03 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.09 2.09-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.07v2.95h-.07A1.7 1.7 0 0 0 19.4 15Z"/>',
         x: '<path d="M6 6l12 12M18 6L6 18"/>',
         arrowLeft: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
@@ -711,6 +743,22 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 
     function currentCard() {
       return state.currentSession ? cardById(state.currentSession.queue[state.currentSession.cursor]) : null;
+    }
+
+    function isFavorite(cardId) { return state.favorites.includes(cardId); }
+    function favoriteButton(cardId, className = 'favorite-toggle') {
+      const selected = isFavorite(cardId);
+      return `<button class="${className}${selected ? ' is-favorite' : ''}" data-favorite-toggle="${escapeHTML(cardId)}" aria-label="${selected ? 'Remove from' : 'Add to'} favorites" aria-pressed="${selected}">${icon('star')}</button>`;
+    }
+    function toggleFavorite(cardId) {
+      if (isFavorite(cardId)) state.favorites = state.favorites.filter(id => id !== cardId);
+      else state.favorites = [...state.favorites, cardId];
+      save(); render();
+    }
+    function openFavoriteDetail(cardId) {
+      if (!cardById(cardId)) return;
+      state.favoriteDetailId = cardId;
+      setScreen('favorite-detail');
     }
 
     function showSwipeResult(kind) {
@@ -825,7 +873,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
     }
     async function playAudio(event) {
       const button = event?.currentTarget || app.querySelector('.dictionary-audio');
-      const card = state.sheet?.cardId ? cardById(state.sheet.cardId) : currentCard();
+      const card = state.sheet?.cardId ? cardById(state.sheet.cardId) : state.screen === 'favorite-detail' ? cardById(state.favoriteDetailId) : currentCard();
       if (!card?.audio) return;
       stopAudio();
       const player = new Audio(card.audio);
@@ -859,7 +907,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const feature = cards[0];
       return `
         <div class="screen home-screen">
-          <header class="home-topbar"><div class="brand"><span class="brand-mark"><span>가</span></span><span>Sign Korean</span></div><button class="icon-button" data-nav="settings" aria-label="Settings">${icon('settings')}</button></header>
+          <header class="home-topbar"><div class="brand"><span class="brand-mark"><span>가</span></span><span>Sign Korean</span></div><div class="home-top-actions"><button class="icon-button favorite-home-button" data-nav="favorites" aria-label="Favorites">${icon('star')}<span class="favorite-count">${state.favorites.length}</span></button><button class="icon-button" data-nav="settings" aria-label="Settings">${icon('settings')}</button></div></header>
           <div class="home-kicker">YOUR KOREAN FIELD GUIDE <span>01 / 10</span></div>
           <h1 class="home-title">Korea, one<br>sign at a time.</h1>
           <p class="home-subtitle">Learn what you see. Use it as you go.</p>
@@ -873,6 +921,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
       return `<figure class="sign-scene${photoClass}" data-theme="${card.scene}" style="--photo-bg: url('${card.photo}')"><div class="sign-fallback"><div class="plate"><b>가</b><em>KOREAN SIGN</em></div></div>
         <img class="sign-photo" src="${card.photo}" alt="${card.alt}" draggable="false" loading="eager"${photoStyle} onerror="this.parentNode.classList.add('no-photo');this.remove()">
+        ${favoriteButton(card.id)}
         <button class="listen sign-listen" data-action="listen" aria-label="Listen to ${escapeHTML(card.sign)}">${icon('play')} <span>Listen</span></button>
         ${card.source ? `<figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">Photo: ${card.author} · <span>${card.license}</span></a></figcaption>` : ''}
       </figure>`;
@@ -921,6 +970,25 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           <button class="secondary" data-action="finish-home">Return home</button>
         </div>`;
     }
+    function favoritesView() {
+      const savedCards = state.favorites.map(cardById).filter(Boolean);
+      return `
+        <div class="screen favorites-screen">
+          <div class="topbar"><button class="icon-button" data-nav="home" aria-label="Back home">${icon('back')}</button><strong>Favorites</strong><span class="favorites-total">${savedCards.length}</span></div>
+          ${savedCards.length ? `<div class="favorites-list">${savedCards.map(card => `<button class="favorite-row" data-favorite-detail="${escapeHTML(card.id)}"><img src="${escapeHTML(card.photo)}" alt=""><span class="favorite-row-copy"><strong>${escapeHTML(card.sign)}</strong><small>${escapeHTML(card.meaning)}</small></span>${icon('arrowRight')}</button>`).join('')}</div>` : `<div class="favorites-empty"><span>${icon('star')}</span><h2>No favorites yet</h2><p>Tap the star on a learning card or word guide to save a word here.</p></div>`}
+        </div>`;
+    }
+    function favoriteDetailView() {
+      const card = cardById(state.favoriteDetailId);
+      if (!card) { setScreen('favorites'); return ''; }
+      const pronunciation = { '김밥':'gim-bap', '떡볶이':'tteok-bokki', '비빔밥':'bibim-bap', '불고기':'bul-go-gi', '출입구':'chu-rip-gu', '환승':'hwan-seung', '출구':'chul-gu', '환승게이트':'hwan-seung-gei-teu', '환전':'hwan-jeon', '화장실':'hwa-jang-sil' }[card.sign] || '';
+      return `
+        <div class="screen favorite-detail-screen">
+          <div class="topbar"><button class="icon-button" data-nav="favorites" aria-label="Back to favorites">${icon('back')}</button><strong>Word details</strong>${favoriteButton(card.id, 'favorite-detail-star')}</div>
+          <img class="favorite-detail-photo" src="${escapeHTML(card.photo)}" alt="${escapeHTML(card.alt)}">
+          <div class="favorite-detail-copy"><span class="dictionary-word-label">KOREAN</span><h1>${escapeHTML(card.sign)}</h1><div class="dictionary-pronunciation"><span>PRONUNCIATION</span><strong>${pronunciation}</strong></div><div class="dictionary-section"><span class="meaning-label">MEANING</span><p class="meaning">${escapeHTML(card.meaning)}</p><p class="context">${escapeHTML(card.context || '')}</p></div><button class="dictionary-audio" data-action="listen">${icon('play')}<span>Hear pronunciation</span></button>${card.source ? `<a class="favorite-photo-credit" href="${card.source}" target="_blank" rel="noopener">Photo: ${escapeHTML(card.author)} · ${escapeHTML(card.license)}</a>` : ''}</div>
+        </div>`;
+    }
     function settingsView() {
       return `
         <div class="screen settings-screen">
@@ -957,7 +1025,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const card = state.sheet?.cardId ? cardById(state.sheet.cardId) : currentCard();
       if (!card) return '';
       const pronunciation = { '김밥':'gim-bap', '떡볶이':'tteok-bokki', '비빔밥':'bibim-bap', '불고기':'bul-go-gi', '출입구':'chu-rip-gu', '환승':'hwan-seung', '출구':'chul-gu', '환승게이트':'hwan-seung-gei-teu', '환전':'hwan-jeon', '화장실':'hwa-jang-sil' }[card.sign] || '';
-      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet dictionary-modal" aria-modal="true" role="dialog" aria-label="Word meaning and pronunciation"><div class="grab"></div><div class="sheet-head"><span class="sheet-kicker">WORD GUIDE</span><button class="icon-button" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div><div class="dictionary-headword"><span class="dictionary-word-label">KOREAN</span><h2>${escapeHTML(card.sign)}</h2><div class="dictionary-pronunciation"><span>PRONUNCIATION</span><strong>${pronunciation}</strong></div></div><div class="dictionary-section"><span class="meaning-label">MEANING</span><p class="meaning">${escapeHTML(card.meaning)}</p><p class="context">${escapeHTML(card.context || '')}</p></div><button class="dictionary-audio" data-action="listen">${icon('play')}<span>Hear pronunciation</span><span class="audio-chevron">›</span></button><button class="secondary dictionary-back" data-action="close-sheet">${state.sheet?.afterUnknown ? 'Next word' : 'Back to sign'}</button></section>`;
+      return `<div class="sheet-backdrop" data-action="close-sheet"></div><section class="bottom-sheet dictionary-modal" aria-modal="true" role="dialog" aria-label="Word meaning and pronunciation"><div class="grab"></div><div class="sheet-head"><span class="sheet-kicker">WORD GUIDE</span>${favoriteButton(card.id, 'favorite-sheet-star')}<button class="icon-button" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div><div class="dictionary-headword"><span class="dictionary-word-label">KOREAN</span><h2>${escapeHTML(card.sign)}</h2><div class="dictionary-pronunciation"><span>PRONUNCIATION</span><strong>${pronunciation}</strong></div></div><div class="dictionary-section"><span class="meaning-label">MEANING</span><p class="meaning">${escapeHTML(card.meaning)}</p><p class="context">${escapeHTML(card.context || '')}</p></div><button class="dictionary-audio" data-action="listen">${icon('play')}<span>Hear pronunciation</span><span class="audio-chevron">›</span></button><button class="secondary dictionary-back" data-action="close-sheet">${state.sheet?.afterUnknown ? 'Next word' : 'Back to sign'}</button></section>`;
     }
     function reportSheet() {
       const card = currentCard();
@@ -973,6 +1041,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 
     function attachEvents() {
       app.querySelectorAll('[data-nav]').forEach(button => button.addEventListener('click', () => setScreen(button.dataset.nav)));
+      app.querySelectorAll('[data-favorite-toggle]').forEach(button => button.addEventListener('click', event => { event.stopPropagation(); toggleFavorite(button.dataset.favoriteToggle); }));
+      app.querySelectorAll('[data-favorite-detail]').forEach(button => button.addEventListener('click', () => openFavoriteDetail(button.dataset.favoriteDetail)));
       app.querySelectorAll('[data-topic]').forEach(button => button.addEventListener('click', () => startTopic(button.dataset.topic)));
       app.querySelectorAll('[data-action="quick"]').forEach(button => button.addEventListener('click', startQuickRound));
       app.querySelectorAll('[data-action="finish-home"]').forEach(button => button.addEventListener('click', finishToHome));
@@ -988,7 +1058,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       app.querySelectorAll('[data-action="answer-know"]').forEach(b => b.addEventListener('click', () => answer('know')));
       app.querySelectorAll('[data-action="answer-unknown"]').forEach(b => b.addEventListener('click', () => answer('unknown')));
       attachSwipe();
-      if (state.screen === 'learn' && state.sheet?.type === 'dictionary' && state.settings.autoPlay) playAudio();
+      if (state.screen === 'learn' && state.sheet?.type === 'dictionary' && state.settings.autoPlay && !state.sheet.autoPlayed) { state.sheet.autoPlayed = true; playAudio(); }
     }
 
     function attachSwipe() {
@@ -1040,7 +1110,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
     });
 
     function render() {
-      const views = { home: homeView, learn: learnView, summary: summaryView, settings: settingsView, downloads: downloadsView };
+      const views = { home: homeView, learn: learnView, summary: summaryView, settings: settingsView, downloads: downloadsView, favorites: favoritesView, 'favorite-detail': favoriteDetailView };
       app.innerHTML = (views[state.screen] || homeView)();
       if (state.sheet?.type === 'report') app.insertAdjacentHTML('beforeend', reportSheet());
       if (state.sheet?.type === 'download') app.insertAdjacentHTML('beforeend', downloadSheet(state.sheet.topicId));
