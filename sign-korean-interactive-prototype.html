@@ -686,14 +686,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
     }
 
     function startQuickRound() {
-      const available = allAvailableCards();
-      const picks = [];
-      const usedTopics = new Set();
-      [...available].sort(() => Math.random() - .5).forEach(card => {
-        if (!usedTopics.has(card.topic) && picks.length < 4) { picks.push(card); usedTopics.add(card.topic); }
-      });
-      [...available].sort(() => Math.random() - .5).forEach(card => { if (!picks.includes(card) && picks.length < 5) picks.push(card); });
-      state.currentSession = { type: 'quick', title: '5-sign round', topicId: null, queue: picks.map(card => card.id), cursor: 0, known: 0, unknown: [], revealed: false, answering: false };
+      const queue = [...allAvailableCards()].sort(() => Math.random() - .5).map(card => card.id);
+      state.currentSession = { type: 'quick', title: 'All signs', topicId: null, queue, cursor: 0, known: 0, unknown: [], revealed: false, answering: false };
       setScreen('learn');
     }
 
@@ -869,7 +863,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           <div class="home-kicker">YOUR KOREAN FIELD GUIDE <span>01 / 10</span></div>
           <h1 class="home-title">Korea, one<br>sign at a time.</h1>
           <p class="home-subtitle">Learn what you see. Use it as you go.</p>
-          <button class="home-feature" data-action="quick" aria-label="Start a quick round"><img class="home-feature-photo" src="${feature.photo}" alt="A Korean sign in its everyday setting" draggable="false" onerror="this.parentNode.classList.add('no-photo');this.remove()"><span class="feature-plate">간판</span><span class="feature-shade"></span><span class="feature-meta"><span>FIELD NOTES</span><span>02 MIN · 5 SIGNS</span></span><span class="feature-cta"><span><strong>Take a quick round</strong><small>Useful Korean for your day</small></span><span class="feature-arrow">${icon('arrowRight')}</span></span></button>
+          <button class="home-feature" data-action="quick" aria-label="Start a full round"><img class="home-feature-photo" src="${feature.photo}" alt="A Korean sign in its everyday setting" draggable="false" onerror="this.parentNode.classList.add('no-photo');this.remove()"><span class="feature-plate">간판</span><span class="feature-shade"></span><span class="feature-meta"><span>FULL ROUND</span><span>${cards.length} SIGNS</span></span><span class="feature-cta"><span><strong>Learn all signs</strong><small>Study every available word</small></span><span class="feature-arrow">${icon('arrowRight')}</span></span></button>
           ${session ? `<button class="home-resume" data-action="continue"><span class="resume-mark">↗</span><span><strong>Pick up where you left off</strong><small>${escapeHTML(session.title)} · ${session.cursor + 1} of ${session.queue.length}</small></span>${icon('arrowRight')}</button>` : ''}
           <p class="home-footnote">Made for the moments you need it.</p>
         </div>`;
