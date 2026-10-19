@@ -24,8 +24,9 @@ $appBuild = Get-Content -Raw (Join-Path $repoRoot 'app/build.gradle.kts')
 $catalog = Get-Content -Raw (Join-Path $repoRoot 'gradle/libs.versions.toml')
 $manifest = Get-Content -Raw (Join-Path $repoRoot 'app/src/main/AndroidManifest.xml')
 
-if ($settings -notmatch 'include\("?:app"?\)') {
-    throw 'Phase 1 contract failed: settings must include the single :app module.'
+$includedProjects = [regex]::Matches($settings, '(?m)^\s*include\((.*?)\)\s*$')
+if ($includedProjects.Count -ne 1 -or $includedProjects[0].Groups[1].Value -ne '":app"') {
+    throw 'Phase 1 contract failed: settings must include exactly the :app module.'
 }
 if ($appBuild -notmatch 'minSdk\s*=\s*23' -or $appBuild -notmatch 'compileSdk\s*=\s*36') {
     throw 'Phase 1 contract failed: app must declare the reviewed API levels (minSdk 23, compileSdk 36).'
