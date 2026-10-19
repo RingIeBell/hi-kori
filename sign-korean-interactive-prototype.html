@@ -719,13 +719,6 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       return state.currentSession ? cardById(state.currentSession.queue[state.currentSession.cursor]) : null;
     }
 
-    function revealMeaning() {
-      if (!state.currentSession) return;
-      state.currentSession.revealed = true;
-      save(); render();
-      if (state.settings.autoPlay) playAudio();
-    }
-
     function showSwipeResult(kind) {
       const screen = document.querySelector('.learn-screen');
       if (!screen) return;
@@ -837,14 +830,14 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       speechSynthesis.speak(u);
     }
     async function playAudio(event) {
-      const button = event?.currentTarget || document.querySelector('.sign-listen');
-      const card = currentCard();
-      if (!button || !card?.audio) return;
+      const button = event?.currentTarget || app.querySelector('.dictionary-audio');
+      const card = state.sheet?.cardId ? cardById(state.sheet.cardId) : currentCard();
+      if (!card?.audio) return;
       stopAudio();
       const player = new Audio(card.audio);
       activeAudio = player;
-      button.classList.add('playing');
-      button.innerHTML = `${icon('pause')}<span>Playing</span>`;
+      button?.classList.add('playing');
+      if (button) button.innerHTML = `${icon('pause')}<span>Playing</span>`;
       player.addEventListener('ended', stopAudio, { once: true });
       player.addEventListener('error', () => {
         if (activeAudio === player) stopAudio();
@@ -886,7 +879,6 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       const photoStyle = card.position ? ` style="object-position: ${card.position}"` : '';
       return `<figure class="sign-scene${photoClass}" data-theme="${card.scene}" style="--photo-bg: url('${card.photo}')"><div class="sign-fallback"><div class="plate"><b>가</b><em>KOREAN SIGN</em></div></div>
         <img class="sign-photo" src="${card.photo}" alt="${card.alt}" draggable="false" loading="eager"${photoStyle} onerror="this.parentNode.classList.add('no-photo');this.remove()">
-        <button class="dictionary-trigger" data-action="dictionary"><span class="dictionary-glyph">Aa</span><span>Meaning &amp; pronunciation</span></button>
         <button class="listen sign-listen" data-action="listen" aria-label="Listen to ${escapeHTML(card.sign)}">${icon('play')} <span>Listen</span></button>
         ${card.source ? `<figcaption class="photo-credit"><a href="${card.source}" target="_blank" rel="noopener">Photo: ${card.author} · <span>${card.license}</span></a></figcaption>` : ''}
       </figure>`;
@@ -941,7 +933,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
           <div class="topbar"><button class="icon-button" data-nav="home" aria-label="Back to home">${icon('back')}</button><strong style="color:var(--navy);font-size:17px;letter-spacing:-.03em">Settings</strong><span style="width:48px"></span></div>
           <p class="eyebrow">Your device</p><h1 class="page-title">Make it yours</h1>
           <div class="settings-list">
-            <div class="setting-row"><span class="setting-icon">${icon('play')}</span><span><strong>Play pronunciation automatically</strong><small>When a card appears</small></span><button class="switch ${state.settings.autoPlay ? 'on' : ''}" data-toggle="autoPlay" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.autoPlay}"><span></span></button></div>
+            <div class="setting-row"><span class="setting-icon">${icon('play')}</span><span><strong>Play pronunciation automatically</strong><small>When the word guide opens</small></span><button class="switch ${state.settings.autoPlay ? 'on' : ''}" data-toggle="autoPlay" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.autoPlay}"><span></span></button></div>
             <div class="setting-row"><span class="setting-icon">🔊</span><span><strong>Sound effects</strong><small>Game-style sounds when you swipe</small></span><button class="switch ${state.settings.sfx ? 'on' : ''}" data-toggle="sfx" aria-label="Toggle automatic pronunciation" aria-pressed="${state.settings.sfx}"><span></span></button></div>
             <div class="setting-row"><span class="setting-icon">${icon('reset')}</span><span><strong>Reduce motion</strong><small>Use softer transitions</small></span><button class="switch ${state.settings.reduceMotion ? 'on' : ''}" data-toggle="reduceMotion" aria-label="Toggle reduce motion" aria-pressed="${state.settings.reduceMotion}"><span></span></button></div>
           </div>
@@ -990,7 +982,6 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       app.querySelectorAll('[data-topic]').forEach(button => button.addEventListener('click', () => startTopic(button.dataset.topic)));
       app.querySelectorAll('[data-action="quick"]').forEach(button => button.addEventListener('click', startQuickRound));
       app.querySelectorAll('[data-action="finish-home"]').forEach(button => button.addEventListener('click', finishToHome));
-      app.querySelectorAll('[data-action="dictionary"]') .forEach(button => button.addEventListener('click', () => { state.sheet = { type: 'dictionary' }; render(); }));
       app.querySelectorAll('[data-action="continue"]').forEach(button => button.addEventListener('click', continueSession));
       app.querySelectorAll('[data-action="listen"]').forEach(button => button.addEventListener('click', playAudio));
       app.querySelectorAll('[data-action="report"]').forEach(button => button.addEventListener('click', () => { state.sheet = { type: 'report' }; render(); }));
@@ -1003,7 +994,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
       app.querySelectorAll('[data-action="answer-know"]').forEach(b => b.addEventListener('click', () => answer('know')));
       app.querySelectorAll('[data-action="answer-unknown"]').forEach(b => b.addEventListener('click', () => answer('unknown')));
       attachSwipe();
-      if (state.screen === 'learn' && state.settings.autoPlay) playAudio();
+      if (state.screen === 'learn' && state.sheet?.type === 'dictionary' && state.settings.autoPlay) playAudio();
     }
 
     function attachSwipe() {
