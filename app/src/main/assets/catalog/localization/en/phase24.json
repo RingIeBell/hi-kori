@@ -1,0 +1,26 @@
+{
+  "phase": 24,
+  "locale": "en",
+  "cards": [
+    {"id":"vocab-01","koreanText":"호떡","label":"Hotteok","context":"A sweet, griddled Korean street snack, usually filled with brown sugar, cinnamon, or nuts. Look for it at market stalls."},
+    {"id":"life-1","koreanText":"화장실","label":"Restroom","context":"Look for this sign when you need a toilet in a station, restaurant, or shopping center."},
+    {"id":"vocab-03","koreanText":"명동역","label":"Myeongdong Station","context":"This station name helps you find the subway stop for Myeongdong’s busy shopping streets."},
+    {"id":"vocab-04","koreanText":"홍대입구역","label":"Hongik Univ. Station","context":"This is the station name to follow for the Hongdae area, known for its shops, cafés, and live music."},
+    {"id":"vocab-05","koreanText":"시장","label":"Market","context":"This sign marks a market, where you can browse fresh food, everyday goods, and local street snacks."},
+    {"id":"vocab-06","koreanText":"광화문역","label":"Gwanghwamun Station","context":"Follow this station name for Gwanghwamun Square and nearby historic sights in central Seoul."},
+    {"id":"vocab-07","koreanText":"성수역","label":"Seongsu Station","context":"This station serves Seongsu, a popular neighborhood for cafés, independent shops, and converted warehouses."},
+    {"id":"vocab-08","koreanText":"여의도역","label":"Yeouido Station","context":"Use this station name for Yeouido, home to riverside parks, offices, and spring cherry blossoms."},
+    {"id":"vocab-09","koreanText":"핫도그","label":"Korean-style corn dog","context":"At a Korean street stall, this usually means a battered, deep-fried snack on a stick, sometimes coated with potato or sugar."},
+    {"id":"vocab-10","koreanText":"출구","label":"Exit","context":"Inside a station, follow this sign and its number to find the way out to street level."},
+    {"id":"shop-2","koreanText":"환전","label":"Currency exchange","context":"Look for this at an exchange counter or machine when you want to change cash into Korean won."},
+    {"id":"vocab-12","koreanText":"약국","label":"Pharmacy","context":"This storefront sells medicine, and a pharmacist can help with common health needs."},
+    {"id":"vocab-13","koreanText":"택시","label":"Taxi","context":"Look for this word at a taxi stand or on a cab when you need a ride."},
+    {"id":"vocab-14","koreanText":"카페","label":"Café","context":"This sign marks a café, where you can stop for coffee, tea, or a light bite."},
+    {"id":"vocab-15","koreanText":"삼겹살","label":"Grilled pork belly","context":"This is a popular Korean barbecue dish. At a restaurant, diners grill the pork at the table and often wrap it in lettuce."},
+    {"id":"vocab-16","koreanText":"치킨","label":"Korean fried chicken","context":"On a restaurant sign, this usually points to Korean-style fried chicken, often ordered to share with beer."},
+    {"id":"vocab-17","koreanText":"한복","label":"Hanbok","context":"This is traditional Korean clothing. Near palaces, look for a shop where visitors can rent it for the day."},
+    {"id":"extra-01","koreanText":"왕십리","label":"Wangsimni Station","context":"This station name appears on subway signs for Wangsimni, a major transfer point in eastern Seoul."},
+    {"id":"extra-02","koreanText":"경복궁","label":"Gyeongbokgung Station","context":"On a subway sign, this name identifies the stop for Gyeongbokgung Palace and the surrounding historic district."},
+    {"id":"extra-03","koreanText":"구파발","label":"Gupabal Station","context":"This is the station name to recognize on the subway when traveling to the Gupabal area in northwest Seoul."}
+  ]
+}
