@@ -18,3 +18,13 @@ The app module exposes the standard `debug` and `release` variants. Dependency a
 ```powershell
 ./scripts/verify-phase1.ps1
 ```
+
+## Continuous integration
+
+The Android workflow runs on pushes, pull requests, and manual dispatch. It runs JVM tests, lint, and the debug build in one job, then runs connected Android tests on an API 36 emulator in a separate job. Test, lint, and APK outputs are uploaded even when a verification step fails.
+
+Run the workflow contract check locally with:
+
+```powershell
+./scripts/verify-phase2.ps1
+```
