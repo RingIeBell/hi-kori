@@ -1,0 +1,15 @@
+{
+  "locale": "en",
+  "terms": [
+    {"term":"Station names","guidance":"Use the familiar English place name followed by “Station.” Keep each station’s established spelling and capitalization."},
+    {"term":"Transfer station","guidance":"Use “transfer station” when a stop connects subway lines; say “change lines” in learner-facing directions."},
+    {"term":"Exit","guidance":"Use “Exit” for the numbered way out of a station; distinguish it from an entrance."},
+    {"term":"Restroom","guidance":"Prefer “restroom” for public wayfinding in North American English; use “toilet” where regional wording calls for it."},
+    {"term":"Market","guidance":"Use “market” for a public place with food and everyday goods; preserve a proper market’s official name."},
+    {"term":"Hotteok","guidance":"Keep the Korean food name “hotteok” and briefly explain it as a sweet Korean griddled street snack."},
+    {"term":"Korean-style corn dog","guidance":"Use this familiar English description for the battered, deep-fried Korean street snack; avoid implying it is only a sausage."},
+    {"term":"Samgyeopsal","guidance":"Use “grilled pork belly” as the concise meaning and explain the Korean barbecue dining context."},
+    {"term":"Currency exchange","guidance":"Use this wording for a service or machine that changes money; do not call the sign simply “exchange.”"},
+    {"term":"Café","guidance":"Use “café” for the venue, and explain that the sign identifies a place for coffee, tea, or a light bite."}
+  ]
+}
