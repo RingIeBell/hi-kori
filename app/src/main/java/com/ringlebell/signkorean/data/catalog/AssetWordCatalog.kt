@@ -12,9 +12,12 @@ fun interface CatalogTextReader {
 
 class AssetWordCatalog @Inject constructor(
     private val reader: CatalogTextReader,
-    private val manifestPath: String = "catalog/manifest.v1.json",
 ) : WordCatalog {
-    override fun load(): CatalogManifest = CatalogManifestJsonParser.parse(reader.read(manifestPath))
+    override fun load(): CatalogManifest = CatalogManifestJsonParser.parse(reader.read(MANIFEST_PATH))
+
+    private companion object {
+        const val MANIFEST_PATH = "catalog/manifest.v1.json"
+    }
 }
 
 class AndroidCatalogTextReader @Inject constructor(

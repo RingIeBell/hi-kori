@@ -1,6 +1,23 @@
 <resources>
     <string name="app_name">Sign Korean</string>
     <string name="home_title">Learn Korean signs</string>
+    <string name="home_brand">SIGN KOREAN</string>
+    <string name="home_hero_description">A real Korean market sign</string>
+    <string name="home_hero_title">Learn from signs you see every day</string>
+    <string name="home_hero_subtitle">Recognize Korean words on streets, stations, and shops.</string>
+    <string name="home_card_count">%1$d signs in your deck</string>
+    <string name="home_start">Start all signs</string>
+    <string name="home_starting">Getting your deck ready…</string>
+    <string name="home_continue">Continue learning</string>
+    <string name="home_offline_note">Your learning deck is ready offline.</string>
+    <string name="home_load_error">We couldn’t load your learning deck.</string>
+    <string name="home_retry">Try again</string>
+    <string name="home_favorites_description">Favorites, %1$d saved</string>
+    <string name="home_settings_description">Settings</string>
+    <string name="home_favorites_title">Favorites will be available soon</string>
+    <string name="home_settings_title">Settings will be available soon</string>
+    <string name="learning_placeholder">Your learning cards are coming next.</string>
+    <string name="back_home">Back to home</string>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>
 </resources>

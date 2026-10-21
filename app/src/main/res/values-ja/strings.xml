@@ -1,6 +1,23 @@
 <resources>
     <string name="app_name">看板で学ぶ韓国語</string>
     <string name="home_title">韓国の看板から韓国語を学ぶ</string>
+    <string name="home_brand">SIGN KOREAN</string>
+    <string name="home_hero_description">韓国の市場にある看板</string>
+    <string name="home_hero_title">街で見かける看板から学ぼう</string>
+    <string name="home_hero_subtitle">街・駅・お店の看板で韓国語を見つけます。</string>
+    <string name="home_card_count">学習できる看板は %1$d 枚</string>
+    <string name="home_start">80枚すべてを学習</string>
+    <string name="home_starting">カードを準備しています…</string>
+    <string name="home_continue">学習を続ける</string>
+    <string name="home_offline_note">学習カードはオフラインで使えます。</string>
+    <string name="home_load_error">学習カードを読み込めませんでした。</string>
+    <string name="home_retry">再試行</string>
+    <string name="home_favorites_description">お気に入り、%1$d件</string>
+    <string name="home_settings_description">設定</string>
+    <string name="home_favorites_title">お気に入り機能は準備中です</string>
+    <string name="home_settings_title">設定画面は準備中です</string>
+    <string name="learning_placeholder">学習カードは次の開発段階で追加します。</string>
+    <string name="back_home">ホームに戻る</string>
     <string name="add_favorite">お気に入りに追加</string>
     <string name="remove_favorite">お気に入りから削除</string>
 </resources>

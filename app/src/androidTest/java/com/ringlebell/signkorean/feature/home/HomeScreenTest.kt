@@ -1,0 +1,42 @@
+package com.ringlebell.signkorean.feature.home
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.ringlebell.signkorean.designsystem.SignKoreanTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class HomeScreenTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun homeShowsFullDeckAndConnectsStartResumeFavoritesAndSettings() {
+        val actions = mutableListOf<String>()
+        composeRule.setContent {
+            SignKoreanTheme {
+                HomeScreen(
+                    uiState = HomeUiState.Ready(cardCount = 80, favoriteCount = 3, canResume = true),
+                    onStartLearning = { actions += "start" },
+                    onContinueLearning = { actions += "continue" },
+                    onOpenFavorites = { actions += "favorites" },
+                    onOpenSettings = { actions += "settings" },
+                    onRetry = { actions += "retry" },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Learn Korean signs").assertIsDisplayed()
+        composeRule.onNodeWithText("80 signs in your deck").assertIsDisplayed()
+        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Continue learning").performClick()
+        composeRule.onNodeWithContentDescription("Favorites, 3 saved").performClick()
+        composeRule.onNodeWithContentDescription("Settings").performClick()
+
+        assertEquals(listOf("start", "continue", "favorites", "settings"), actions)
+    }
+}

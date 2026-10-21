@@ -1,12 +1,14 @@
 package com.ringlebell.signkorean.app
 
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -18,6 +20,7 @@ import com.ringlebell.signkorean.feature.home.HomeUiState
 import com.ringlebell.signkorean.feature.home.HomeViewModel
 import com.ringlebell.signkorean.designsystem.component.ResponsiveScreen
 import com.ringlebell.signkorean.designsystem.component.SignKoreanScaffold
+import com.ringlebell.signkorean.feature.home.HomeScreen
 
 @Composable
 fun SignKoreanApp() {
@@ -26,18 +29,77 @@ fun SignKoreanApp() {
         composable("home") {
             val viewModel: HomeViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsState()
-            HomeDestination(uiState)
+            HomeDestination(
+                uiState = uiState,
+                onStart = {
+                    viewModel.startLearning { id ->
+                        navController.navigate("learning/${id.value}") { launchSingleTop = true }
+                    }
+                },
+                onContinue = {
+                    viewModel.continueLearning { id ->
+                        navController.navigate("learning/${id.value}") { launchSingleTop = true }
+                    }
+                },
+                onFavorites = { navController.navigate("favorites") { launchSingleTop = true } },
+                onSettings = { navController.navigate("settings") { launchSingleTop = true } },
+                onRetry = viewModel::refresh,
+            )
+        }
+        composable("learning/{sessionId}") {
+            PlaceholderDestination(
+                title = stringResource(R.string.learning_placeholder),
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable("favorites") {
+            PlaceholderDestination(
+                title = stringResource(R.string.home_favorites_title),
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable("settings") {
+            PlaceholderDestination(
+                title = stringResource(R.string.home_settings_title),
+                onBack = { navController.popBackStack() },
+            )
         }
     }
 }
 
 @Composable
-private fun HomeDestination(uiState: HomeUiState) {
+private fun HomeDestination(
+    uiState: HomeUiState,
+    onStart: () -> Unit,
+    onContinue: () -> Unit,
+    onFavorites: () -> Unit,
+    onSettings: () -> Unit,
+    onRetry: () -> Unit,
+) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
-            when (uiState) {
-                HomeUiState.Ready -> Text(text = stringResource(R.string.home_title))
+            HomeScreen(
+                uiState = uiState,
+                onStartLearning = onStart,
+                onContinueLearning = onContinue,
+                onOpenFavorites = onFavorites,
+                onOpenSettings = onSettings,
+                onRetry = onRetry,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlaceholderDestination(title: String, onBack: () -> Unit) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            Text(title)
+            Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.back_home))
             }
         }
     }
