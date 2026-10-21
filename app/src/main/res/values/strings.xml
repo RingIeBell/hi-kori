@@ -17,6 +17,9 @@
     <string name="home_favorites_title">Favorites will be available soon</string>
     <string name="home_settings_title">Settings will be available soon</string>
     <string name="learning_placeholder">Your learning cards are coming next.</string>
+    <string name="learning_back">Back</string>
+    <string name="learning_progress">%1$d / %2$d</string>
+    <string name="learning_load_error">This learning session could not be loaded.</string>
     <string name="back_home">Back to home</string>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>

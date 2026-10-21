@@ -8,6 +8,7 @@ import com.ringlebell.signkorean.domain.usecase.ApplyLearningAction
 import com.ringlebell.signkorean.domain.usecase.AddFavorite
 import com.ringlebell.signkorean.domain.usecase.EpochClock
 import com.ringlebell.signkorean.domain.usecase.ListFavorites
+import com.ringlebell.signkorean.domain.usecase.LoadLearningCard
 import com.ringlebell.signkorean.domain.usecase.LoadCatalog
 import com.ringlebell.signkorean.domain.usecase.RemoveFavorite
 import com.ringlebell.signkorean.domain.usecase.ResumeLearningSession
@@ -58,4 +59,8 @@ object UseCaseModule {
     @Provides @Singleton
     fun provideApplyLearningAction(progressStore: LearningProgressStore, clock: EpochClock): ApplyLearningAction =
         ApplyLearningAction(progressStore, clock)
+
+    @Provides @Singleton
+    fun provideLoadLearningCard(catalog: WordCatalog, progressStore: LearningProgressStore): LoadLearningCard =
+        LoadLearningCard(catalog, progressStore)
 }

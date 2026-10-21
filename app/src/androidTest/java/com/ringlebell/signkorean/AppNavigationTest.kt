@@ -33,8 +33,9 @@ class AppNavigationTest {
 
         composeRule.onNodeWithText("Start all signs").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Your learning cards are coming next.").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("호떡").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Your learning cards are coming next.").assertIsDisplayed()
+        composeRule.onNodeWithText("1 / 80").assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
     }
 }

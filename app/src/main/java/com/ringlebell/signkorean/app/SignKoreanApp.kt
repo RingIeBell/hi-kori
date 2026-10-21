@@ -21,6 +21,9 @@ import com.ringlebell.signkorean.feature.home.HomeViewModel
 import com.ringlebell.signkorean.designsystem.component.ResponsiveScreen
 import com.ringlebell.signkorean.designsystem.component.SignKoreanScaffold
 import com.ringlebell.signkorean.feature.home.HomeScreen
+import com.ringlebell.signkorean.feature.learning.LearningScreen
+import com.ringlebell.signkorean.feature.learning.LearningUiState
+import com.ringlebell.signkorean.feature.learning.LearningViewModel
 
 @Composable
 fun SignKoreanApp() {
@@ -47,10 +50,9 @@ fun SignKoreanApp() {
             )
         }
         composable("learning/{sessionId}") {
-            PlaceholderDestination(
-                title = stringResource(R.string.learning_placeholder),
-                onBack = { navController.popBackStack() },
-            )
+            val viewModel: LearningViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsState()
+            LearningDestination(uiState) { navController.popBackStack() }
         }
         composable("favorites") {
             PlaceholderDestination(
@@ -62,6 +64,20 @@ fun SignKoreanApp() {
             PlaceholderDestination(
                 title = stringResource(R.string.home_settings_title),
                 onBack = { navController.popBackStack() },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LearningDestination(uiState: LearningUiState, onBack: () -> Unit) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            LearningScreen(
+                uiState = uiState,
+                onBack = onBack,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }

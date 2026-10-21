@@ -40,6 +40,25 @@ class LearningSessionUseCasesTest {
     }
 
     @Test
+    fun loadsOnlyCurrentCardAndReturnsTheIdentityOfTheNextCard() = runBlocking {
+        val fixture = Fixture()
+        val question = fixture.start()
+        val loader = LoadLearningCard(
+            catalog = object : WordCatalog {
+                override fun load() = fixture.manifest
+            },
+            progressStore = fixture.progress,
+        )
+
+        val content = loader(question.session.id)
+
+        assertEquals(question.cardId, content?.card?.id)
+        assertEquals("단어1", content?.card?.koreanText)
+        assertEquals(fixture.ids[1], content?.nextCardId)
+        assertEquals(80, content?.session?.cardIds?.size)
+    }
+
+    @Test
     fun notSureIsRestoredAsGuideAfterAppRestartThenNextCardResumes() = runBlocking {
         val fixture = Fixture()
         val question = fixture.start()
@@ -90,7 +109,7 @@ class LearningSessionUseCasesTest {
 
     private class Fixture {
         val ids = (1..80).map { SignCardId.from("word-${it.toString().padStart(3, '0')}") }
-        private val manifest = CatalogManifest(
+        val manifest = CatalogManifest(
             schemaVersion = 1,
             defaultLocale = LocaleTag.from("en"),
             cards = ids.mapIndexed { index, id ->
