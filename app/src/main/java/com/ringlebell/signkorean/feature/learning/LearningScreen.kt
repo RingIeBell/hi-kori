@@ -12,16 +12,29 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -30,14 +43,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalDensity
 import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
+import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.catalog.CatalogCard
+import kotlinx.coroutines.launch
 
 @Composable
 fun LearningScreen(
     uiState: LearningUiState,
     onBack: () -> Unit,
+    onAnswer: (LearningChoice) -> Unit = {},
+    onContinue: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
@@ -51,7 +69,28 @@ fun LearningScreen(
             Text(stringResource(R.string.learning_load_error), color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
         }
-        is LearningUiState.Question -> QuestionContent(uiState, onBack, modifier)
+        is LearningUiState.Question -> QuestionContent(uiState, onBack, onAnswer, modifier)
+        is LearningUiState.AnswerSaved -> Column(
+            modifier = modifier.fillMaxWidth().padding(top = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(
+                stringResource(R.string.learning_answer_saved, uiState.card.koreanText),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            OutlinedButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().testTag("continue-after-answer")) {
+                Text(stringResource(R.string.learning_continue))
+            }
+        }
+        is LearningUiState.Complete -> Column(
+            modifier = modifier.fillMaxWidth().padding(top = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(stringResource(R.string.learning_complete, uiState.totalCount), style = MaterialTheme.typography.headlineSmall)
+            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.learning_back))
+            }
+        }
     }
 }
 
@@ -59,6 +98,7 @@ fun LearningScreen(
 private fun QuestionContent(
     state: LearningUiState.Question,
     onBack: () -> Unit,
+    onAnswer: (LearningChoice) -> Unit,
     modifier: Modifier,
 ) {
     Column(
@@ -86,8 +126,22 @@ private fun QuestionContent(
         LearningCardStack(
             currentCard = state.card,
             nextCardId = state.nextCardId,
+            onAnswer = onAnswer,
             modifier = Modifier.fillMaxWidth().height(440.dp),
         )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            OutlinedButton(
+                onClick = { onAnswer(LearningChoice.NOT_SURE) },
+                modifier = Modifier.weight(1f).testTag("answer-not-sure"),
+            ) { Text(stringResource(R.string.learning_not_sure)) }
+            androidx.compose.material3.Button(
+                onClick = { onAnswer(LearningChoice.KNOWN) },
+                modifier = Modifier.weight(1f).testTag("answer-known"),
+            ) { Text(stringResource(R.string.learning_known)) }
+        }
     }
 }
 
@@ -95,8 +149,16 @@ private fun QuestionContent(
 private fun LearningCardStack(
     currentCard: CatalogCard,
     nextCardId: com.ringlebell.signkorean.domain.SignCardId?,
+    onAnswer: (LearningChoice) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val latestOnAnswer by rememberUpdatedState(onAnswer)
+    val offsetX = remember(currentCard.id) { Animatable(0f) }
+    var dragOffsetX by remember(currentCard.id) { mutableFloatStateOf(0f) }
+    var isDragging by remember(currentCard.id) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val thresholdPx = with(LocalDensity.current) { 120.dp.toPx() }
+
     Box(modifier.testTag("card-stack"), contentAlignment = Alignment.TopCenter) {
         if (nextCardId != null) {
             Card(
@@ -119,7 +181,54 @@ private fun LearningCardStack(
             ) {}
         }
         Card(
-            modifier = Modifier.fillMaxSize().testTag("current-card-${currentCard.id.value}"),
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    val currentOffset = if (isDragging) dragOffsetX else offsetX.value
+                    translationX = currentOffset
+                    rotationZ = (currentOffset / size.width.coerceAtLeast(1f)) * 8f
+                }
+                .pointerInput(currentCard.id, thresholdPx) {
+                    var dragX = 0f
+                    var dragY = 0f
+                    detectDragGestures(
+                        onDragStart = { dragX = 0f; dragY = 0f; isDragging = true },
+                        onDragEnd = {
+                            val choice = resolveLearningSwipe(dragX, dragY, thresholdPx)
+                            val releasedX = dragX
+                            isDragging = false
+                            if (choice == null) {
+                                scope.launch {
+                                    offsetX.snapTo(releasedX)
+                                    offsetX.animateTo(0f, tween(180))
+                                }
+                            } else {
+                                val direction = if (choice == LearningChoice.NOT_SURE) -1f else 1f
+                                scope.launch {
+                                    offsetX.snapTo(releasedX)
+                                    offsetX.animateTo(direction * size.width * 1.3f, tween(170))
+                                    latestOnAnswer(choice)
+                                    offsetX.snapTo(0f)
+                                }
+                            }
+                        },
+                        onDragCancel = {
+                            val releasedX = dragX
+                            isDragging = false
+                            scope.launch {
+                                offsetX.snapTo(releasedX)
+                                offsetX.animateTo(0f, tween(140))
+                            }
+                        },
+                        onDrag = { change, delta ->
+                            change.consume()
+                            dragX += delta.x
+                            dragY += delta.y
+                            dragOffsetX = dragX
+                        },
+                    )
+                }
+                .testTag("current-card-${currentCard.id.value}"),
             shape = RoundedCornerShape(26.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
@@ -145,6 +254,28 @@ private fun LearningCardStack(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
+        }
+        val currentOffset = if (isDragging) dragOffsetX else offsetX.value
+        if (currentOffset < 0f) {
+            Text(
+                stringResource(R.string.learning_not_sure),
+                modifier = Modifier.align(Alignment.CenterStart).padding(20.dp)
+                    .alpha((-currentOffset / thresholdPx).coerceIn(0f, 1f))
+                    .testTag("swipe-not-sure-cue"),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+        } else if (currentOffset > 0f) {
+            Text(
+                stringResource(R.string.learning_known),
+                modifier = Modifier.align(Alignment.CenterEnd).padding(20.dp)
+                    .alpha((currentOffset / thresholdPx).coerceIn(0f, 1f))
+                    .testTag("swipe-known-cue"),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
         }
     }
 }

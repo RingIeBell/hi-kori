@@ -20,6 +20,11 @@
     <string name="learning_back">Back</string>
     <string name="learning_progress">%1$d / %2$d</string>
     <string name="learning_load_error">This learning session could not be loaded.</string>
+    <string name="learning_not_sure">Not sure</string>
+    <string name="learning_known">I know it</string>
+    <string name="learning_answer_saved">Answer saved for %1$s</string>
+    <string name="learning_continue">Continue</string>
+    <string name="learning_complete">You reviewed all %1$d signs.</string>
     <string name="back_home">Back to home</string>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>

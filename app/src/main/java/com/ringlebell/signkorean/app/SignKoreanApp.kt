@@ -52,7 +52,12 @@ fun SignKoreanApp() {
         composable("learning/{sessionId}") {
             val viewModel: LearningViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsState()
-            LearningDestination(uiState) { navController.popBackStack() }
+            LearningDestination(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onAnswer = viewModel::answer,
+                onContinue = viewModel::continueAfterNotSure,
+            )
         }
         composable("favorites") {
             PlaceholderDestination(
@@ -70,13 +75,20 @@ fun SignKoreanApp() {
 }
 
 @Composable
-private fun LearningDestination(uiState: LearningUiState, onBack: () -> Unit) {
+private fun LearningDestination(
+    uiState: LearningUiState,
+    onBack: () -> Unit,
+    onAnswer: (com.ringlebell.signkorean.domain.LearningChoice) -> Unit,
+    onContinue: () -> Unit,
+) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
             LearningScreen(
                 uiState = uiState,
                 onBack = onBack,
+                onAnswer = onAnswer,
+                onContinue = onContinue,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
