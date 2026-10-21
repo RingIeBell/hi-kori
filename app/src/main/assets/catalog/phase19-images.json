@@ -1,0 +1,226 @@
+{
+  "phase": 19,
+  "batch": "additional-sign-photos-b",
+  "images": [
+    {
+      "id": "phase19-01",
+      "koreanTarget": "잠실",
+      "reference": "images/phase19-01.jpg",
+      "altText": {
+        "en": "Jamsil station name sign on a Seoul subway platform.",
+        "ja": "ソウル地下鉄ホームにある잠실（蚕室）の駅名標。"
+      },
+      "focalPoint": [
+        0.5,
+        0.48
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-216-Jamsil-station-sign-20180914-141438.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-216-Jamsil-station-sign-20180914-141438.jpg"
+    },
+    {
+      "id": "phase19-02",
+      "koreanTarget": "신금호",
+      "reference": "images/phase19-02.jpg",
+      "altText": {
+        "en": "Large Singeumho station name in Hangul on a blue subway sign.",
+        "ja": "青い駅名標に大きく書かれた신금호（新金湖）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.35
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-538-Singeumho-station-sign-20180914-074500.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-538-Singeumho-station-sign-20180914-074500.jpg"
+    },
+    {
+      "id": "phase19-03",
+      "koreanTarget": "미아",
+      "reference": "images/phase19-03.jpg",
+      "altText": {
+        "en": "Mia station name centered on a subway platform sign.",
+        "ja": "ホームの駅名標に表示された미아（弥阿）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.56
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-415-Mia-station-sign-20181126-103434.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-415-Mia-station-sign-20181126-103434.jpg"
+    },
+    {
+      "id": "phase19-04",
+      "koreanTarget": "아현",
+      "reference": "images/phase19-04.jpg",
+      "altText": {
+        "en": "Ahyeon station name on a green numbered subway sign.",
+        "ja": "緑色の駅名標に記された아현（阿峴）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.5
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-242-Ahyeon-station-sign-20181121-075034.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-242-Ahyeon-station-sign-20181121-075034.jpg"
+    },
+    {
+      "id": "phase19-05",
+      "koreanTarget": "사당",
+      "reference": "images/phase19-05.jpg",
+      "altText": {
+        "en": "Sadang station name displayed prominently in Hangul on a subway sign.",
+        "ja": "地下鉄の駅名標に大きく表示された사당（舎堂）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.35
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-433-Sadang-station-sign-20181121-132322.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-433-Sadang-station-sign-20181121-132322.jpg"
+    },
+    {
+      "id": "phase19-06",
+      "koreanTarget": "종합운동장",
+      "reference": "images/phase19-06.jpg",
+      "altText": {
+        "en": "Sports Complex station sign with 종합운동장 clearly visible in Hangul.",
+        "ja": "종합운동장（総合運動場）と大きく書かれた駅の案内標識。"
+      },
+      "focalPoint": [
+        0.48,
+        0.42
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-line-9-930-Sports-comlex-station-sign-20180914-143742.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-line-9-930-Sports-comlex-station-sign-20180914-143742.jpg"
+    },
+    {
+      "id": "phase19-07",
+      "koreanTarget": "올림픽공원",
+      "reference": "images/phase19-07.jpg",
+      "altText": {
+        "en": "Olympic Park station direction sign with 올림픽공원 in Hangul.",
+        "ja": "올림픽공원（オリンピック公園）と書かれた駅構内の案内標識。"
+      },
+      "focalPoint": [
+        0.5,
+        0.48
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-P550-Olympic-park-station-sign-20180915-093312.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-P550-Olympic-park-station-sign-20180915-093312.jpg"
+    },
+    {
+      "id": "phase19-08",
+      "koreanTarget": "녹번",
+      "reference": "images/phase19-08.jpg",
+      "altText": {
+        "en": "Nokbeon station name on a subway platform sign.",
+        "ja": "ホームの駅名標にある녹번（碌磻）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.56
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-323-Nokbeon-station-sign-20191022-130042.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-323-Nokbeon-station-sign-20191022-130042.jpg"
+    },
+    {
+      "id": "phase19-09",
+      "koreanTarget": "용두",
+      "reference": "images/phase19-09.jpg",
+      "altText": {
+        "en": "Yongdu station name in Hangul on a Line 2 platform sign.",
+        "ja": "2号線のホームの駅名標に書かれた용두（龍頭）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.58
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-211-3-Yongdu-station-sign-20181122-105650.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-211-3-Yongdu-station-sign-20181122-105650.jpg"
+    },
+    {
+      "id": "phase19-10",
+      "koreanTarget": "신도림",
+      "reference": "images/phase19-10.jpg",
+      "altText": {
+        "en": "Sindorim station name clearly printed on a green subway platform sign.",
+        "ja": "緑色のホーム案内標識に表示された신도림（新道林）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.58
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-234-Sindorim-station-sign-20181121-094120.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-234-Sindorim-station-sign-20181121-094120.jpg"
+    },
+    {
+      "id": "phase19-11",
+      "koreanTarget": "홍대입구",
+      "reference": "images/phase19-11.jpg",
+      "altText": {
+        "en": "Hongik University station name displayed on a Line 2 platform sign.",
+        "ja": "2号線のホーム案内標識にある홍대입구（弘大入口）。"
+      },
+      "focalPoint": [
+        0.5,
+        0.55
+      ],
+      "creator": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-239-Hongik-university-station-sign-20181121-082818.jpg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rightsStatus": "VERIFIED",
+      "changes": "1280px Commons thumbnail; no further edits.",
+      "sourceFileName": "Seoul-metro-239-Hongik-university-station-sign-20181121-082818.jpg"
+    }
+  ]
+}
