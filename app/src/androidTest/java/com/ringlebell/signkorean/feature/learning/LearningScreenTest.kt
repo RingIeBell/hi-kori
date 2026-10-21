@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -97,6 +98,28 @@ class LearningScreenTest {
         composeRule.onNodeWithText("Round complete").assertIsDisplayed()
         composeRule.onNodeWithText("Known: 73").assertIsDisplayed()
         composeRule.onNodeWithText("Not sure: 7").assertIsDisplayed()
+    }
+
+    @Test
+    fun wordGuideShowsTheSameCardsImagePronunciationMeaningAndContext() {
+        val question = sampleQuestion()
+        val meaning = question.card.meanings.getValue(com.ringlebell.signkorean.domain.LocaleTag.from("en"))
+        composeRule.setContent {
+            SignKoreanTheme {
+                LearningScreen(
+                    uiState = LearningUiState.WordGuide(question.session, question.card, isFavorite = false),
+                    onBack = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Word guide").assertIsDisplayed()
+        composeRule.onNodeWithTag("guide-image").assertIsDisplayed()
+        composeRule.onNodeWithTag("guide-korean-word").assertTextEquals(question.card.koreanText)
+        composeRule.onNodeWithTag("guide-pronunciation").assertTextEquals(question.card.romanizedPronunciation)
+        composeRule.onNodeWithTag("guide-meaning").assertTextEquals(meaning.label)
+        composeRule.onNodeWithTag("guide-context").assertTextEquals(meaning.context)
+        composeRule.onNodeWithContentDescription("Add to favorites").assertIsDisplayed()
     }
 
     private fun sampleQuestion(): LearningUiState.Question {

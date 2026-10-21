@@ -27,6 +27,11 @@
     <string name="learning_complete">Round complete</string>
     <string name="learning_summary_known">Known: %1$d</string>
     <string name="learning_summary_not_sure">Not sure: %1$d</string>
+    <string name="learning_word_guide">Word guide</string>
+    <string name="learning_korean_label">Korean</string>
+    <string name="learning_pronunciation_label">Pronunciation</string>
+    <string name="learning_meaning_label">Meaning</string>
+    <string name="learning_next_word">Next word</string>
     <string name="back_home">Back to home</string>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>

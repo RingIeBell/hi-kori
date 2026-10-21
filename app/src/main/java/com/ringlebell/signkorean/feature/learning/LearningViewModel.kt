@@ -8,11 +8,15 @@ import com.ringlebell.signkorean.domain.LearningAction
 import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.LearningScreenState
 import com.ringlebell.signkorean.domain.LearningSession
+import com.ringlebell.signkorean.domain.Favorite
 import com.ringlebell.signkorean.domain.catalog.CatalogCard
 import com.ringlebell.signkorean.domain.usecase.ApplyLearningAction
 import com.ringlebell.signkorean.domain.usecase.EpochClock
 import com.ringlebell.signkorean.domain.usecase.LoadLearningCard
 import com.ringlebell.signkorean.domain.usecase.LoadLearningSummary
+import com.ringlebell.signkorean.domain.usecase.AddFavorite
+import com.ringlebell.signkorean.domain.usecase.RemoveFavorite
+import com.ringlebell.signkorean.domain.usecase.ListFavorites
 import com.ringlebell.signkorean.domain.SessionId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -33,7 +37,11 @@ sealed interface LearningUiState {
         val totalCount: Int,
         val nextCardId: SignCardId?,
     ) : LearningUiState
-    data class AnswerSaved(val session: LearningSession, val card: CatalogCard) : LearningUiState
+    data class WordGuide(
+        val session: LearningSession,
+        val card: CatalogCard,
+        val isFavorite: Boolean,
+    ) : LearningUiState
     data class Complete(val summary: com.ringlebell.signkorean.domain.usecase.LearningSummary) : LearningUiState
     data object Failed : LearningUiState
 }
@@ -44,6 +52,9 @@ class LearningViewModel @Inject constructor(
     private val loadLearningCard: LoadLearningCard,
     private val applyLearningAction: ApplyLearningAction,
     private val loadLearningSummary: LoadLearningSummary,
+    private val listFavorites: ListFavorites,
+    private val addFavorite: AddFavorite,
+    private val removeFavorite: RemoveFavorite,
     private val clock: EpochClock,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<LearningUiState>(LearningUiState.Loading)
@@ -58,16 +69,7 @@ class LearningViewModel @Inject constructor(
             viewModelScope.launch {
                 try {
                     val content = withContext(Dispatchers.IO) { loadLearningCard(sessionId) }
-                    _uiState.value = content?.let {
-                        LearningUiState.Question(
-                            sessionId = it.session.id,
-                            session = it.session,
-                            card = it.card,
-                            currentIndex = it.session.currentIndex,
-                            totalCount = it.session.cardIds.size,
-                            nextCardId = it.nextCardId,
-                        )
-                    } ?: LearningUiState.Failed
+                    _uiState.value = content?.let { question(it.session) } ?: LearningUiState.Failed
                 } catch (cancellation: CancellationException) {
                     throw cancellation
                 } catch (_: Exception) {
@@ -94,7 +96,7 @@ class LearningViewModel @Inject constructor(
                     is LearningScreenState.WordGuide -> {
                         val card = withContext(Dispatchers.IO) { loadLearningCard(next.session.id)?.card }
                             ?: throw IllegalStateException("The answered card is missing.")
-                        LearningUiState.AnswerSaved(next.session, card)
+                        wordGuide(next.session, card)
                     }
                     is LearningScreenState.Complete -> completion(next.session.id)
                 }
@@ -106,8 +108,28 @@ class LearningViewModel @Inject constructor(
         }
     }
 
-    fun continueAfterNotSure() {
-        val current = _uiState.value as? LearningUiState.AnswerSaved ?: return
+    fun toggleGuideFavorite() {
+        val current = _uiState.value as? LearningUiState.WordGuide ?: return
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    if (current.isFavorite) {
+                        removeFavorite(current.card.id)
+                    } else {
+                        addFavorite(Favorite(current.card.id, clock.now()))
+                    }
+                }
+                _uiState.value = current.copy(isFavorite = !current.isFavorite)
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (_: Exception) {
+                _uiState.value = LearningUiState.Failed
+            }
+        }
+    }
+
+    fun continueFromGuide() {
+        val current = _uiState.value as? LearningUiState.WordGuide ?: return
         viewModelScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
@@ -127,6 +149,11 @@ class LearningViewModel @Inject constructor(
                 _uiState.value = LearningUiState.Failed
             }
         }
+    }
+
+    private suspend fun wordGuide(session: LearningSession, card: CatalogCard): LearningUiState.WordGuide {
+        val favorite = withContext(Dispatchers.IO) { listFavorites().any { it.cardId == card.id } }
+        return LearningUiState.WordGuide(session, card, favorite)
     }
 
     private suspend fun question(session: LearningSession): LearningUiState.Question {

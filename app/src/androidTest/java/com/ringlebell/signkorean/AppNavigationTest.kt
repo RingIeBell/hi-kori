@@ -3,8 +3,10 @@ package com.ringlebell.signkorean
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import org.junit.Rule
 import org.junit.Test
@@ -23,7 +25,7 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithContentDescription("Favorites, 0 saved").performClick()
+        composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
         composeRule.onNodeWithText("Favorites will be available soon").assertIsDisplayed()
         composeRule.onNodeWithText("Back to home").performClick()
 
@@ -37,5 +39,32 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithText("1 / 80").assertIsDisplayed()
         composeRule.onNodeWithText("호떡").assertIsDisplayed()
+    }
+
+    @Test
+    fun notSureImmediatelyOpensWordGuideAndCanSaveFavoriteAndContinue() {
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Not sure").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Sweet Korean pancake").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithText("Sweet Korean pancake").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Add to favorites").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("Remove from favorites").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Next word").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("2 / 80").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("2 / 80").assertIsDisplayed()
+        composeRule.onNodeWithText("화장실").assertIsDisplayed()
     }
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.material3.Card
@@ -19,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,16 +36,18 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.contentDescription
 import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
 import com.ringlebell.signkorean.domain.LearningChoice
@@ -56,6 +60,7 @@ fun LearningScreen(
     onBack: () -> Unit,
     onAnswer: (LearningChoice) -> Unit = {},
     onContinue: () -> Unit = {},
+    onToggleFavorite: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
@@ -70,18 +75,13 @@ fun LearningScreen(
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
         }
         is LearningUiState.Question -> QuestionContent(uiState, onBack, onAnswer, modifier)
-        is LearningUiState.AnswerSaved -> Column(
-            modifier = modifier.fillMaxWidth().padding(top = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
-        ) {
-            Text(
-                stringResource(R.string.learning_answer_saved, uiState.card.koreanText),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            OutlinedButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().testTag("continue-after-answer")) {
-                Text(stringResource(R.string.learning_continue))
-            }
-        }
+        is LearningUiState.WordGuide -> WordGuideContent(
+            state = uiState,
+            onBack = onBack,
+            onContinue = onContinue,
+            onToggleFavorite = onToggleFavorite,
+            modifier = modifier,
+        )
         is LearningUiState.Complete -> Column(
             modifier = modifier.fillMaxWidth().padding(top = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -93,6 +93,94 @@ fun LearningScreen(
                 Text(stringResource(R.string.learning_back))
             }
         }
+    }
+}
+
+@Composable
+private fun WordGuideContent(
+    state: LearningUiState.WordGuide,
+    onBack: () -> Unit,
+    onContinue: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    modifier: Modifier,
+) {
+    val language = LocalConfiguration.current.locales.get(0)?.language ?: "en"
+    val meaning = state.card.meanings.entries.firstOrNull { it.key.language == language }?.value
+        ?: state.card.meanings.entries.firstOrNull { it.key.language == "en" }?.value
+        ?: state.card.meanings.values.first()
+    val favoriteDescription = stringResource(
+        if (state.isFavorite) R.string.remove_favorite else R.string.add_favorite,
+    )
+
+    Column(
+        modifier = modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
+            Text(stringResource(R.string.learning_word_guide), style = MaterialTheme.typography.titleLarge)
+            Surface(
+                onClick = onToggleFavorite,
+                shape = CircleShape,
+                color = Color(0xFFFFF2B2),
+                modifier = Modifier
+                    .size(52.dp)
+                    .semantics {
+                        contentDescription = favoriteDescription
+                    }
+                    .testTag("guide-favorite"),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        if (state.isFavorite) "★" else "☆",
+                        color = if (state.isFavorite) Color(0xFFFFC928) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 30.sp,
+                    )
+                }
+            }
+        }
+        androidx.compose.material3.Card(
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        ) {
+            CatalogAssetImage(
+                path = state.card.image.reference.removePrefix("images/"),
+                contentDescription = state.card.image.altText,
+                modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).testTag("guide-image"),
+                focalX = state.card.image.focalX,
+                focalY = state.card.image.focalY,
+            )
+        }
+        Text(stringResource(R.string.learning_korean_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            state.card.koreanText,
+            modifier = Modifier.testTag("guide-korean-word"),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.learning_pronunciation_label), style = MaterialTheme.typography.labelMedium)
+            Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.secondary) {
+                Text(
+                    state.card.romanizedPronunciation,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp).testTag("guide-pronunciation"),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.learning_meaning_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text(meaning.label, modifier = Modifier.testTag("guide-meaning"), style = MaterialTheme.typography.headlineSmall)
+            Text(meaning.context, modifier = Modifier.testTag("guide-context"), style = MaterialTheme.typography.bodyLarge)
+        }
+        OutlinedButton(
+            onClick = onContinue,
+            modifier = Modifier.fillMaxWidth().testTag("guide-next-word"),
+        ) { Text(stringResource(R.string.learning_next_word)) }
     }
 }
 

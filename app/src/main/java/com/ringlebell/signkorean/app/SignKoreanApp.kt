@@ -56,7 +56,8 @@ fun SignKoreanApp() {
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
                 onAnswer = viewModel::answer,
-                onContinue = viewModel::continueAfterNotSure,
+                onContinue = viewModel::continueFromGuide,
+                onToggleFavorite = viewModel::toggleGuideFavorite,
             )
         }
         composable("favorites") {
@@ -80,6 +81,7 @@ private fun LearningDestination(
     onBack: () -> Unit,
     onAnswer: (com.ringlebell.signkorean.domain.LearningChoice) -> Unit,
     onContinue: () -> Unit,
+    onToggleFavorite: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
@@ -89,6 +91,7 @@ private fun LearningDestination(
                 onBack = onBack,
                 onAnswer = onAnswer,
                 onContinue = onContinue,
+                onToggleFavorite = onToggleFavorite,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
