@@ -61,6 +61,7 @@ fun LearningScreen(
     onAnswer: (LearningChoice) -> Unit = {},
     onContinue: () -> Unit = {},
     onToggleFavorite: () -> Unit = {},
+    onCloseGuide: () -> Unit = onBack,
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
@@ -77,7 +78,8 @@ fun LearningScreen(
         is LearningUiState.Question -> QuestionContent(uiState, onBack, onAnswer, modifier)
         is LearningUiState.WordGuide -> WordGuideContent(
             state = uiState,
-            onBack = onBack,
+            onHome = onBack,
+            onClose = onCloseGuide,
             onContinue = onContinue,
             onToggleFavorite = onToggleFavorite,
             modifier = modifier,
@@ -99,7 +101,8 @@ fun LearningScreen(
 @Composable
 private fun WordGuideContent(
     state: LearningUiState.WordGuide,
-    onBack: () -> Unit,
+    onHome: () -> Unit,
+    onClose: () -> Unit,
     onContinue: () -> Unit,
     onToggleFavorite: () -> Unit,
     modifier: Modifier,
@@ -121,7 +124,9 @@ private fun WordGuideContent(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
+            OutlinedButton(onClick = onClose, modifier = Modifier.testTag("close-word-guide")) {
+                Text(stringResource(R.string.learning_close_guide))
+            }
             Text(stringResource(R.string.learning_word_guide), style = MaterialTheme.typography.titleLarge)
             Surface(
                 onClick = onToggleFavorite,
@@ -181,6 +186,9 @@ private fun WordGuideContent(
             onClick = onContinue,
             modifier = Modifier.fillMaxWidth().testTag("guide-next-word"),
         ) { Text(stringResource(R.string.learning_next_word)) }
+        OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().testTag("guide-home")) {
+            Text(stringResource(R.string.back_home))
+        }
     }
 }
 

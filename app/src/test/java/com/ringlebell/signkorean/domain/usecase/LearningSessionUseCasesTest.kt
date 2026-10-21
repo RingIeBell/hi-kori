@@ -91,6 +91,22 @@ class LearningSessionUseCasesTest {
     }
 
     @Test
+    fun repeatedNextActionFromTheSameGuideCannotSkipAQuestion() = runBlocking {
+        val fixture = Fixture()
+        val question = fixture.start()
+        val guide = fixture.apply(question, LearningAction.NotSure(1_001)).state
+
+        val firstNext = fixture.apply(guide, LearningAction.Next)
+        val repeatedNext = fixture.apply(guide, LearningAction.Next)
+
+        assertTrue(firstNext.state is LearningScreenState.Question)
+        assertEquals(1, firstNext.state.session.currentIndex)
+        assertEquals(firstNext.state, repeatedNext.state)
+        assertEquals(LearningChoice.NOT_SURE, fixture.progress.responses.single().choice)
+        assertEquals(1, fixture.progress.responses.size)
+    }
+
+    @Test
     fun fullEightyCardRoundCompletesExactlyOnceAndHasNoActiveResume() = runBlocking {
         val fixture = Fixture()
         var state: LearningScreenState = fixture.start()

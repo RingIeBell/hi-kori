@@ -151,6 +151,29 @@ class LearningViewModel @Inject constructor(
         }
     }
 
+    fun closeGuide() {
+        val current = _uiState.value as? LearningUiState.WordGuide ?: return
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) {
+                    applyLearningAction(
+                        LearningScreenState.WordGuide(current.session, current.card.id),
+                        LearningAction.CloseGuide,
+                    )
+                }
+                _uiState.value = when (val next = result.state) {
+                    is LearningScreenState.Question -> question(next.session)
+                    is LearningScreenState.WordGuide -> wordGuide(next.session, current.card)
+                    is LearningScreenState.Complete -> completion(next.session.id)
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (_: Exception) {
+                _uiState.value = LearningUiState.Failed
+            }
+        }
+    }
+
     private suspend fun wordGuide(session: LearningSession, card: CatalogCard): LearningUiState.WordGuide {
         val favorite = withContext(Dispatchers.IO) { listFavorites().any { it.cardId == card.id } }
         return LearningUiState.WordGuide(session, card, favorite)

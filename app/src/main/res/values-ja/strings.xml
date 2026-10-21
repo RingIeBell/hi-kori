@@ -32,6 +32,7 @@
     <string name="learning_pronunciation_label">発音</string>
     <string name="learning_meaning_label">意味</string>
     <string name="learning_next_word">次の単語</string>
+    <string name="learning_close_guide">閉じる</string>
     <string name="back_home">ホームに戻る</string>
     <string name="add_favorite">お気に入りに追加</string>
     <string name="remove_favorite">お気に入りから削除</string>

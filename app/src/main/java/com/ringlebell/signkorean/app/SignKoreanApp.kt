@@ -3,6 +3,7 @@ package com.ringlebell.signkorean.app
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.SnackbarHostState
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -58,6 +59,7 @@ fun SignKoreanApp() {
                 onAnswer = viewModel::answer,
                 onContinue = viewModel::continueFromGuide,
                 onToggleFavorite = viewModel::toggleGuideFavorite,
+                onCloseGuide = viewModel::closeGuide,
             )
         }
         composable("favorites") {
@@ -82,7 +84,9 @@ private fun LearningDestination(
     onAnswer: (com.ringlebell.signkorean.domain.LearningChoice) -> Unit,
     onContinue: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onCloseGuide: () -> Unit,
 ) {
+    BackHandler(enabled = uiState is LearningUiState.WordGuide) { onCloseGuide() }
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
@@ -92,6 +96,7 @@ private fun LearningDestination(
                 onAnswer = onAnswer,
                 onContinue = onContinue,
                 onToggleFavorite = onToggleFavorite,
+                onCloseGuide = onCloseGuide,
                 modifier = Modifier.fillMaxWidth(),
             )
         }

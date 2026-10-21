@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -66,5 +67,34 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithText("2 / 80").assertIsDisplayed()
         composeRule.onNodeWithText("화장실").assertIsDisplayed()
+    }
+
+    @Test
+    fun closeButtonAndSystemBackReturnFromGuideToTheSameQuestion() {
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("close-word-guide").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("1 / 80").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("1 / 80").assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
     }
 }

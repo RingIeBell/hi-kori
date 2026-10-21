@@ -32,6 +32,7 @@
     <string name="learning_pronunciation_label">Pronunciation</string>
     <string name="learning_meaning_label">Meaning</string>
     <string name="learning_next_word">Next word</string>
+    <string name="learning_close_guide">Close</string>
     <string name="back_home">Back to home</string>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>
