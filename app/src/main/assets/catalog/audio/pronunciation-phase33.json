@@ -1,0 +1,336 @@
+{
+  "phase": 33,
+  "locale": "ko-KR",
+  "provider": "android-offline-tts",
+  "networkRequired": false,
+  "fallback": {
+    "behavior": "graceful-unavailable",
+    "networkRequired": false,
+    "message": {
+      "en": "Korean offline pronunciation is unavailable on this device.",
+      "ja": "この端末では韓国語のオフライン音声を利用できません。"
+    }
+  },
+  "cards": [
+    {
+      "id": "extra-24",
+      "koreanText": "신림",
+      "order": 41,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-25",
+      "koreanText": "애오개",
+      "order": 42,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-26",
+      "koreanText": "연신내",
+      "order": 43,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-27",
+      "koreanText": "선유도",
+      "order": 44,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-28",
+      "koreanText": "용답",
+      "order": 45,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-29",
+      "koreanText": "태릉입구",
+      "order": 46,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-30",
+      "koreanText": "길음",
+      "order": 47,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-31",
+      "koreanText": "디지털미디어시티",
+      "order": 48,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-32",
+      "koreanText": "독바위",
+      "order": 49,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-33",
+      "koreanText": "강변",
+      "order": 50,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-34",
+      "koreanText": "서울",
+      "order": 51,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-35",
+      "koreanText": "구로",
+      "order": 52,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-36",
+      "koreanText": "세류",
+      "order": 53,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-37",
+      "koreanText": "매봉",
+      "order": 54,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-38",
+      "koreanText": "면목",
+      "order": 55,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-39",
+      "koreanText": "녹천",
+      "order": 56,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-40",
+      "koreanText": "시청",
+      "order": 57,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-41",
+      "koreanText": "종로5가",
+      "order": 58,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-42",
+      "koreanText": "상봉",
+      "order": 59,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-43",
+      "koreanText": "석계",
+      "order": 60,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-44",
+      "koreanText": "안암",
+      "order": 61,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-45",
+      "koreanText": "장한평",
+      "order": 62,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-46",
+      "koreanText": "동대문역사문화공원",
+      "order": 63,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-47",
+      "koreanText": "광명사거리",
+      "order": 64,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-48",
+      "koreanText": "동묘앞",
+      "order": 65,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-49",
+      "koreanText": "금호",
+      "order": 66,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-50",
+      "koreanText": "화랑대",
+      "order": 67,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-51",
+      "koreanText": "상수",
+      "order": 68,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-52",
+      "koreanText": "미아사거리",
+      "order": 69,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-53",
+      "koreanText": "마포",
+      "order": 70,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-54",
+      "koreanText": "거여",
+      "order": 71,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-55",
+      "koreanText": "광나루",
+      "order": 72,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-56",
+      "koreanText": "신답",
+      "order": 73,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-57",
+      "koreanText": "둔촌동",
+      "order": 74,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-58",
+      "koreanText": "수유",
+      "order": 75,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-59",
+      "koreanText": "을지로입구",
+      "order": 76,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-60",
+      "koreanText": "응암",
+      "order": 77,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-61",
+      "koreanText": "구로디지털단지",
+      "order": 78,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-62",
+      "koreanText": "혜화",
+      "order": 79,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    },
+    {
+      "id": "extra-63",
+      "koreanText": "종각",
+      "order": 80,
+      "speechLocale": "ko-KR",
+      "provider": "android-offline-tts",
+      "networkRequired": false
+    }
+  ]
+}
