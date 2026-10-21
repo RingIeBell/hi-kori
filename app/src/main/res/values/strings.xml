@@ -49,4 +49,18 @@
     <string name="favorite_detail_title">Word details</string>
     <string name="favorite_detail_error">This saved word could not be loaded.</string>
     <string name="favorite_detail_source">Photo credit and license</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_loading">Loading settings…</string>
+    <string name="settings_error">Settings could not be loaded.</string>
+    <string name="settings_autoplay_title">Play pronunciation automatically</string>
+    <string name="settings_autoplay_body">Hear the Korean word when its guide opens.</string>
+    <string name="settings_sound_title">Sound effects</string>
+    <string name="settings_sound_body">Play a short cue when you answer.</string>
+    <string name="settings_motion_title">Reduce motion</string>
+    <string name="settings_motion_body">Use shorter, calmer card transitions.</string>
+    <string name="settings_save_error">Your change could not be saved. Try again.</string>
+    <string name="settings_about_title">About this app</string>
+    <string name="settings_free_app">Sign Korean is free to use.</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_privacy_body">This version stores your learning progress, saved words, and settings on this device. It does not require an account or request network access.</string>
 </resources>

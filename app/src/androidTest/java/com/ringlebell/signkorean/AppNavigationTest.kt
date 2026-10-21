@@ -31,7 +31,7 @@ class AppNavigationTest {
         composeRule.onNodeWithText("Back to home").performClick()
 
         composeRule.onNodeWithContentDescription("Settings").performClick()
-        composeRule.onNodeWithText("Settings will be available soon").assertIsDisplayed()
+        composeRule.onNodeWithText("Settings").assertIsDisplayed()
         composeRule.onNodeWithText("Back to home").performClick()
 
         composeRule.onNodeWithText("Start all signs").performClick()

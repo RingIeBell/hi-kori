@@ -49,4 +49,18 @@
     <string name="favorite_detail_title">単語の詳細</string>
     <string name="favorite_detail_error">保存した単語を読み込めませんでした。</string>
     <string name="favorite_detail_source">写真のクレジットとライセンス</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_loading">設定を読み込んでいます…</string>
+    <string name="settings_error">設定を読み込めませんでした。</string>
+    <string name="settings_autoplay_title">発音を自動で再生</string>
+    <string name="settings_autoplay_body">単語ガイドを開くと韓国語の発音を再生します。</string>
+    <string name="settings_sound_title">効果音</string>
+    <string name="settings_sound_body">回答時に短い効果音を鳴らします。</string>
+    <string name="settings_motion_title">動きを抑える</string>
+    <string name="settings_motion_body">カードの動きを短く穏やかにします。</string>
+    <string name="settings_save_error">設定を保存できませんでした。もう一度お試しください。</string>
+    <string name="settings_about_title">アプリについて</string>
+    <string name="settings_free_app">Sign Koreanは無料で利用できます。</string>
+    <string name="settings_privacy_title">プライバシー</string>
+    <string name="settings_privacy_body">このバージョンでは、学習の進捗・保存した単語・設定を端末内に保存します。アカウント登録は不要で、ネットワーク権限も使用しません。</string>
 </resources>

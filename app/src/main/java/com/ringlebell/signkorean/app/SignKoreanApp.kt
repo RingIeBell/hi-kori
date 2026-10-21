@@ -33,6 +33,8 @@ import com.ringlebell.signkorean.feature.favorites.FavoritesScreen
 import com.ringlebell.signkorean.feature.favorites.FavoritesViewModel
 import com.ringlebell.signkorean.feature.favorites.FavoriteDetailScreen
 import com.ringlebell.signkorean.feature.favorites.FavoriteDetailViewModel
+import com.ringlebell.signkorean.feature.settings.SettingsScreen
+import com.ringlebell.signkorean.feature.settings.SettingsViewModel
 
 @Composable
 fun SignKoreanApp() {
@@ -94,9 +96,14 @@ fun SignKoreanApp() {
             )
         }
         composable("settings") {
-            PlaceholderDestination(
-                title = stringResource(R.string.home_settings_title),
+            val viewModel: SettingsViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsState()
+            SettingsDestination(
+                uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onAutoPlayChanged = viewModel::setAutoPlay,
+                onSoundEffectsChanged = viewModel::setSoundEffects,
+                onReduceMotionChanged = viewModel::setReduceMotion,
             )
         }
     }
@@ -208,6 +215,25 @@ private fun FavoriteDetailDestination(
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
             FavoriteDetailScreen(
                 uiState, onBack, onToggleFavorite, onPlayPronunciation, Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsDestination(
+    uiState: com.ringlebell.signkorean.feature.settings.SettingsUiState,
+    onBack: () -> Unit,
+    onAutoPlayChanged: (Boolean) -> Unit,
+    onSoundEffectsChanged: (Boolean) -> Unit,
+    onReduceMotionChanged: (Boolean) -> Unit,
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            SettingsScreen(
+                uiState, onBack, onAutoPlayChanged, onSoundEffectsChanged, onReduceMotionChanged,
+                Modifier.fillMaxWidth(),
             )
         }
     }
