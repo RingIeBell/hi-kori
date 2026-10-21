@@ -36,6 +36,7 @@ fun SettingsScreen(
     onReduceMotionChanged: (Boolean) -> Unit,
     onLanguageChanged: (LocaleTag) -> Unit,
     modifier: Modifier = Modifier,
+    onReportProblem: () -> Unit = {},
 ) {
     Column(
         modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
@@ -97,6 +98,9 @@ fun SettingsScreen(
                 Text(stringResource(R.string.settings_privacy_title), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
             }
+        }
+        OutlinedButton(onClick = onReportProblem, modifier = Modifier.fillMaxWidth().testTag("settings-report-problem")) {
+            Text(stringResource(R.string.report_open))
         }
     }
 }

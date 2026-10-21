@@ -70,3 +70,13 @@ data class InstalledPackEntity(
     val version: String,
     val installedAtEpochMillis: Long,
 )
+
+@Entity(tableName = "issue_reports", indices = [Index(value = ["createdAtEpochMillis"])])
+data class IssueReportEntity(
+    @PrimaryKey val reportId: String,
+    val category: String,
+    val cardId: String?,
+    val details: String,
+    val createdAtEpochMillis: Long,
+    val status: String,
+)

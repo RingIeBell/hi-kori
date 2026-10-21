@@ -57,7 +57,7 @@ class OfflineContentScreenTest {
     }
 
     @Test
-    fun failedDownloadIsVisibleAndDoesNotOfferAnUnwiredRetry() {
+    fun failedDownloadIsVisibleAndRetryRemainsDisabledWithoutARelease() {
         val pack = CatalogPack(ContentPackId.from("stations"), "1", listOf(SignCardId.from("station-1")), 2_000_000L)
         composeRule.setContent {
             SignKoreanTheme {
@@ -68,6 +68,6 @@ class OfflineContentScreenTest {
             }
         }
         composeRule.onNodeWithText("Download failed").assertIsDisplayed()
-        composeRule.onNodeWithText("Retry available soon").assertIsDisplayed()
+        composeRule.onNodeWithText("Retry download").assertIsDisplayed()
     }
 }

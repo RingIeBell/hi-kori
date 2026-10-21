@@ -4,6 +4,10 @@ import com.ringlebell.signkorean.domain.port.FavoriteStore
 import com.ringlebell.signkorean.domain.port.LearningProgressStore
 import com.ringlebell.signkorean.domain.port.PackStore
 import com.ringlebell.signkorean.domain.port.WordCatalog
+import com.ringlebell.signkorean.domain.port.IssueReportStore
+import com.ringlebell.signkorean.domain.IssueReportId
+import com.ringlebell.signkorean.domain.usecase.IssueReportIdFactory
+import com.ringlebell.signkorean.domain.usecase.SubmitIssueReport
 import com.ringlebell.signkorean.domain.usecase.ApplyLearningAction
 import com.ringlebell.signkorean.domain.usecase.AddFavorite
 import com.ringlebell.signkorean.domain.usecase.EpochClock
@@ -40,6 +44,15 @@ object UseCaseModule {
 
     @Provides @Singleton
     fun provideEpochClock(): EpochClock = EpochClock(System::currentTimeMillis)
+
+    @Provides @Singleton
+    fun provideIssueReportIdFactory(): IssueReportIdFactory = IssueReportIdFactory {
+        IssueReportId.from(UUID.randomUUID().toString())
+    }
+
+    @Provides @Singleton
+    fun provideSubmitIssueReport(store: IssueReportStore, idFactory: IssueReportIdFactory, clock: EpochClock): SubmitIssueReport =
+        SubmitIssueReport(store, idFactory, clock)
 
     @Provides @Singleton
     fun provideSessionIdFactory(): SessionIdFactory = SessionIdFactory { SessionId.from(UUID.randomUUID().toString()) }

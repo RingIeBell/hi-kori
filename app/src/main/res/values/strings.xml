@@ -91,4 +91,19 @@
     <string name="offline_download">Download pack</string>
     <string name="offline_cancel_download">Cancel download</string>
     <string name="offline_retry_download">Retry download</string>
+    <string name="report_open">Report a problem</string>
+    <string name="report_title">Report a problem</string>
+    <string name="report_prompt">Choose what needs attention.</string>
+    <string name="report_category_translation">Meaning or translation</string>
+    <string name="report_category_korean">Korean sign text</string>
+    <string name="report_category_image">Photo or source</string>
+    <string name="report_category_audio">Pronunciation audio</string>
+    <string name="report_category_other">Something else</string>
+    <string name="report_details_label">Details (optional)</string>
+    <string name="report_privacy_note">Reports are saved on this device for now. Do not include personal or sensitive information. This form does not collect your location or photos.</string>
+    <string name="report_submit">Save report</string>
+    <string name="report_saving">Saving…</string>
+    <string name="report_confirmation">Report saved</string>
+    <string name="report_queued_note">It is stored on this device and is not sent automatically.</string>
+    <string name="report_save_error">Could not save your report. Please try again.</string>
 </resources>

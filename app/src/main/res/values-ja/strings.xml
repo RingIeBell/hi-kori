@@ -91,4 +91,19 @@
     <string name="offline_download">パックをダウンロード</string>
     <string name="offline_cancel_download">ダウンロードをキャンセル</string>
     <string name="offline_retry_download">再試行</string>
+    <string name="report_open">問題を報告</string>
+    <string name="report_title">問題を報告</string>
+    <string name="report_prompt">問題の種類を選んでください。</string>
+    <string name="report_category_translation">意味・翻訳</string>
+    <string name="report_category_korean">韓国語の看板表記</string>
+    <string name="report_category_image">写真・出典</string>
+    <string name="report_category_audio">発音音声</string>
+    <string name="report_category_other">その他</string>
+    <string name="report_details_label">詳細（任意）</string>
+    <string name="report_privacy_note">報告は現在この端末内に保存されます。個人情報や機微な情報は入力しないでください。位置情報や写真は収集しません。</string>
+    <string name="report_submit">報告を保存</string>
+    <string name="report_saving">保存中…</string>
+    <string name="report_confirmation">報告を保存しました</string>
+    <string name="report_queued_note">この端末内に保存され、自動送信はされません。</string>
+    <string name="report_save_error">報告を保存できませんでした。もう一度お試しください。</string>
 </resources>

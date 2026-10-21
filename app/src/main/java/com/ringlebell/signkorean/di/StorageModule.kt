@@ -12,11 +12,13 @@ import com.ringlebell.signkorean.data.local.LearningStorageDao
 import com.ringlebell.signkorean.data.local.RoomFavoriteStore
 import com.ringlebell.signkorean.data.local.RoomLearningProgressStore
 import com.ringlebell.signkorean.data.local.RoomPackStore
+import com.ringlebell.signkorean.data.local.RoomIssueReportStore
 import com.ringlebell.signkorean.data.local.SignKoreanDatabase
 import com.ringlebell.signkorean.data.settings.DataStoreSettingsStore
 import com.ringlebell.signkorean.domain.port.FavoriteStore
 import com.ringlebell.signkorean.domain.port.LearningProgressStore
 import com.ringlebell.signkorean.domain.port.PackStore
+import com.ringlebell.signkorean.domain.port.IssueReportStore
 import com.ringlebell.signkorean.domain.port.PronunciationPlayer
 import com.ringlebell.signkorean.domain.port.AnswerFeedbackPlayer
 import com.ringlebell.signkorean.domain.port.SystemMotionPreference
@@ -36,6 +38,7 @@ abstract class StoreBindingsModule {
     @Binds @Singleton abstract fun bindFavoriteStore(implementation: RoomFavoriteStore): FavoriteStore
     @Binds @Singleton abstract fun bindLearningProgressStore(implementation: RoomLearningProgressStore): LearningProgressStore
     @Binds @Singleton abstract fun bindPackStore(implementation: RoomPackStore): PackStore
+    @Binds @Singleton abstract fun bindIssueReportStore(implementation: RoomIssueReportStore): IssueReportStore
     @Binds @Singleton abstract fun bindSettingsStore(implementation: DataStoreSettingsStore): SettingsStore
     @Binds @Singleton abstract fun bindPronunciationPlayer(implementation: AndroidPronunciationPlayer): PronunciationPlayer
     @Binds @Singleton abstract fun bindAnswerFeedbackPlayer(implementation: AndroidAnswerFeedbackPlayer): AnswerFeedbackPlayer
@@ -50,7 +53,9 @@ object StorageModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): SignKoreanDatabase =
-        Room.databaseBuilder(context, SignKoreanDatabase::class.java, "sign-korean.db").build()
+        Room.databaseBuilder(context, SignKoreanDatabase::class.java, "sign-korean.db")
+            .addMigrations(SignKoreanDatabase.MIGRATION_1_2)
+            .build()
 
     @Provides
     @Singleton

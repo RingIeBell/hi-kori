@@ -47,6 +47,8 @@ import com.ringlebell.signkorean.feature.onboarding.OnboardingScreen
 import com.ringlebell.signkorean.domain.LocaleTag
 import com.ringlebell.signkorean.feature.offline.OfflineContentScreen
 import com.ringlebell.signkorean.feature.offline.OfflineContentViewModel
+import com.ringlebell.signkorean.feature.issue.IssueReportViewModel
+import com.ringlebell.signkorean.feature.issue.IssueReportScreen
 
 @Composable
 fun SignKoreanApp() {
@@ -169,6 +171,18 @@ fun SignKoreanApp() {
                 onSoundEffectsChanged = viewModel::setSoundEffects,
                 onReduceMotionChanged = viewModel::setReduceMotion,
                 onLanguageChanged = viewModel::setLanguage,
+                onReportProblem = { navController.navigate("report") { launchSingleTop = true } },
+            )
+        }
+        composable("report") {
+            val viewModel: IssueReportViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsState()
+            IssueReportDestination(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSelectCategory = viewModel::selectCategory,
+                onDetailsChanged = viewModel::setDetails,
+                onSubmit = { viewModel.submit() },
             )
         }
         composable("offline") {
@@ -310,6 +324,7 @@ private fun SettingsDestination(
     onSoundEffectsChanged: (Boolean) -> Unit,
     onReduceMotionChanged: (Boolean) -> Unit,
     onLanguageChanged: (LocaleTag) -> Unit,
+    onReportProblem: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
@@ -318,7 +333,24 @@ private fun SettingsDestination(
                 uiState, onBack, onAutoPlayChanged, onSoundEffectsChanged, onReduceMotionChanged,
                 onLanguageChanged,
                 Modifier.fillMaxWidth(),
+                onReportProblem,
             )
+        }
+    }
+}
+
+@Composable
+private fun IssueReportDestination(
+    uiState: com.ringlebell.signkorean.feature.issue.IssueReportUiState,
+    onBack: () -> Unit,
+    onSelectCategory: (com.ringlebell.signkorean.domain.IssueCategory) -> Unit,
+    onDetailsChanged: (String) -> Unit,
+    onSubmit: () -> Unit,
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            IssueReportScreen(uiState, onBack, onSelectCategory, onDetailsChanged, onSubmit, Modifier.fillMaxWidth())
         }
     }
 }

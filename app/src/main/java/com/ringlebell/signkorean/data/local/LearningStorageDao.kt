@@ -64,6 +64,12 @@ interface LearningStorageDao {
     @Query("DELETE FROM installed_packs WHERE packId = :packId")
     suspend fun removeInstalledPack(packId: String)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertIssueReport(report: IssueReportEntity)
+
+    @Query("SELECT * FROM issue_reports WHERE status = 'PENDING' ORDER BY createdAtEpochMillis, reportId")
+    suspend fun getPendingIssueReports(): List<IssueReportEntity>
+
     @Query("SELECT * FROM session_cards WHERE sessionId = :sessionId ORDER BY position")
     suspend fun getSessionCards(sessionId: String): List<SessionCardEntity>
 }

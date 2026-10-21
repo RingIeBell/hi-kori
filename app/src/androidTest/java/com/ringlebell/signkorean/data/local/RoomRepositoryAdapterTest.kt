@@ -12,6 +12,9 @@ import com.ringlebell.signkorean.domain.LearningResponse
 import com.ringlebell.signkorean.domain.LearningSession
 import com.ringlebell.signkorean.domain.SessionId
 import com.ringlebell.signkorean.domain.SignCardId
+import com.ringlebell.signkorean.domain.IssueCategory
+import com.ringlebell.signkorean.domain.IssueReport
+import com.ringlebell.signkorean.domain.IssueReportId
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -96,5 +99,20 @@ class RoomRepositoryAdapterTest {
         assertEquals(mapOf(packId to "2"), packStore.installedPackVersions())
         packStore.remove(packId)
         assertEquals(emptyMap<ContentPackId, String>(), packStore.installedPackVersions())
+    }
+
+    @Test
+    fun issueReportQueuePersistsPendingReportWithoutAnyAttachmentOrLocationPayload() = runBlocking {
+        val reportStore = RoomIssueReportStore(database.learningStorageDao())
+        val report = IssueReport(
+            id = IssueReportId.from("report-one"),
+            category = IssueCategory.IMAGE_OR_SOURCE,
+            cardId = SignCardId.from("vocab-01"),
+            details = "The sign is hard to read.",
+            createdAtEpochMillis = 200,
+        )
+        reportStore.enqueue(report)
+        assertEquals(listOf(report), reportStore.getPending())
+        assertEquals(1, database.learningStorageDao().getPendingIssueReports().size)
     }
 }
