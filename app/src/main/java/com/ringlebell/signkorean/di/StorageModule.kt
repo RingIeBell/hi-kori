@@ -10,9 +10,11 @@ import com.ringlebell.signkorean.data.local.RoomFavoriteStore
 import com.ringlebell.signkorean.data.local.RoomLearningProgressStore
 import com.ringlebell.signkorean.data.local.RoomPackStore
 import com.ringlebell.signkorean.data.local.SignKoreanDatabase
+import com.ringlebell.signkorean.data.settings.DataStoreSettingsStore
 import com.ringlebell.signkorean.domain.port.FavoriteStore
 import com.ringlebell.signkorean.domain.port.LearningProgressStore
 import com.ringlebell.signkorean.domain.port.PackStore
+import com.ringlebell.signkorean.domain.port.SettingsStore
 import com.ringlebell.signkorean.domain.port.WordCatalog
 import dagger.Binds
 import dagger.Module
@@ -28,6 +30,7 @@ abstract class StoreBindingsModule {
     @Binds @Singleton abstract fun bindFavoriteStore(implementation: RoomFavoriteStore): FavoriteStore
     @Binds @Singleton abstract fun bindLearningProgressStore(implementation: RoomLearningProgressStore): LearningProgressStore
     @Binds @Singleton abstract fun bindPackStore(implementation: RoomPackStore): PackStore
+    @Binds @Singleton abstract fun bindSettingsStore(implementation: DataStoreSettingsStore): SettingsStore
     @Binds @Singleton abstract fun bindWordCatalog(implementation: AssetWordCatalog): WordCatalog
     @Binds @Singleton abstract fun bindCatalogTextReader(implementation: AndroidCatalogTextReader): CatalogTextReader
 }
