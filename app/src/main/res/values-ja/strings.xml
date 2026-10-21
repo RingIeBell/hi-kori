@@ -30,6 +30,8 @@
     <string name="learning_word_guide">単語ガイド</string>
     <string name="learning_korean_label">韓国語</string>
     <string name="learning_pronunciation_label">発音</string>
+    <string name="pronunciation_play">発音を聞く</string>
+    <string name="pronunciation_playing">発音を再生中…</string>
     <string name="learning_meaning_label">意味</string>
     <string name="learning_next_word">次の単語</string>
     <string name="learning_close_guide">閉じる</string>

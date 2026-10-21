@@ -61,6 +61,7 @@ fun LearningScreen(
     onAnswer: (LearningChoice) -> Unit = {},
     onContinue: () -> Unit = {},
     onToggleFavorite: () -> Unit = {},
+    onPlayPronunciation: () -> Unit = {},
     onCloseGuide: () -> Unit = onBack,
     modifier: Modifier = Modifier,
 ) {
@@ -82,6 +83,7 @@ fun LearningScreen(
             onClose = onCloseGuide,
             onContinue = onContinue,
             onToggleFavorite = onToggleFavorite,
+            onPlayPronunciation = onPlayPronunciation,
             modifier = modifier,
         )
         is LearningUiState.Complete -> Column(
@@ -105,6 +107,7 @@ private fun WordGuideContent(
     onClose: () -> Unit,
     onContinue: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onPlayPronunciation: () -> Unit,
     modifier: Modifier,
 ) {
     val language = LocalConfiguration.current.locales.get(0)?.language ?: "en"
@@ -177,6 +180,11 @@ private fun WordGuideContent(
                 )
             }
         }
+        OutlinedButton(
+            onClick = onPlayPronunciation,
+            modifier = Modifier.fillMaxWidth().testTag("guide-play-pronunciation"),
+            enabled = !state.isPronunciationPlaying,
+        ) { Text(stringResource(if (state.isPronunciationPlaying) R.string.pronunciation_playing else R.string.pronunciation_play)) }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.learning_meaning_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Text(meaning.label, modifier = Modifier.testTag("guide-meaning"), style = MaterialTheme.typography.headlineSmall)

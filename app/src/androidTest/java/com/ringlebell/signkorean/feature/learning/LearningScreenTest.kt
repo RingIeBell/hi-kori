@@ -120,6 +120,8 @@ class LearningScreenTest {
         composeRule.onNodeWithTag("guide-meaning").assertTextEquals(meaning.label)
         composeRule.onNodeWithTag("guide-context").assertTextEquals(meaning.context)
         composeRule.onNodeWithContentDescription("Add to favorites").assertIsDisplayed()
+        composeRule.onNodeWithTag("guide-play-pronunciation").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("guide-korean-word").assertIsDisplayed()
     }
 
     private fun sampleQuestion(): LearningUiState.Question {

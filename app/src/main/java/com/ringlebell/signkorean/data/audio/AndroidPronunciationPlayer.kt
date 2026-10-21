@@ -4,8 +4,11 @@ import android.content.Context
 import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import com.ringlebell.signkorean.domain.port.PronunciationPlayer
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.Locale
 import javax.inject.Inject
 
 class AndroidPronunciationPlayer @Inject constructor(
@@ -13,15 +16,28 @@ class AndroidPronunciationPlayer @Inject constructor(
 ) : PronunciationPlayer {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var activePlayer: MediaPlayer? = null
+    private var textToSpeech: TextToSpeech? = null
+    private var textToSpeechReady = false
+    private var pendingSpeech: SpeechRequest? = null
+    private var generation = 0L
 
-    override fun play(assetReference: String, onComplete: () -> Unit, onFailure: (Throwable) -> Unit) {
+    private data class SpeechRequest(
+        val text: String,
+        val generation: Long,
+        val onComplete: () -> Unit,
+        val onFailure: (Throwable) -> Unit,
+    )
+
+    override fun play(koreanText: String, assetReference: String?, onComplete: () -> Unit, onFailure: (Throwable) -> Unit) {
         mainHandler.post {
-            if (!assetReference.isSafeAudioReference()) {
-                onFailure(IllegalArgumentException("Audio reference must be a safe path under audio/."))
+            val request = ++generation
+            pendingSpeech = null
+            releaseActivePlayer()
+            textToSpeech?.stop()
+            if (assetReference == null || !assetReference.isSafeAudioReference()) {
+                speak(koreanText, request, onComplete, onFailure)
                 return@post
             }
-
-            releaseActivePlayer()
             try {
                 val player = MediaPlayer()
                 activePlayer = player
@@ -39,7 +55,7 @@ class AndroidPronunciationPlayer @Inject constructor(
                     if (activePlayer === failed) {
                         activePlayer = null
                         failed.release()
-                        onFailure(IllegalStateException("Audio playback failed ($what/$extra)."))
+                        speak(koreanText, request, onComplete, onFailure)
                     }
                     true
                 }
@@ -49,13 +65,78 @@ class AndroidPronunciationPlayer @Inject constructor(
                 player.prepareAsync()
             } catch (failure: Exception) {
                 releaseActivePlayer()
-                onFailure(failure)
+                speak(koreanText, request, onComplete, onFailure)
             }
         }
     }
 
     override fun stop() {
-        mainHandler.post(::releaseActivePlayer)
+        mainHandler.post {
+            generation++
+            pendingSpeech = null
+            releaseActivePlayer()
+            textToSpeech?.stop()
+        }
+    }
+
+    private fun speak(text: String, request: Long, onComplete: () -> Unit, onFailure: (Throwable) -> Unit) {
+        if (request != generation) return
+        pendingSpeech = SpeechRequest(text, request, onComplete, onFailure)
+        val engine = textToSpeech
+        if (engine == null) {
+            try {
+                textToSpeech = TextToSpeech(context) { status ->
+                    mainHandler.post {
+                        if (status == TextToSpeech.SUCCESS) {
+                            textToSpeechReady = true
+                            pendingSpeech?.let(::startSpeech)
+                        } else {
+                            pendingSpeech?.takeIf { it.generation == generation }?.onFailure?.invoke(
+                                IllegalStateException("Text-to-speech initialization failed."),
+                            )
+                            pendingSpeech = null
+                        }
+                    }
+                }
+            } catch (failure: Exception) {
+                pendingSpeech = null
+                onFailure(failure)
+            }
+        } else if (textToSpeechReady) {
+            pendingSpeech?.let(::startSpeech)
+        }
+    }
+
+    private fun startSpeech(request: SpeechRequest) {
+        if (request.generation != generation) return
+        pendingSpeech = null
+        val engine = textToSpeech ?: return
+        try {
+            val language = engine.setLanguage(Locale.KOREAN)
+            if (language == TextToSpeech.LANG_MISSING_DATA || language == TextToSpeech.LANG_NOT_SUPPORTED) {
+                request.onFailure(IllegalStateException("Korean text-to-speech is unavailable."))
+                return
+            }
+            engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) = Unit
+                override fun onDone(utteranceId: String?) {
+                    if (utteranceId == "sign-korean-${request.generation}") mainHandler.post {
+                        if (request.generation == generation) request.onComplete()
+                    }
+                }
+                @Deprecated("Deprecated in Java")
+                @Suppress("OVERRIDE_DEPRECATION")
+                override fun onError(utteranceId: String?) {
+                    if (utteranceId == "sign-korean-${request.generation}") mainHandler.post {
+                        if (request.generation == generation) request.onFailure(IllegalStateException("Text-to-speech playback failed."))
+                    }
+                }
+            })
+            val result = engine.speak(request.text, TextToSpeech.QUEUE_FLUSH, null, "sign-korean-${request.generation}")
+            if (result == TextToSpeech.ERROR) request.onFailure(IllegalStateException("Text-to-speech playback failed."))
+        } catch (failure: Exception) {
+            request.onFailure(failure)
+        }
     }
 
     private fun releaseActivePlayer() {

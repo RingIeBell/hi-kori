@@ -17,6 +17,8 @@ import com.ringlebell.signkorean.domain.usecase.LoadLearningSummary
 import com.ringlebell.signkorean.domain.usecase.AddFavorite
 import com.ringlebell.signkorean.domain.usecase.RemoveFavorite
 import com.ringlebell.signkorean.domain.usecase.ListFavorites
+import com.ringlebell.signkorean.domain.port.PronunciationPlayer
+import com.ringlebell.signkorean.domain.port.SettingsStore
 import com.ringlebell.signkorean.domain.SessionId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -24,6 +26,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -41,6 +44,7 @@ sealed interface LearningUiState {
         val session: LearningSession,
         val card: CatalogCard,
         val isFavorite: Boolean,
+        val isPronunciationPlaying: Boolean = false,
     ) : LearningUiState
     data class Complete(val summary: com.ringlebell.signkorean.domain.usecase.LearningSummary) : LearningUiState
     data object Failed : LearningUiState
@@ -56,11 +60,17 @@ class LearningViewModel @Inject constructor(
     private val addFavorite: AddFavorite,
     private val removeFavorite: RemoveFavorite,
     private val clock: EpochClock,
+    private val pronunciationPlayer: PronunciationPlayer,
+    private val settingsStore: SettingsStore,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<LearningUiState>(LearningUiState.Loading)
     val uiState = _uiState.asStateFlow()
+    private var autoPlayPronunciation = false
 
     init {
+        viewModelScope.launch {
+            settingsStore.settings.collect { autoPlayPronunciation = it.autoPlayPronunciation }
+        }
         val sessionId = savedStateHandle.get<String>(SESSION_ID_ARGUMENT)
             ?.let { runCatching { SessionId.from(it) }.getOrNull() }
         if (sessionId == null) {
@@ -130,6 +140,7 @@ class LearningViewModel @Inject constructor(
 
     fun continueFromGuide() {
         val current = _uiState.value as? LearningUiState.WordGuide ?: return
+        pronunciationPlayer.stop()
         viewModelScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
@@ -153,6 +164,7 @@ class LearningViewModel @Inject constructor(
 
     fun closeGuide() {
         val current = _uiState.value as? LearningUiState.WordGuide ?: return
+        pronunciationPlayer.stop()
         viewModelScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
@@ -176,7 +188,38 @@ class LearningViewModel @Inject constructor(
 
     private suspend fun wordGuide(session: LearningSession, card: CatalogCard): LearningUiState.WordGuide {
         val favorite = withContext(Dispatchers.IO) { listFavorites().any { it.cardId == card.id } }
-        return LearningUiState.WordGuide(session, card, favorite)
+        val guide = LearningUiState.WordGuide(session, card, favorite)
+        _uiState.value = guide
+        if (autoPlayPronunciation) {
+            playPronunciation(guide)
+            return _uiState.value as? LearningUiState.WordGuide ?: guide
+        }
+        return guide
+    }
+
+    fun playGuidePronunciation() {
+        val guide = _uiState.value as? LearningUiState.WordGuide ?: return
+        playPronunciation(guide)
+    }
+
+    private fun playPronunciation(guide: LearningUiState.WordGuide) {
+        _uiState.value = guide.copy(isPronunciationPlaying = true)
+        pronunciationPlayer.play(
+            koreanText = guide.card.koreanText,
+            assetReference = guide.card.audioReference,
+            onComplete = { setPronunciationPlaying(guide.card.id, false) },
+            onFailure = { setPronunciationPlaying(guide.card.id, false) },
+        )
+    }
+
+    private fun setPronunciationPlaying(cardId: SignCardId, playing: Boolean) {
+        val current = _uiState.value as? LearningUiState.WordGuide ?: return
+        if (current.card.id == cardId) _uiState.value = current.copy(isPronunciationPlaying = playing)
+    }
+
+    override fun onCleared() {
+        pronunciationPlayer.stop()
+        super.onCleared()
     }
 
     private suspend fun question(session: LearningSession): LearningUiState.Question {

@@ -59,6 +59,7 @@ fun SignKoreanApp() {
                 onAnswer = viewModel::answer,
                 onContinue = viewModel::continueFromGuide,
                 onToggleFavorite = viewModel::toggleGuideFavorite,
+                onPlayPronunciation = viewModel::playGuidePronunciation,
                 onCloseGuide = viewModel::closeGuide,
             )
         }
@@ -84,6 +85,7 @@ private fun LearningDestination(
     onAnswer: (com.ringlebell.signkorean.domain.LearningChoice) -> Unit,
     onContinue: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onPlayPronunciation: () -> Unit,
     onCloseGuide: () -> Unit,
 ) {
     BackHandler(enabled = uiState is LearningUiState.WordGuide) { onCloseGuide() }
@@ -96,6 +98,7 @@ private fun LearningDestination(
                 onAnswer = onAnswer,
                 onContinue = onContinue,
                 onToggleFavorite = onToggleFavorite,
+                onPlayPronunciation = onPlayPronunciation,
                 onCloseGuide = onCloseGuide,
                 modifier = Modifier.fillMaxWidth(),
             )

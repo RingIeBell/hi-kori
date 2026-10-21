@@ -1,9 +1,10 @@
 package com.ringlebell.signkorean.domain.port
 
-/** Plays one bundled Korean pronunciation asset at a time. */
+/** Plays a bundled Korean pronunciation when available, with speech synthesis as fallback. */
 interface PronunciationPlayer {
     fun play(
-        assetReference: String,
+        koreanText: String,
+        assetReference: String?,
         onComplete: () -> Unit = {},
         onFailure: (Throwable) -> Unit = {},
     )
