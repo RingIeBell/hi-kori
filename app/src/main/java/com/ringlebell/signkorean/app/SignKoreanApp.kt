@@ -31,6 +31,8 @@ import com.ringlebell.signkorean.feature.learning.LearningUiState
 import com.ringlebell.signkorean.feature.learning.LearningViewModel
 import com.ringlebell.signkorean.feature.favorites.FavoritesScreen
 import com.ringlebell.signkorean.feature.favorites.FavoritesViewModel
+import com.ringlebell.signkorean.feature.favorites.FavoriteDetailScreen
+import com.ringlebell.signkorean.feature.favorites.FavoriteDetailViewModel
 
 @Composable
 fun SignKoreanApp() {
@@ -78,12 +80,17 @@ fun SignKoreanApp() {
                 onBack = { navController.popBackStack() },
                 onOpen = { id -> navController.navigate("favorite-detail/${id.value}") { launchSingleTop = true } },
                 onRemove = viewModel::remove,
+                onScreenResume = viewModel::refresh,
             )
         }
         composable("favorite-detail/{cardId}") {
-            PlaceholderDestination(
-                title = stringResource(R.string.favorite_detail_soon),
+            val viewModel: FavoriteDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsState()
+            FavoriteDetailDestination(
+                uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onToggleFavorite = viewModel::toggleFavorite,
+                onPlayPronunciation = viewModel::playPronunciation,
             )
         }
         composable("settings") {
@@ -167,11 +174,41 @@ private fun FavoritesDestination(
     onBack: () -> Unit,
     onOpen: (com.ringlebell.signkorean.domain.SignCardId) -> Unit,
     onRemove: (com.ringlebell.signkorean.domain.SignCardId) -> Unit,
+    onScreenResume: () -> Unit,
 ) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        var hasResumedOnce = false
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (hasResumedOnce) onScreenResume()
+                hasResumedOnce = true
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
             FavoritesScreen(uiState, onBack, onOpen, onRemove, Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+private fun FavoriteDetailDestination(
+    uiState: com.ringlebell.signkorean.feature.favorites.FavoriteDetailUiState,
+    onBack: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    onPlayPronunciation: () -> Unit,
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            FavoriteDetailScreen(
+                uiState, onBack, onToggleFavorite, onPlayPronunciation, Modifier.fillMaxWidth(),
+            )
         }
     }
 }

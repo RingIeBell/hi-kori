@@ -46,4 +46,7 @@
     <string name="favorites_count">保存した単語 %1$d 件</string>
     <string name="favorites_remove">お気に入りから削除</string>
     <string name="favorite_detail_soon">単語の詳細は次の開発段階で追加します</string>
+    <string name="favorite_detail_title">単語の詳細</string>
+    <string name="favorite_detail_error">保存した単語を読み込めませんでした。</string>
+    <string name="favorite_detail_source">写真のクレジットとライセンス</string>
 </resources>

@@ -46,4 +46,7 @@
     <string name="favorites_count">%1$d saved words</string>
     <string name="favorites_remove">Remove favorite</string>
     <string name="favorite_detail_soon">Word details will be available soon</string>
+    <string name="favorite_detail_title">Word details</string>
+    <string name="favorite_detail_error">This saved word could not be loaded.</string>
+    <string name="favorite_detail_source">Photo credit and license</string>
 </resources>
