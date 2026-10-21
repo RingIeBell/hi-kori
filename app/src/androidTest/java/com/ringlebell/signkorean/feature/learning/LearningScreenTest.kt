@@ -19,6 +19,7 @@ import com.ringlebell.signkorean.domain.SessionId
 import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.LearningSession
 import com.ringlebell.signkorean.domain.SignCardId
+import com.ringlebell.signkorean.domain.usecase.LearningSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -81,6 +82,21 @@ class LearningScreenTest {
         composeRule.onNodeWithTag("current-card-vocab-01").performTouchInput { swipeRight() }
         composeRule.waitForIdle()
         assertEquals(LearningChoice.KNOWN, choice)
+    }
+
+    @Test
+    fun completionShowsKnownAndNotSureCounts() {
+        composeRule.setContent {
+            SignKoreanTheme {
+                LearningScreen(
+                    uiState = LearningUiState.Complete(LearningSummary(80, 73, 7)),
+                    onBack = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Round complete").assertIsDisplayed()
+        composeRule.onNodeWithText("Known: 73").assertIsDisplayed()
+        composeRule.onNodeWithText("Not sure: 7").assertIsDisplayed()
     }
 
     private fun sampleQuestion(): LearningUiState.Question {

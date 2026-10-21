@@ -107,6 +107,30 @@ class LearningSessionUseCasesTest {
         assertNull(fixture.resume())
     }
 
+    @Test
+    fun completedSessionSummaryCountsKnownAndNotSureAnswers() = runBlocking {
+        val fixture = Fixture()
+        val started = fixture.start()
+        assertNull(fixture.summary(started.session.id))
+        var state: LearningScreenState = started
+        var timestamp = 2_000L
+        var first = true
+        while (state is LearningScreenState.Question) {
+            val action = if (first) LearningAction.NotSure(timestamp++) else LearningAction.Known(timestamp++)
+            val response = fixture.apply(state, action)
+            first = false
+            state = if (response.state is LearningScreenState.WordGuide) {
+                fixture.apply(response.state, LearningAction.Next).state
+            } else response.state
+        }
+
+        val summary = requireNotNull(fixture.summary((state as LearningScreenState.Complete).session.id))
+
+        assertEquals(80, summary.totalCount)
+        assertEquals(79, summary.knownCount)
+        assertEquals(1, summary.notSureCount)
+    }
+
     private class Fixture {
         val ids = (1..80).map { SignCardId.from("word-${it.toString().padStart(3, '0')}") }
         val manifest = CatalogManifest(
@@ -144,6 +168,7 @@ class LearningSessionUseCasesTest {
         suspend fun start() = startSession()
         suspend fun resume() = resumeSession()
         suspend fun apply(state: LearningScreenState, action: LearningAction) = applyAction(state, action)
+        suspend fun summary(id: SessionId) = LoadLearningSummary(progress)(id)
     }
 
     private class FakePackStore : PackStore {

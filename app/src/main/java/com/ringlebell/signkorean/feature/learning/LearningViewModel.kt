@@ -12,6 +12,7 @@ import com.ringlebell.signkorean.domain.catalog.CatalogCard
 import com.ringlebell.signkorean.domain.usecase.ApplyLearningAction
 import com.ringlebell.signkorean.domain.usecase.EpochClock
 import com.ringlebell.signkorean.domain.usecase.LoadLearningCard
+import com.ringlebell.signkorean.domain.usecase.LoadLearningSummary
 import com.ringlebell.signkorean.domain.SessionId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -33,7 +34,7 @@ sealed interface LearningUiState {
         val nextCardId: SignCardId?,
     ) : LearningUiState
     data class AnswerSaved(val session: LearningSession, val card: CatalogCard) : LearningUiState
-    data class Complete(val totalCount: Int) : LearningUiState
+    data class Complete(val summary: com.ringlebell.signkorean.domain.usecase.LearningSummary) : LearningUiState
     data object Failed : LearningUiState
 }
 
@@ -42,6 +43,7 @@ class LearningViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val loadLearningCard: LoadLearningCard,
     private val applyLearningAction: ApplyLearningAction,
+    private val loadLearningSummary: LoadLearningSummary,
     private val clock: EpochClock,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<LearningUiState>(LearningUiState.Loading)
@@ -94,7 +96,7 @@ class LearningViewModel @Inject constructor(
                             ?: throw IllegalStateException("The answered card is missing.")
                         LearningUiState.AnswerSaved(next.session, card)
                     }
-                    is LearningScreenState.Complete -> LearningUiState.Complete(next.session.cardIds.size)
+                    is LearningScreenState.Complete -> completion(next.session.id)
                 }
             } catch (cancellation: CancellationException) {
                 throw cancellation
@@ -116,7 +118,7 @@ class LearningViewModel @Inject constructor(
                 }
                 _uiState.value = when (val next = result.state) {
                     is LearningScreenState.Question -> question(next.session)
-                    is LearningScreenState.Complete -> LearningUiState.Complete(next.session.cardIds.size)
+                    is LearningScreenState.Complete -> completion(next.session.id)
                     is LearningScreenState.WordGuide -> LearningUiState.Failed
                 }
             } catch (cancellation: CancellationException) {
@@ -138,6 +140,12 @@ class LearningViewModel @Inject constructor(
             totalCount = content.session.cardIds.size,
             nextCardId = content.nextCardId,
         )
+    }
+
+    private suspend fun completion(sessionId: SessionId): LearningUiState.Complete {
+        val summary = withContext(Dispatchers.IO) { loadLearningSummary(sessionId) }
+            ?: throw IllegalStateException("The completed learning summary is missing.")
+        return LearningUiState.Complete(summary)
     }
 
     private companion object {

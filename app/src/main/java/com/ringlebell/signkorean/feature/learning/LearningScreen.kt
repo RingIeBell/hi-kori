@@ -86,7 +86,9 @@ fun LearningScreen(
             modifier = modifier.fillMaxWidth().padding(top = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Text(stringResource(R.string.learning_complete, uiState.totalCount), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.learning_complete, uiState.summary.totalCount), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.learning_summary_known, uiState.summary.knownCount))
+            Text(stringResource(R.string.learning_summary_not_sure, uiState.summary.notSureCount))
             OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.learning_back))
             }

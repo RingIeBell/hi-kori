@@ -9,6 +9,7 @@ import com.ringlebell.signkorean.domain.usecase.AddFavorite
 import com.ringlebell.signkorean.domain.usecase.EpochClock
 import com.ringlebell.signkorean.domain.usecase.ListFavorites
 import com.ringlebell.signkorean.domain.usecase.LoadLearningCard
+import com.ringlebell.signkorean.domain.usecase.LoadLearningSummary
 import com.ringlebell.signkorean.domain.usecase.LoadCatalog
 import com.ringlebell.signkorean.domain.usecase.RemoveFavorite
 import com.ringlebell.signkorean.domain.usecase.ResumeLearningSession
@@ -63,4 +64,8 @@ object UseCaseModule {
     @Provides @Singleton
     fun provideLoadLearningCard(catalog: WordCatalog, progressStore: LearningProgressStore): LoadLearningCard =
         LoadLearningCard(catalog, progressStore)
+
+    @Provides @Singleton
+    fun provideLoadLearningSummary(progressStore: LearningProgressStore): LoadLearningSummary =
+        LoadLearningSummary(progressStore)
 }

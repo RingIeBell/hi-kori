@@ -24,7 +24,9 @@
     <string name="learning_known">知っている</string>
     <string name="learning_answer_saved">「%1$s」の回答を保存しました</string>
     <string name="learning_continue">続ける</string>
-    <string name="learning_complete">全%1$d個の看板を確認しました。</string>
+    <string name="learning_complete">学習完了</string>
+    <string name="learning_summary_known">知っていた：%1$d</string>
+    <string name="learning_summary_not_sure">わからなかった：%1$d</string>
     <string name="back_home">ホームに戻る</string>
     <string name="add_favorite">お気に入りに追加</string>
     <string name="remove_favorite">お気に入りから削除</string>
