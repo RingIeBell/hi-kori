@@ -1,0 +1,46 @@
+package com.ringlebell.signkorean.di
+
+import android.content.Context
+import androidx.room.Room
+import com.ringlebell.signkorean.data.catalog.AndroidCatalogTextReader
+import com.ringlebell.signkorean.data.catalog.AssetWordCatalog
+import com.ringlebell.signkorean.data.catalog.CatalogTextReader
+import com.ringlebell.signkorean.data.local.LearningStorageDao
+import com.ringlebell.signkorean.data.local.RoomFavoriteStore
+import com.ringlebell.signkorean.data.local.RoomLearningProgressStore
+import com.ringlebell.signkorean.data.local.RoomPackStore
+import com.ringlebell.signkorean.data.local.SignKoreanDatabase
+import com.ringlebell.signkorean.domain.port.FavoriteStore
+import com.ringlebell.signkorean.domain.port.LearningProgressStore
+import com.ringlebell.signkorean.domain.port.PackStore
+import com.ringlebell.signkorean.domain.port.WordCatalog
+import dagger.Binds
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StoreBindingsModule {
+    @Binds @Singleton abstract fun bindFavoriteStore(implementation: RoomFavoriteStore): FavoriteStore
+    @Binds @Singleton abstract fun bindLearningProgressStore(implementation: RoomLearningProgressStore): LearningProgressStore
+    @Binds @Singleton abstract fun bindPackStore(implementation: RoomPackStore): PackStore
+    @Binds @Singleton abstract fun bindWordCatalog(implementation: AssetWordCatalog): WordCatalog
+    @Binds @Singleton abstract fun bindCatalogTextReader(implementation: AndroidCatalogTextReader): CatalogTextReader
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object StorageModule {
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): SignKoreanDatabase =
+        Room.databaseBuilder(context, SignKoreanDatabase::class.java, "sign-korean.db").build()
+
+    @Provides
+    @Singleton
+    fun provideLearningStorageDao(database: SignKoreanDatabase): LearningStorageDao = database.learningStorageDao()
+}

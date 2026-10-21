@@ -1,0 +1,79 @@
+package com.ringlebell.signkorean.data.local
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.ringlebell.signkorean.domain.ContentPack
+import com.ringlebell.signkorean.domain.ContentPackId
+import com.ringlebell.signkorean.domain.Favorite
+import com.ringlebell.signkorean.domain.LearningChoice
+import com.ringlebell.signkorean.domain.LearningResponse
+import com.ringlebell.signkorean.domain.LearningSession
+import com.ringlebell.signkorean.domain.SessionId
+import com.ringlebell.signkorean.domain.SignCardId
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class RoomRepositoryAdapterTest {
+    private lateinit var database: SignKoreanDatabase
+    private lateinit var favoriteStore: RoomFavoriteStore
+    private lateinit var progressStore: RoomLearningProgressStore
+    private lateinit var packStore: RoomPackStore
+
+    @Before
+    fun createAdapters() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        database = Room.inMemoryDatabaseBuilder(context, SignKoreanDatabase::class.java).build()
+        favoriteStore = RoomFavoriteStore(database.learningStorageDao())
+        progressStore = RoomLearningProgressStore(database)
+        packStore = RoomPackStore(database.learningStorageDao())
+    }
+
+    @After
+    fun closeDatabase() = database.close()
+
+    @Test
+    fun favoriteStoreRoundTripsDomainValues() = runBlocking {
+        val favorite = Favorite(SignCardId.from("vocab-01"), addedAtEpochMillis = 100)
+        favoriteStore.setFavorite(favorite)
+        assertEquals(listOf(favorite), favoriteStore.getFavorites())
+        favoriteStore.removeFavorite(favorite.cardId)
+        assertEquals(emptyList<Favorite>(), favoriteStore.getFavorites())
+    }
+
+    @Test
+    fun progressStorePersistsSessionOrderAndResponse() = runBlocking {
+        val sessionId = SessionId.from("session-1")
+        val cardId = SignCardId.from("vocab-01")
+        val secondCardId = SignCardId.from("vocab-02")
+        val session = LearningSession(sessionId, listOf(cardId, secondCardId))
+        progressStore.startSession(session, startedAtEpochMillis = 100)
+        assertEquals(session, progressStore.getSession(sessionId))
+
+        val updatedSession = session.copy(currentIndex = 1)
+        progressStore.saveProgress(updatedSession, updatedAtEpochMillis = 120)
+        assertEquals(updatedSession, progressStore.getSession(sessionId))
+        val savedSession = database.learningStorageDao().getSession(sessionId.value)
+        assertEquals(100L, savedSession?.startedAtEpochMillis)
+        assertEquals(120L, savedSession?.updatedAtEpochMillis)
+
+        val response = LearningResponse(cardId, LearningChoice.NOT_SURE, answeredAtEpochMillis = 110)
+        progressStore.recordResponse(sessionId, response)
+        assertEquals(listOf(response), progressStore.getResponses(sessionId))
+    }
+
+    @Test
+    fun packStorePersistsInstalledVersionAndRemoval() = runBlocking {
+        val packId = ContentPackId.from("core")
+        packStore.install(ContentPack(packId, "2", listOf(SignCardId.from("vocab-01"))), installedAtEpochMillis = 100)
+        assertEquals(mapOf(packId to "2"), packStore.installedPackVersions())
+        packStore.remove(packId)
+        assertEquals(emptyMap<ContentPackId, String>(), packStore.installedPackVersions())
+    }
+}

@@ -4,11 +4,18 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 
 @Dao
 interface LearningStorageDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertFavorite(favorite: FavoriteEntity)
+
+    @Upsert
+    suspend fun upsertFavorite(favorite: FavoriteEntity)
+
+    @Query("DELETE FROM favorites WHERE cardId = :cardId")
+    suspend fun removeFavorite(cardId: String)
 
     @Query("SELECT * FROM favorites ORDER BY addedAtEpochMillis DESC, cardId ASC")
     suspend fun getFavorites(): List<FavoriteEntity>
@@ -19,15 +26,41 @@ interface LearningStorageDao {
     @Query("SELECT * FROM learning_sessions WHERE sessionId = :sessionId")
     suspend fun getSession(sessionId: String): LearningSessionEntity?
 
+    @Query(
+        "UPDATE learning_sessions SET currentIndex = :currentIndex, isCompleted = :isCompleted, " +
+            "updatedAtEpochMillis = :updatedAtEpochMillis WHERE sessionId = :sessionId",
+    )
+    suspend fun updateSessionProgress(
+        sessionId: String,
+        currentIndex: Int,
+        isCompleted: Boolean,
+        updatedAtEpochMillis: Long,
+    ): Int
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSessionCard(card: SessionCardEntity)
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertSessionCards(cards: List<SessionCardEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertResponse(response: CardResponseEntity)
+
+    @Upsert
+    suspend fun upsertResponse(response: CardResponseEntity)
+
+    @Query("SELECT * FROM card_responses WHERE sessionId = :sessionId ORDER BY answeredAtEpochMillis, cardId")
+    suspend fun getResponses(sessionId: String): List<CardResponseEntity>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun installPack(pack: InstalledPackEntity)
 
     @Query("SELECT * FROM installed_packs ORDER BY installedAtEpochMillis, packId")
     suspend fun getInstalledPacks(): List<InstalledPackEntity>
+
+    @Query("DELETE FROM installed_packs WHERE packId = :packId")
+    suspend fun removeInstalledPack(packId: String)
+
+    @Query("SELECT * FROM session_cards WHERE sessionId = :sessionId ORDER BY position")
+    suspend fun getSessionCards(sessionId: String): List<SessionCardEntity>
 }
