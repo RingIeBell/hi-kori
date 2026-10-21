@@ -1,0 +1,53 @@
+package com.ringlebell.signkorean.domain.catalog
+
+import com.ringlebell.signkorean.data.catalog.CatalogManifestJsonParser
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class CatalogManifestJsonParserTest {
+    @Test
+    fun htmlCatalogMigration_containsAllSeventeenOrderedWordsAndLocalizations() {
+        val json = File("src/main/assets/catalog/manifest.v1.json").readText()
+        val manifest = CatalogManifestJsonParser.parse(json)
+
+        assertEquals(
+            listOf("호떡", "화장실", "명동역", "홍대입구역", "시장", "광화문역", "성수역", "여의도역", "핫도그", "출구", "환전", "약국", "택시", "카페", "삼겹살", "치킨", "한복"),
+            manifest.cards.sortedBy { it.order }.map { it.koreanText },
+        )
+        assertEquals(17, manifest.cards.size)
+        assertTrue(manifest.cards.all { "en" in it.meanings.keys.map { tag -> tag.value } && "ja" in it.meanings.keys.map { tag -> tag.value } })
+        assertFalse(manifest.cards.any { it.koreanText == "포장" })
+        assertEquals(17, manifest.packs.single().cardIds.size)
+        val validation = CatalogManifestValidator.validate(manifest, catalogMediaFiles())
+        assertTrue(validation.isValid)
+        assertFalse(validation.isReleaseReady)
+        assertEquals(manifest.cards.filter { it.source.rightsStatus == MediaRightsStatus.REVIEW_REQUIRED }.map { it.id }.toSet(), validation.rightsReviewRequired)
+    }
+
+    @Test
+    fun parserMapsManifestFieldsAndRightsStatus() {
+        val parsed = CatalogManifestJsonParser.parse("""
+            {"schemaVersion":1,"defaultLocale":"en","cards":[{"id":"exit","order":0,"koreanText":"출구","romanizedPronunciation":"chul-gu","meanings":{"en":{"label":"Exit","context":"Follow this sign."},"ja":{"label":"出口","context":"この表示に従います。"}},"image":{"reference":"images/exit.jpg","altText":"station exit sign","focalPoint":[0.6,0.4]},"source":{"creator":"Author","sourceUrl":"https://example.org/photo","licenseId":"Public Domain","rightsStatus":"VERIFIED"}}],"packs":[{"id":"core","version":"1","cardIds":["exit"]}]}
+        """.trimIndent())
+        val card = parsed.cards.single()
+        assertEquals(0.6, card.image.focalX, 0.0001)
+        assertEquals(MediaRightsStatus.VERIFIED, card.source.rightsStatus)
+        assertTrue(CatalogManifestValidator.validate(parsed, setOf("images/exit.jpg")).isReleaseReady)
+    }
+
+    @Test
+    fun parserRejectsFocalPointWithMissingCoordinate() {
+        val malformed = """
+            {"schemaVersion":1,"defaultLocale":"en","cards":[{"id":"exit","order":0,"koreanText":"출구","romanizedPronunciation":"chul-gu","meanings":{"en":{"label":"Exit","context":"Follow this sign."},"ja":{"label":"出口","context":"この表示に従います。"}},"image":{"reference":"images/exit.jpg","altText":"station exit sign","focalPoint":[0.6]},"source":{"creator":"Author","sourceUrl":"https://example.org/photo","licenseId":"Public Domain","rightsStatus":"VERIFIED"}}],"packs":[{"id":"core","version":"1","cardIds":["exit"]}]}
+        """.trimIndent()
+        val error = runCatching { CatalogManifestJsonParser.parse(malformed) }.exceptionOrNull()
+        assertTrue(error is IllegalArgumentException)
+    }
+
+    private fun catalogMediaFiles(): Set<String> = File("src/main/assets/catalog")
+        .walkTopDown().filter(File::isFile).map { it.relativeTo(File("src/main/assets/catalog")).invariantSeparatorsPath }
+        .filter { it.startsWith("images/") || it.startsWith("audio/") }.toSet()
+}

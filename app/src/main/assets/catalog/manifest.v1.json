@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "defaultLocale": "en",
+  "cards": [
+    {
+      "id": "vocab-01",
+      "order": 0,
+      "koreanText": "호떡",
+      "romanizedPronunciation": "ho-tteok",
+      "meanings": {
+        "en": {
+          "label": "Sweet Korean pancake",
+          "context": "A warm, sweet-filled street snack often sold at markets."
+        },
+        "ja": {
+          "label": "ホットク（韓国風パンケーキ）",
+          "context": "市場や屋台で焼きたてを買える、甘い具入りの薄焼きパンです。"
+        }
+      },
+      "image": {
+        "reference": "images/hotteok-sign.jpg",
+        "altText": "Korean street-food stall and hotteok sign",
+        "focalPoint": [
+          0.5,
+          0.25
+        ]
+      },
+      "source": {
+        "creator": "Hanyouwang photo contributor",
+        "sourceUrl": "https://www.hanyouwang.com/topic/content-3379.html",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "life-1",
+      "order": 1,
+      "koreanText": "화장실",
+      "romanizedPronunciation": "hwa-jang-sil",
+      "meanings": {
+        "en": {
+          "label": "Restroom",
+          "context": "Use this word to find a restroom in restaurants, stations, and malls."
+        },
+        "ja": {
+          "label": "トイレ",
+          "context": "飲食店や駅、ショッピングモールでトイレを探すときに目印になる表示です。"
+        }
+      },
+      "image": {
+        "reference": "images/gusan-restroom-context.jpg",
+        "altText": "Restroom wayfinding sign inside a subway station corridor",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "쉰지식인",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG",
+        "licenseId": "CC BY 3.0",
+        "rightsStatus": "VERIFIED"
+      },
+      "audioReference": "audio/daily-restroom.mp3"
+    },
+    {
+      "id": "vocab-03",
+      "order": 2,
+      "koreanText": "명동역",
+      "romanizedPronunciation": "myeong-dong-yeok",
+      "meanings": {
+        "en": {
+          "label": "Myeongdong Station",
+          "context": "A subway station serving the Myeongdong shopping district in Seoul."
+        },
+        "ja": {
+          "label": "明洞駅",
+          "context": "明洞の繁華街へ行くときに利用する地下鉄の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/myeongdong-sign-focus.jpg",
+        "altText": "Prominent Myeongdong subway entrance name sign",
+        "focalPoint": [
+          0.52,
+          0.28
+        ]
+      },
+      "source": {
+        "creator": "Myeongdong Head Spa photo contributor",
+        "sourceUrl": "https://www.myeongdongheadspa.com/",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-04",
+      "order": 3,
+      "koreanText": "홍대입구역",
+      "romanizedPronunciation": "hong-dae-ip-gu-yeok",
+      "meanings": {
+        "en": {
+          "label": "Hongik University Station",
+          "context": "A major station for Hongdae, known for its cafes, shops, and nightlife."
+        },
+        "ja": {
+          "label": "弘大入口駅",
+          "context": "弘大エリアのカフェやライブハウスへ行くときに便利な駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/hongdae-station.jpg",
+        "altText": "Hongdae subway station exterior with Korean station name sign",
+        "focalPoint": [
+          0.66,
+          0.64
+        ]
+      },
+      "source": {
+        "creator": "KONEST photo contributor",
+        "sourceUrl": "https://www.konest.com/contents/hot_report_detail.html?id=1550",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-05",
+      "order": 4,
+      "koreanText": "시장",
+      "romanizedPronunciation": "si-jang",
+      "meanings": {
+        "en": {
+          "label": "Market",
+          "context": "A traditional or neighborhood market with food and everyday goods."
+        },
+        "ja": {
+          "label": "市場",
+          "context": "食べ歩きや日用品の買い物ができる、地元の商店が集まる場所です。"
+        }
+      },
+      "image": {
+        "reference": "images/market-sign.png",
+        "altText": "Gwangjang Market building entrance with Korean market sign",
+        "focalPoint": [
+          0.53,
+          0.2
+        ]
+      },
+      "source": {
+        "creator": "uBitto",
+        "sourceUrl": "https://ubitto.com/blog/food/must-visit-open-street-markets-in-south-korea/",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-06",
+      "order": 5,
+      "koreanText": "광화문역",
+      "romanizedPronunciation": "gwang-hwa-mun-yeok",
+      "meanings": {
+        "en": {
+          "label": "Gwanghwamun Station",
+          "context": "A subway station near Gyeongbokgung Palace and Gwanghwamun Square."
+        },
+        "ja": {
+          "label": "光化門駅",
+          "context": "景福宮や光化門広場を訪れるときに利用しやすい駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/gwanghwamun-station.jpg",
+        "altText": "Gwanghwamun station entrance and Korean station name",
+        "focalPoint": [
+          0.5,
+          0.4
+        ]
+      },
+      "source": {
+        "creator": "Piotrus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_station_entrance_2_20130309_101707.jpg",
+        "licenseId": "CC BY-SA 3.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "vocab-07",
+      "order": 6,
+      "koreanText": "성수역",
+      "romanizedPronunciation": "seong-su-yeok",
+      "meanings": {
+        "en": {
+          "label": "Seongsu Station",
+          "context": "A station for Seongsu-dong, with cafes, shops, and converted warehouses."
+        },
+        "ja": {
+          "label": "聖水駅",
+          "context": "カフェやショップが集まる聖水洞エリアの最寄り駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/seongsu-station.jpg",
+        "altText": "Seongsu station entrance and station-name signage",
+        "focalPoint": [
+          0.88,
+          0.22
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-211-Seongsu-station-entrance-1-20181123-082900.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "vocab-08",
+      "order": 7,
+      "koreanText": "여의도역",
+      "romanizedPronunciation": "yeo-ui-do-yeok",
+      "meanings": {
+        "en": {
+          "label": "Yeouido Station",
+          "context": "A subway station serving Yeouido, Seoul’s financial district and riverside park."
+        },
+        "ja": {
+          "label": "汝矣島駅",
+          "context": "汝矣島公園や漢江沿いへ行くときに利用する駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/yeouido-station.jpg",
+        "altText": "Yeouido station entrance showing Korean station name",
+        "focalPoint": [
+          0.52,
+          0.28
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-line-9-915-Yeouido-station-entrance-5-20180913-174448.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "vocab-09",
+      "order": 8,
+      "koreanText": "핫도그",
+      "romanizedPronunciation": "hat-do-geu",
+      "meanings": {
+        "en": {
+          "label": "Korean-style hot dog",
+          "context": "A popular street snack, often battered and fried on a stick."
+        },
+        "ja": {
+          "label": "韓国風ホットドッグ",
+          "context": "串に刺して衣をつけて揚げた、屋台で人気の軽食です。"
+        }
+      },
+      "image": {
+        "reference": "images/hotdog-sign.jpg",
+        "altText": "Street-food stall sign with Korean word 핫도그 visible",
+        "focalPoint": [
+          0.7,
+          0.12
+        ]
+      },
+      "source": {
+        "creator": "DiningCode photo contributor",
+        "sourceUrl": "https://www.diningcode.com/profile.php?rid=FmLQ5BpVZOgn",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-10",
+      "order": 9,
+      "koreanText": "출구",
+      "romanizedPronunciation": "chul-gu",
+      "meanings": {
+        "en": {
+          "label": "Exit",
+          "context": "Follow this sign to find your way out of a station."
+        },
+        "ja": {
+          "label": "出口",
+          "context": "駅の外へ出る方向を探すとき、この表示に従います。"
+        }
+      },
+      "image": {
+        "reference": "images/station-exit-sign.jpg",
+        "altText": "Overhead wayfinding sign inside subway station indicating exit",
+        "focalPoint": [
+          0.5,
+          0.23
+        ]
+      },
+      "source": {
+        "creator": "Marcopolis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_subway_5_Gwanghwamun_station_platform.jpg",
+        "licenseId": "Public Domain",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "shop-2",
+      "order": 10,
+      "koreanText": "환전",
+      "romanizedPronunciation": "hwan-jeon",
+      "meanings": {
+        "en": {
+          "label": "Currency exchange",
+          "context": "Look for this when you need to exchange cash."
+        },
+        "ja": {
+          "label": "両替",
+          "context": "外貨をウォンに替えたいとき、両替機や窓口を探す目印です。"
+        }
+      },
+      "image": {
+        "reference": "images/exchange-machine.jpg",
+        "altText": "Self-service currency exchange machine and Korean exchange sign",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "Tabicoffret article contributor",
+        "sourceUrl": "https://tabicoffret.com/article/79914/",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-12",
+      "order": 11,
+      "koreanText": "약국",
+      "romanizedPronunciation": "yak-guk",
+      "meanings": {
+        "en": {
+          "label": "Pharmacy",
+          "context": "Look for this sign when you need medicine or a pharmacist."
+        },
+        "ja": {
+          "label": "薬局",
+          "context": "薬を買ったり、薬剤師に相談したりできる店です。"
+        }
+      },
+      "image": {
+        "reference": "images/pharmacy-sign.jpg",
+        "altText": "Seoul pharmacy storefront with Korean pharmacy sign",
+        "focalPoint": [
+          0.2,
+          0.38
+        ]
+      },
+      "source": {
+        "creator": "Rickinasia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_long_line.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "vocab-13",
+      "order": 12,
+      "koreanText": "택시",
+      "romanizedPronunciation": "taek-si",
+      "meanings": {
+        "en": {
+          "label": "Taxi",
+          "context": "Use this word to identify taxis or taxi stands."
+        },
+        "ja": {
+          "label": "タクシー",
+          "context": "タクシーに乗る場所や、タクシー乗り場を探すときに使います。"
+        }
+      },
+      "image": {
+        "reference": "images/taxi-stand-focus.jpg",
+        "altText": "Taxi stand sign and waiting taxis on a Seoul street",
+        "focalPoint": [
+          0.18,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "Newsis photo contributor",
+        "sourceUrl": "https://mobile.newsis.com/view/NISX20220902_0002000806",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-14",
+      "order": 13,
+      "koreanText": "카페",
+      "romanizedPronunciation": "ka-pe",
+      "meanings": {
+        "en": {
+          "label": "Cafe",
+          "context": "A cafe where you can order coffee, tea, and light snacks."
+        },
+        "ja": {
+          "label": "カフェ",
+          "context": "コーヒーやお茶、軽食を注文できる店を示します。"
+        }
+      },
+      "image": {
+        "reference": "images/cafe-sign-card.jpg",
+        "altText": "Cafe storefront with Korean word 카페 on its sign",
+        "focalPoint": [
+          0.5,
+          0.26
+        ]
+      },
+      "source": {
+        "creator": "Kyunghyang Shinmun",
+        "sourceUrl": "https://www.khan.co.kr/article/202201161311001",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-15",
+      "order": 14,
+      "koreanText": "삼겹살",
+      "romanizedPronunciation": "sam-gyeop-sal",
+      "meanings": {
+        "en": {
+          "label": "Pork belly",
+          "context": "A popular grilled pork dish, often shared at Korean barbecue restaurants."
+        },
+        "ja": {
+          "label": "サムギョプサル（豚バラ焼肉）",
+          "context": "豚バラ肉を焼いて、野菜や薬味と一緒に楽しむ韓国の定番料理です。"
+        }
+      },
+      "image": {
+        "reference": "images/samgyeopsal-sign-focus.jpg",
+        "altText": "Restaurant exterior sign clearly reading 삼겹살 전문",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "Tripadvisor contributor",
+        "sourceUrl": "https://www.tripadvisor.com/Restaurant_Review-g294197-d25569018-Reviews-Hando_Samgyeopsal-Seoul.html",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-16",
+      "order": 15,
+      "koreanText": "치킨",
+      "romanizedPronunciation": "chi-kin",
+      "meanings": {
+        "en": {
+          "label": "Korean fried chicken",
+          "context": "A common menu word for fried chicken, often enjoyed with friends."
+        },
+        "ja": {
+          "label": "韓国チキン",
+          "context": "韓国では揚げたてのチキンを、友人や家族とシェアして楽しみます。"
+        }
+      },
+      "image": {
+        "reference": "images/chicken-sign.jpg",
+        "altText": "Korean chicken restaurant exterior and Korean chicken sign",
+        "focalPoint": [
+          0.5,
+          0.18
+        ]
+      },
+      "source": {
+        "creator": "Creatrip photo contributor",
+        "sourceUrl": "https://creatrip.com/en/blog/3401",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "vocab-17",
+      "order": 16,
+      "koreanText": "한복",
+      "romanizedPronunciation": "han-bok",
+      "meanings": {
+        "en": {
+          "label": "Traditional Korean clothing",
+          "context": "Traditional Korean dress, often rented near palaces and tourist sites."
+        },
+        "ja": {
+          "label": "韓服（ハンボク）",
+          "context": "宮殿や観光地の近くでレンタルできる、韓国の伝統衣装です。"
+        }
+      },
+      "image": {
+        "reference": "images/hanbok-sign.jpg",
+        "altText": "Hanbok rental shop with Korean hanbok rental sign",
+        "focalPoint": [
+          0.5,
+          0.18
+        ]
+      },
+      "source": {
+        "creator": "Ameba blog contributor",
+        "sourceUrl": "https://ameblo.jp/misakko1105/entry-12827058179.html",
+        "licenseId": "UNVERIFIED",
+        "rightsStatus": "REVIEW_REQUIRED"
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "core",
+      "version": "1",
+      "cardIds": [
+        "vocab-01",
+        "life-1",
+        "vocab-03",
+        "vocab-04",
+        "vocab-05",
+        "vocab-06",
+        "vocab-07",
+        "vocab-08",
+        "vocab-09",
+        "vocab-10",
+        "shop-2",
+        "vocab-12",
+        "vocab-13",
+        "vocab-14",
+        "vocab-15",
+        "vocab-16",
+        "vocab-17"
+      ]
+    }
+  ]
+}

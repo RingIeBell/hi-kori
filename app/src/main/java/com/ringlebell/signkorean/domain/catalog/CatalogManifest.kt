@@ -34,7 +34,10 @@ data class SourceAttribution(
     val creator: String,
     val sourceUrl: String,
     val licenseId: String,
+    val rightsStatus: MediaRightsStatus = MediaRightsStatus.REVIEW_REQUIRED,
 )
+
+enum class MediaRightsStatus { VERIFIED, REVIEW_REQUIRED }
 
 /** A manifest DTO intentionally remains permissive so invalid JSON can be reported, not crash decoding. */
 data class CatalogPack(

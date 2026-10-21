@@ -1,6 +1,7 @@
 package com.ringlebell.signkorean.domain.catalog
 
 import com.ringlebell.signkorean.domain.LocaleTag
+import com.ringlebell.signkorean.domain.SignCardId
 import java.net.URI
 
 enum class CatalogIssueCode {
@@ -33,8 +34,12 @@ data class CatalogIssue(
     val location: String,
 )
 
-data class CatalogValidationResult(val issues: List<CatalogIssue>) {
+data class CatalogValidationResult(
+    val issues: List<CatalogIssue>,
+    val rightsReviewRequired: Set<SignCardId> = emptySet(),
+) {
     val isValid: Boolean get() = issues.isEmpty()
+    val isReleaseReady: Boolean get() = isValid && rightsReviewRequired.isEmpty()
 }
 
 object CatalogManifestValidator {
@@ -44,6 +49,7 @@ object CatalogManifestValidator {
 
     fun validate(manifest: CatalogManifest, availableMedia: Set<String>): CatalogValidationResult {
         val issues = mutableListOf<CatalogIssue>()
+        val rightsReviewRequired = mutableSetOf<SignCardId>()
         fun report(code: CatalogIssueCode, location: String) { issues += CatalogIssue(code, location) }
 
         if (manifest.schemaVersion != 1) report(CatalogIssueCode.UNSUPPORTED_SCHEMA_VERSION, "schemaVersion")
@@ -92,6 +98,7 @@ object CatalogManifestValidator {
                 report(CatalogIssueCode.MISSING_SOURCE, "$location.source")
             }
             if (card.source.licenseId.isBlank()) report(CatalogIssueCode.MISSING_LICENSE, "$location.source.licenseId")
+            if (card.source.rightsStatus == MediaRightsStatus.REVIEW_REQUIRED) rightsReviewRequired += card.id
         }
 
         manifest.packs.groupBy { it.id }.filterValues { it.size > 1 }.keys.forEach {
@@ -110,7 +117,7 @@ object CatalogManifestValidator {
         if (manifest.cards.none { manifest.defaultLocale in it.meanings }) {
             report(CatalogIssueCode.REQUIRED_LOCALE_MISSING, "defaultLocale.${manifest.defaultLocale.value}")
         }
-        return CatalogValidationResult(issues.distinct())
+        return CatalogValidationResult(issues.distinct(), rightsReviewRequired)
     }
 
     private fun isSafeMediaReference(reference: String): Boolean =
