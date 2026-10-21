@@ -7,6 +7,11 @@ if (-not (Test-Path -LiteralPath $workflowPath -PathType Leaf)) {
 }
 
 $workflow = Get-Content -Raw $workflowPath
+$wrapperIndexEntry = git -C $repoRoot ls-files --stage -- gradlew
+if ($wrapperIndexEntry -notmatch '^100755\s') {
+    throw 'Phase 2 contract failed: gradlew must be executable for Linux CI runners.'
+}
+
 $requiredJobs = @('build-test-lint', 'instrumented-tests')
 foreach ($job in $requiredJobs) {
     if ($workflow -notmatch "(?m)^  ${job}:") {
