@@ -3,6 +3,7 @@ package com.ringlebell.signkorean.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ringlebell.signkorean.domain.AppSettings
+import com.ringlebell.signkorean.domain.LocaleTag
 import com.ringlebell.signkorean.domain.port.SettingsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -45,6 +46,7 @@ class SettingsViewModel @Inject constructor(
     fun setAutoPlay(enabled: Boolean) = update { copy(autoPlayPronunciation = enabled) }
     fun setSoundEffects(enabled: Boolean) = update { copy(soundEffects = enabled) }
     fun setReduceMotion(enabled: Boolean) = update { copy(reduceMotion = enabled) }
+    fun setLanguage(language: LocaleTag) = update { copy(language = language) }
 
     private fun update(transform: AppSettings.() -> AppSettings) {
         val current = _uiState.value as? SettingsUiState.Ready ?: return

@@ -63,4 +63,10 @@
     <string name="settings_free_app">Sign Koreanは無料で利用できます。</string>
     <string name="settings_privacy_title">プライバシー</string>
     <string name="settings_privacy_body">このバージョンでは、学習の進捗・保存した単語・設定を端末内に保存します。アカウント登録は不要で、ネットワーク権限も使用しません。</string>
+    <string name="settings_language_title">アプリの言語</string>
+    <string name="onboarding_title">看板から韓国語を学ぼう</string>
+    <string name="onboarding_subtitle">学習に使う言語を選んでください。</string>
+    <string name="onboarding_language_title">表示言語</string>
+    <string name="onboarding_continue">続ける</string>
+    <string name="onboarding_error">言語を保存できませんでした。</string>
 </resources>

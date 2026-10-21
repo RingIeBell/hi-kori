@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -24,6 +25,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.ringlebell.signkorean.R
+import com.ringlebell.signkorean.domain.LocaleTag
 
 @Composable
 fun SettingsScreen(
@@ -32,6 +34,7 @@ fun SettingsScreen(
     onAutoPlayChanged: (Boolean) -> Unit,
     onSoundEffectsChanged: (Boolean) -> Unit,
     onReduceMotionChanged: (Boolean) -> Unit,
+    onLanguageChanged: (LocaleTag) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -48,6 +51,21 @@ fun SettingsScreen(
             SettingsUiState.Loading -> Text(stringResource(R.string.settings_loading))
             SettingsUiState.Failed -> Text(stringResource(R.string.settings_error), color = MaterialTheme.colorScheme.error)
             is SettingsUiState.Ready -> {
+                Text(stringResource(R.string.settings_language_title), style = MaterialTheme.typography.titleMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FilterChip(
+                        selected = uiState.settings.language.value == "en",
+                        onClick = { onLanguageChanged(LocaleTag.from("en")) },
+                        label = { Text("English") },
+                        modifier = Modifier.testTag("setting-language-en"),
+                    )
+                    FilterChip(
+                        selected = uiState.settings.language.value == "ja",
+                        onClick = { onLanguageChanged(LocaleTag.from("ja")) },
+                        label = { Text("日本語") },
+                        modifier = Modifier.testTag("setting-language-ja"),
+                    )
+                }
                 SettingsToggle(
                     title = stringResource(R.string.settings_autoplay_title),
                     body = stringResource(R.string.settings_autoplay_body),

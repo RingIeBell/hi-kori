@@ -9,6 +9,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import android.content.res.Configuration
+import java.util.Locale
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -35,11 +43,64 @@ import com.ringlebell.signkorean.feature.favorites.FavoriteDetailScreen
 import com.ringlebell.signkorean.feature.favorites.FavoriteDetailViewModel
 import com.ringlebell.signkorean.feature.settings.SettingsScreen
 import com.ringlebell.signkorean.feature.settings.SettingsViewModel
+import com.ringlebell.signkorean.feature.onboarding.OnboardingScreen
+import com.ringlebell.signkorean.domain.LocaleTag
 
 @Composable
 fun SignKoreanApp() {
-    val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = "home") {
+    val appViewModel: AppViewModel = hiltViewModel()
+    val appState by appViewModel.uiState.collectAsState()
+    when (val state = appState) {
+        AppUiState.Loading -> androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            androidx.compose.material3.CircularProgressIndicator()
+        }
+        AppUiState.Failed -> Text(stringResource(R.string.settings_error))
+        is AppUiState.Ready -> {
+            val baseContext = LocalContext.current
+            val configuration = remember(baseContext, state.settings.language) {
+                Configuration(baseContext.resources.configuration).apply {
+                    setLocale(Locale.forLanguageTag(state.settings.language.value))
+                }
+            }
+            val localizedContext = remember(baseContext, configuration) {
+                baseContext.createConfigurationContext(configuration)
+            }
+            val navController = rememberNavController()
+            CompositionLocalProvider(
+                LocalConfiguration provides configuration,
+                LocalContext provides localizedContext,
+            ) {
+            NavHost(
+                navController = navController,
+                startDestination = "app-start",
+            ) {
+        composable("app-start") {
+            val destination = if (state.settings.hasCompletedOnboarding) "home" else "onboarding"
+            androidx.compose.runtime.LaunchedEffect(destination) {
+                navController.navigate(destination) {
+                    popUpTo("app-start") { inclusive = true }
+                    launchSingleTop = true
+                }
+            }
+        }
+        composable("onboarding") {
+            var selectedLanguageValue by rememberSaveable(state.settings.language.value) {
+                mutableStateOf(state.settings.language.value)
+            }
+            OnboardingScreen(
+                selectedLanguage = LocaleTag.from(selectedLanguageValue),
+                onLanguageSelected = { selectedLanguageValue = it.value },
+                onContinue = {
+                    appViewModel.completeOnboarding(LocaleTag.from(selectedLanguageValue)) {
+                        navController.navigate("home") {
+                            popUpTo("onboarding") { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         composable("home") {
             val viewModel: HomeViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsState()
@@ -104,7 +165,11 @@ fun SignKoreanApp() {
                 onAutoPlayChanged = viewModel::setAutoPlay,
                 onSoundEffectsChanged = viewModel::setSoundEffects,
                 onReduceMotionChanged = viewModel::setReduceMotion,
+                onLanguageChanged = viewModel::setLanguage,
             )
+        }
+    }
+            }
         }
     }
 }
@@ -227,12 +292,14 @@ private fun SettingsDestination(
     onAutoPlayChanged: (Boolean) -> Unit,
     onSoundEffectsChanged: (Boolean) -> Unit,
     onReduceMotionChanged: (Boolean) -> Unit,
+    onLanguageChanged: (LocaleTag) -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
             SettingsScreen(
                 uiState, onBack, onAutoPlayChanged, onSoundEffectsChanged, onReduceMotionChanged,
+                onLanguageChanged,
                 Modifier.fillMaxWidth(),
             )
         }

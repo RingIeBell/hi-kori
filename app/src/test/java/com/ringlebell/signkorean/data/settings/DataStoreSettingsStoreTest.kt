@@ -37,6 +37,7 @@ class DataStoreSettingsStoreTest {
             soundEffects = false,
             reduceMotion = true,
             textSize = TextSizeOption.LARGE,
+            hasCompletedOnboarding = true,
         )
         firstStore.update(chosen)
         assertEquals(chosen, firstStore.settings.first())

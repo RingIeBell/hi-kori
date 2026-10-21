@@ -18,11 +18,13 @@ class AppNavigationTest {
 
     @Test
     fun launch_opensHomeDestination() {
+        completeOnboardingIfNeeded()
         composeRule.onNodeWithText("Learn Korean signs").assertIsDisplayed()
     }
 
     @Test
     fun homeActionsNavigateToFavoritesSettingsAndLearningDestinations() {
+        completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
         }
@@ -44,6 +46,7 @@ class AppNavigationTest {
 
     @Test
     fun notSureImmediatelyOpensWordGuideAndCanSaveFavoriteAndContinue() {
+        completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
         }
@@ -71,6 +74,7 @@ class AppNavigationTest {
 
     @Test
     fun closeButtonAndSystemBackReturnFromGuideToTheSameQuestion() {
+        completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
         }
@@ -96,5 +100,19 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithText("1 / 80").assertIsDisplayed()
         composeRule.onNodeWithText("호떡").assertIsDisplayed()
+    }
+
+    private fun completeOnboardingIfNeeded() {
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithTag("onboarding-language-en").performClick()
+            composeRule.onNodeWithTag("onboarding-continue").performClick()
+            composeRule.waitUntil(10_000) {
+                composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            }
+        }
     }
 }

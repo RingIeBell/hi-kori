@@ -25,6 +25,7 @@ class DataStoreSettingsStore @Inject constructor(
             preferences[SOUND_EFFECTS] = settings.soundEffects
             preferences[REDUCE_MOTION] = settings.reduceMotion
             preferences[TEXT_SIZE] = settings.textSize.name
+            preferences[ONBOARDING_COMPLETE] = settings.hasCompletedOnboarding
         }
     }
 
@@ -41,6 +42,7 @@ class DataStoreSettingsStore @Inject constructor(
             soundEffects = preferences[SOUND_EFFECTS] ?: true,
             reduceMotion = preferences[REDUCE_MOTION] ?: false,
             textSize = textSize,
+            hasCompletedOnboarding = preferences[ONBOARDING_COMPLETE] ?: false,
         )
     }
 
@@ -50,5 +52,6 @@ class DataStoreSettingsStore @Inject constructor(
         val SOUND_EFFECTS = booleanPreferencesKey("sound_effects")
         val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
         val TEXT_SIZE = stringPreferencesKey("text_size")
+        val ONBOARDING_COMPLETE = booleanPreferencesKey("has_completed_onboarding")
     }
 }
