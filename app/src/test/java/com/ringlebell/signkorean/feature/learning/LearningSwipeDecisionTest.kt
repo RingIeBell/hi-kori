@@ -23,4 +23,14 @@ class LearningSwipeDecisionTest {
         assertNull(resolveLearningSwipe(-180f, 190f, 120f))
         assertNull(resolveLearningSwipe(0f, 0f, 120f))
     }
+
+    @Test
+    fun knownAnswerCelebrationIsSuppressedByAppOrSystemReduceMotion() {
+        assertEquals(true, shouldShowKnownConfetti(LearningChoice.KNOWN, false))
+        assertEquals(false, shouldShowKnownConfetti(LearningChoice.NOT_SURE, false))
+        assertEquals(false, shouldShowKnownConfetti(LearningChoice.KNOWN, true))
+        assertEquals(true, shouldReduceMotion(appPreference = false, systemPreference = true))
+        assertEquals(true, shouldReduceMotion(appPreference = true, systemPreference = false))
+        assertEquals(false, shouldReduceMotion(appPreference = false, systemPreference = false))
+    }
 }

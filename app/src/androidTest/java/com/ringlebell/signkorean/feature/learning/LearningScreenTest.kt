@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
@@ -63,6 +64,27 @@ class LearningScreenTest {
         assertEquals(LearningChoice.NOT_SURE, choice)
         composeRule.onNodeWithTag("answer-known").performClick()
         assertEquals(LearningChoice.KNOWN, choice)
+    }
+
+    @Test
+    fun knownAnswerCelebratesUnlessReduceMotionIsEnabled() {
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            SignKoreanTheme {
+                LearningScreen(uiState = sampleQuestion(), onBack = {})
+            }
+        }
+        composeRule.onNodeWithTag("answer-known").performClick()
+        composeRule.onNodeWithTag("answer-confetti").assertIsDisplayed()
+
+        val reducedMotionQuestion = sampleQuestion().copy(reduceMotion = true)
+        composeRule.setContent {
+            SignKoreanTheme {
+                LearningScreen(uiState = reducedMotionQuestion, onBack = {})
+            }
+        }
+        composeRule.onNodeWithTag("answer-known").performClick()
+        composeRule.onAllNodesWithTag("answer-confetti").assertCountEquals(0)
     }
 
     @Test

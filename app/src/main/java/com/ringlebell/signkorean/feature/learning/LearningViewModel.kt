@@ -19,6 +19,8 @@ import com.ringlebell.signkorean.domain.usecase.RemoveFavorite
 import com.ringlebell.signkorean.domain.usecase.ListFavorites
 import com.ringlebell.signkorean.domain.port.PronunciationPlayer
 import com.ringlebell.signkorean.domain.port.SettingsStore
+import com.ringlebell.signkorean.domain.port.AnswerFeedbackPlayer
+import com.ringlebell.signkorean.domain.port.SystemMotionPreference
 import com.ringlebell.signkorean.domain.SessionId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -39,6 +41,8 @@ sealed interface LearningUiState {
         val currentIndex: Int,
         val totalCount: Int,
         val nextCardId: SignCardId?,
+        val soundEffectsEnabled: Boolean = true,
+        val reduceMotion: Boolean = false,
     ) : LearningUiState
     data class WordGuide(
         val session: LearningSession,
@@ -62,14 +66,22 @@ class LearningViewModel @Inject constructor(
     private val clock: EpochClock,
     private val pronunciationPlayer: PronunciationPlayer,
     private val settingsStore: SettingsStore,
+    private val answerFeedbackPlayer: AnswerFeedbackPlayer,
+    private val systemMotionPreference: SystemMotionPreference,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<LearningUiState>(LearningUiState.Loading)
     val uiState = _uiState.asStateFlow()
     private var autoPlayPronunciation = false
+    private var soundEffectsEnabled = true
+    private var appReduceMotion = false
 
     init {
         viewModelScope.launch {
-            settingsStore.settings.collect { autoPlayPronunciation = it.autoPlayPronunciation }
+            settingsStore.settings.collect {
+                autoPlayPronunciation = it.autoPlayPronunciation
+                soundEffectsEnabled = it.soundEffects
+                appReduceMotion = it.reduceMotion
+            }
         }
         val sessionId = savedStateHandle.get<String>(SESSION_ID_ARGUMENT)
             ?.let { runCatching { SessionId.from(it) }.getOrNull() }
@@ -91,6 +103,7 @@ class LearningViewModel @Inject constructor(
 
     fun answer(choice: LearningChoice) {
         val current = _uiState.value as? LearningUiState.Question ?: return
+        answerFeedbackPlayer.play(choice, soundEffectsEnabled)
         viewModelScope.launch {
             try {
                 val state = LearningScreenState.Question(current.session, current.card.id)
@@ -232,6 +245,8 @@ class LearningViewModel @Inject constructor(
             currentIndex = content.session.currentIndex,
             totalCount = content.session.cardIds.size,
             nextCardId = content.nextCardId,
+            soundEffectsEnabled = soundEffectsEnabled,
+            reduceMotion = shouldReduceMotion(appReduceMotion, systemMotionPreference.isReducedMotionEnabled()),
         )
     }
 

@@ -13,3 +13,9 @@ internal fun resolveLearningSwipe(
     if (abs(horizontalDistancePx) <= thresholdPx || abs(horizontalDistancePx) <= abs(verticalDistancePx)) return null
     return if (horizontalDistancePx < 0f) LearningChoice.NOT_SURE else LearningChoice.KNOWN
 }
+
+internal fun shouldShowKnownConfetti(choice: LearningChoice, reduceMotion: Boolean): Boolean =
+    choice == LearningChoice.KNOWN && !reduceMotion
+
+internal fun shouldReduceMotion(appPreference: Boolean, systemPreference: Boolean): Boolean =
+    appPreference || systemPreference

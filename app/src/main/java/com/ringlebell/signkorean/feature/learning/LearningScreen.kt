@@ -2,6 +2,7 @@ package com.ringlebell.signkorean.feature.learning
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -53,6 +56,9 @@ import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
 import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.catalog.CatalogCard
 import kotlinx.coroutines.launch
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun LearningScreen(
@@ -65,6 +71,8 @@ fun LearningScreen(
     onCloseGuide: () -> Unit = onBack,
     modifier: Modifier = Modifier,
 ) {
+    var showConfetti by remember { mutableStateOf(false) }
+    Box(modifier.fillMaxWidth()) {
     when (uiState) {
         LearningUiState.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             androidx.compose.material3.CircularProgressIndicator(Modifier.size(36.dp))
@@ -76,7 +84,15 @@ fun LearningScreen(
             Text(stringResource(R.string.learning_load_error), color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
         }
-        is LearningUiState.Question -> QuestionContent(uiState, onBack, onAnswer, modifier)
+        is LearningUiState.Question -> QuestionContent(
+            uiState,
+            onBack,
+            onAnswer = { choice ->
+                if (shouldShowKnownConfetti(choice, uiState.reduceMotion)) showConfetti = true
+                onAnswer(choice)
+            },
+            modifier,
+        )
         is LearningUiState.WordGuide -> WordGuideContent(
             state = uiState,
             onHome = onBack,
@@ -97,6 +113,8 @@ fun LearningScreen(
                 Text(stringResource(R.string.learning_back))
             }
         }
+    }
+        if (showConfetti) ConfettiBurst(Modifier.fillMaxSize()) { showConfetti = false }
     }
 }
 
@@ -233,6 +251,7 @@ private fun QuestionContent(
             currentCard = state.card,
             nextCardId = state.nextCardId,
             onAnswer = onAnswer,
+            reduceMotion = state.reduceMotion,
             modifier = Modifier.fillMaxWidth().height(440.dp),
         )
         Row(
@@ -256,6 +275,7 @@ private fun LearningCardStack(
     currentCard: CatalogCard,
     nextCardId: com.ringlebell.signkorean.domain.SignCardId?,
     onAnswer: (LearningChoice) -> Unit,
+    reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val latestOnAnswer by rememberUpdatedState(onAnswer)
@@ -306,13 +326,17 @@ private fun LearningCardStack(
                             if (choice == null) {
                                 scope.launch {
                                     offsetX.snapTo(releasedX)
-                                    offsetX.animateTo(0f, tween(180))
+                                    if (reduceMotion) offsetX.snapTo(0f) else offsetX.animateTo(0f, tween(180))
                                 }
                             } else {
                                 val direction = if (choice == LearningChoice.NOT_SURE) -1f else 1f
                                 scope.launch {
-                                    offsetX.snapTo(releasedX)
-                                    offsetX.animateTo(direction * size.width * 1.3f, tween(170))
+                                    if (reduceMotion) {
+                                        offsetX.snapTo(0f)
+                                    } else {
+                                        offsetX.snapTo(releasedX)
+                                        offsetX.animateTo(direction * size.width * 1.3f, tween(170))
+                                    }
                                     latestOnAnswer(choice)
                                     offsetX.snapTo(0f)
                                 }
@@ -323,7 +347,7 @@ private fun LearningCardStack(
                             isDragging = false
                             scope.launch {
                                 offsetX.snapTo(releasedX)
-                                offsetX.animateTo(0f, tween(140))
+                                if (reduceMotion) offsetX.snapTo(0f) else offsetX.animateTo(0f, tween(140))
                             }
                         },
                         onDrag = { change, delta ->
@@ -381,6 +405,30 @@ private fun LearningCardStack(
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ConfettiBurst(modifier: Modifier = Modifier, onFinished: () -> Unit) {
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        progress.animateTo(1f, tween(850))
+        onFinished()
+    }
+    Canvas(modifier.testTag("answer-confetti")) {
+        val center = Offset(size.width / 2f, size.height * 0.46f)
+        val colors = listOf(Color(0xFFE96549), Color(0xFFFFCF40), Color(0xFF9CCD50), Color(0xFF679CEB))
+        repeat(24) { index ->
+            val angle = index * (2.0 * PI / 24.0)
+            val distance = progress.value * size.minDimension * (0.18f + (index % 4) * 0.035f)
+            val x = center.x + cos(angle).toFloat() * distance
+            val y = center.y + sin(angle).toFloat() * distance + progress.value * progress.value * 70f
+            drawCircle(
+                color = colors[index % colors.size].copy(alpha = (1f - progress.value).coerceIn(0f, 1f)),
+                radius = 4f + (index % 3) * 1.5f,
+                center = Offset(x, y),
             )
         }
     }
