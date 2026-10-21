@@ -107,7 +107,9 @@ object CatalogManifestValidator {
         val cardIds = manifest.cards.mapTo(mutableSetOf()) { it.id }
         manifest.packs.forEach { pack ->
             val location = "packs[${pack.id}]"
-            if (pack.version.isBlank() || pack.cardIds.isEmpty()) report(CatalogIssueCode.INVALID_PACK, location)
+            if (pack.version.isBlank() || pack.cardIds.isEmpty() || pack.sizeBytes?.let { it < 0 } == true) {
+                report(CatalogIssueCode.INVALID_PACK, location)
+            }
             if (pack.cardIds.distinct().size != pack.cardIds.size) report(CatalogIssueCode.DUPLICATE_PACK_CARD, "$location.cardIds")
             pack.cardIds.filterNot(cardIds::contains).forEach {
                 report(CatalogIssueCode.UNKNOWN_PACK_CARD, "$location.cardIds[$it]")

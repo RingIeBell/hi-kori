@@ -44,4 +44,5 @@ data class CatalogPack(
     val id: ContentPackId,
     val version: String,
     val cardIds: List<SignCardId>,
+    val sizeBytes: Long? = null,
 )

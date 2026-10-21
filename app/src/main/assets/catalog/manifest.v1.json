@@ -2408,6 +2408,7 @@
     {
       "id": "core",
       "version": "1",
+      "sizeBytes": 26312466,
       "cardIds": [
         "vocab-01",
         "life-1",

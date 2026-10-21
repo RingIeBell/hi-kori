@@ -36,6 +36,10 @@ class AppNavigationTest {
         composeRule.onNodeWithText("Settings").assertIsDisplayed()
         composeRule.onNodeWithText("Back to home").performClick()
 
+        composeRule.onNodeWithText("Manage offline packs").performClick()
+        composeRule.onNodeWithText("Offline content").assertIsDisplayed()
+        composeRule.onNodeWithText("Back").performClick()
+
         composeRule.onNodeWithText("Start all signs").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("호떡").fetchSemanticsNodes().isNotEmpty()

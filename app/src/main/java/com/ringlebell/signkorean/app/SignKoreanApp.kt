@@ -45,6 +45,8 @@ import com.ringlebell.signkorean.feature.settings.SettingsScreen
 import com.ringlebell.signkorean.feature.settings.SettingsViewModel
 import com.ringlebell.signkorean.feature.onboarding.OnboardingScreen
 import com.ringlebell.signkorean.domain.LocaleTag
+import com.ringlebell.signkorean.feature.offline.OfflineContentScreen
+import com.ringlebell.signkorean.feature.offline.OfflineContentViewModel
 
 @Composable
 fun SignKoreanApp() {
@@ -118,6 +120,7 @@ fun SignKoreanApp() {
                 },
                 onFavorites = { navController.navigate("favorites") { launchSingleTop = true } },
                 onSettings = { navController.navigate("settings") { launchSingleTop = true } },
+                onOfflineContent = { navController.navigate("offline") { launchSingleTop = true } },
                 onRetry = viewModel::refresh,
                 onScreenResume = viewModel::refresh,
             )
@@ -168,6 +171,16 @@ fun SignKoreanApp() {
                 onLanguageChanged = viewModel::setLanguage,
             )
         }
+        composable("offline") {
+            val viewModel: OfflineContentViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsState()
+            OfflineContentDestination(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onRemove = viewModel::remove,
+                onRetry = viewModel::refresh,
+            )
+        }
     }
             }
         }
@@ -209,6 +222,7 @@ private fun HomeDestination(
     onContinue: () -> Unit,
     onFavorites: () -> Unit,
     onSettings: () -> Unit,
+    onOfflineContent: () -> Unit,
     onRetry: () -> Unit,
     onScreenResume: () -> Unit,
 ) {
@@ -233,6 +247,7 @@ private fun HomeDestination(
                 onContinueLearning = onContinue,
                 onOpenFavorites = onFavorites,
                 onOpenSettings = onSettings,
+                onManageOffline = onOfflineContent,
                 onRetry = onRetry,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -302,6 +317,21 @@ private fun SettingsDestination(
                 onLanguageChanged,
                 Modifier.fillMaxWidth(),
             )
+        }
+    }
+}
+
+@Composable
+private fun OfflineContentDestination(
+    uiState: com.ringlebell.signkorean.feature.offline.OfflineContentUiState,
+    onBack: () -> Unit,
+    onRemove: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit,
+    onRetry: () -> Unit,
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            OfflineContentScreen(uiState, onBack, onRemove, onRetry, Modifier.fillMaxWidth())
         }
     }
 }

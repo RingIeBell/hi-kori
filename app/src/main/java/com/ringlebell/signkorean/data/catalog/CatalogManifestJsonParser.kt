@@ -45,7 +45,7 @@ object CatalogManifestJsonParser {
                     ),
                 )
             },
-            packs = dto.packs.map { CatalogPack(ContentPackId.from(it.id), it.version, it.cardIds.map(SignCardId::from)) },
+            packs = dto.packs.map { CatalogPack(ContentPackId.from(it.id), it.version, it.cardIds.map(SignCardId::from), it.sizeBytes) },
         )
     }
 }
@@ -58,4 +58,4 @@ object CatalogManifestJsonParser {
 @Serializable private data class MeaningDto(val label: String, val context: String)
 @Serializable private data class ImageDto(val reference: String, val altText: String, val focalPoint: List<Double>)
 @Serializable private data class SourceDto(val creator: String, val sourceUrl: String, val licenseId: String, val rightsStatus: String)
-@Serializable private data class PackDto(val id: String, val version: String, val cardIds: List<String>)
+@Serializable private data class PackDto(val id: String, val version: String, val cardIds: List<String>, val sizeBytes: Long? = null)

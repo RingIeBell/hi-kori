@@ -84,6 +84,18 @@ class CatalogManifestValidatorTest {
         assertTrue(unknown.issues.any { it.code == CatalogIssueCode.UNKNOWN_PACK_CARD })
     }
 
+    @Test
+    fun packRejectsNegativeSizeMetadata() {
+        val result = CatalogManifestValidator.validate(
+            manifest(
+                cards = listOf(card("exit", 0)),
+                packs = listOf(CatalogPack(ContentPackId.from("core"), "1", listOf(SignCardId.from("exit")), -1L)),
+            ),
+            availableMedia,
+        )
+        assertTrue(result.issues.any { it.code == CatalogIssueCode.INVALID_PACK })
+    }
+
     private fun manifest(cards: List<CatalogCard>, packs: List<CatalogPack>) = CatalogManifest(
         schemaVersion = 1,
         defaultLocale = LocaleTag.from("en"),

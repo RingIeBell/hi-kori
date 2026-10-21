@@ -25,6 +25,7 @@ class HomeScreenTest {
                     onContinueLearning = { actions += "continue" },
                     onOpenFavorites = { actions += "favorites" },
                     onOpenSettings = { actions += "settings" },
+                    onManageOffline = { actions += "offline" },
                     onRetry = { actions += "retry" },
                 )
             }
@@ -36,7 +37,8 @@ class HomeScreenTest {
         composeRule.onNodeWithText("Continue learning").performClick()
         composeRule.onNodeWithContentDescription("Favorites, 3 saved").performClick()
         composeRule.onNodeWithContentDescription("Settings").performClick()
+        composeRule.onNodeWithText("Manage offline packs").performClick()
 
-        assertEquals(listOf("start", "continue", "favorites", "settings"), actions)
+        assertEquals(listOf("start", "continue", "favorites", "settings", "offline"), actions)
     }
 }

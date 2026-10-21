@@ -22,6 +22,7 @@ class CatalogManifestJsonParserTest {
         assertTrue(manifest.cards.all { "en" in it.meanings.keys.map { tag -> tag.value } && "ja" in it.meanings.keys.map { tag -> tag.value } })
         assertFalse(manifest.cards.any { it.koreanText == "포장" })
         assertEquals(80, manifest.packs.single { it.id.value == "core" }.cardIds.size)
+        assertEquals(26312466L, manifest.packs.single { it.id.value == "core" }.sizeBytes)
         val validation = CatalogManifestValidator.validate(manifest, catalogMediaFiles())
         assertTrue(validation.isValid)
         assertFalse(validation.isReleaseReady)
@@ -31,11 +32,12 @@ class CatalogManifestJsonParserTest {
     @Test
     fun parserMapsManifestFieldsAndRightsStatus() {
         val parsed = CatalogManifestJsonParser.parse("""
-            {"schemaVersion":1,"defaultLocale":"en","cards":[{"id":"exit","order":0,"koreanText":"출구","romanizedPronunciation":"chul-gu","meanings":{"en":{"label":"Exit","context":"Follow this sign."},"ja":{"label":"出口","context":"この表示に従います。"}},"image":{"reference":"images/exit.jpg","altText":"station exit sign","focalPoint":[0.6,0.4]},"source":{"creator":"Author","sourceUrl":"https://example.org/photo","licenseId":"Public Domain","rightsStatus":"VERIFIED"}}],"packs":[{"id":"core","version":"1","cardIds":["exit"]}]}
+            {"schemaVersion":1,"defaultLocale":"en","cards":[{"id":"exit","order":0,"koreanText":"출구","romanizedPronunciation":"chul-gu","meanings":{"en":{"label":"Exit","context":"Follow this sign."},"ja":{"label":"出口","context":"この表示に従います。"}},"image":{"reference":"images/exit.jpg","altText":"station exit sign","focalPoint":[0.6,0.4]},"source":{"creator":"Author","sourceUrl":"https://example.org/photo","licenseId":"Public Domain","rightsStatus":"VERIFIED"}}],"packs":[{"id":"core","version":"1","sizeBytes":1234,"cardIds":["exit"]}]}
         """.trimIndent())
         val card = parsed.cards.single()
         assertEquals(0.6, card.image.focalX, 0.0001)
         assertEquals(MediaRightsStatus.VERIFIED, card.source.rightsStatus)
+        assertEquals(1234L, parsed.packs.single().sizeBytes)
         assertTrue(CatalogManifestValidator.validate(parsed, setOf("images/exit.jpg")).isReleaseReady)
     }
 

@@ -69,4 +69,25 @@
     <string name="onboarding_language_title">表示言語</string>
     <string name="onboarding_continue">続ける</string>
     <string name="onboarding_error">言語を保存できませんでした。</string>
+    <string name="home_offline_content">オフラインパックを管理</string>
+    <string name="offline_title">オフラインコンテンツ</string>
+    <string name="offline_intro">通信なしで使えるコンテンツと保存済みパックを管理します。</string>
+    <string name="offline_loading">コンテンツパックを読み込んでいます…</string>
+    <string name="offline_empty">利用できるコンテンツパックはありません。</string>
+    <string name="offline_error">コンテンツパックを読み込めませんでした。</string>
+    <string name="offline_size_unknown">サイズ不明</string>
+    <string name="offline_core_title">基本の看板パック</string>
+    <string name="offline_pack_title">無料パック：%1$s</string>
+    <string name="offline_pack_details">看板 %1$d 枚 · %2$s</string>
+    <string name="offline_status_bundled">いつでもオフラインで利用可能</string>
+    <string name="offline_status_installed">オフライン用に保存済み</string>
+    <string name="offline_status_available">未ダウンロード</string>
+    <string name="offline_status_downloading">ダウンロード中…</string>
+    <string name="offline_status_failed">ダウンロードに失敗しました</string>
+    <string name="offline_status_removing">削除中…</string>
+    <string name="offline_status_remove_failed">パックを削除できませんでした</string>
+    <string name="offline_bundled_note">アプリに含まれているため削除できません。</string>
+    <string name="offline_remove">ダウンロードを削除</string>
+    <string name="offline_download_soon">ダウンロード機能は近日対応</string>
+    <string name="offline_retry_soon">再試行機能は近日対応</string>
 </resources>

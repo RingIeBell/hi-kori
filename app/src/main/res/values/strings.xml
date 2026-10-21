@@ -69,4 +69,25 @@
     <string name="onboarding_language_title">Display language</string>
     <string name="onboarding_continue">Continue</string>
     <string name="onboarding_error">We couldn’t save your language choice.</string>
+    <string name="home_offline_content">Manage offline packs</string>
+    <string name="offline_title">Offline content</string>
+    <string name="offline_intro">See what is available without a connection and manage saved packs.</string>
+    <string name="offline_loading">Loading content packs…</string>
+    <string name="offline_empty">No content packs are available.</string>
+    <string name="offline_error">Content packs could not be loaded.</string>
+    <string name="offline_size_unknown">Size unavailable</string>
+    <string name="offline_core_title">Core sign pack</string>
+    <string name="offline_pack_title">Free pack: %1$s</string>
+    <string name="offline_pack_details">%1$d signs · %2$s</string>
+    <string name="offline_status_bundled">Always available offline</string>
+    <string name="offline_status_installed">Saved for offline use</string>
+    <string name="offline_status_available">Not downloaded</string>
+    <string name="offline_status_downloading">Downloading…</string>
+    <string name="offline_status_failed">Download failed</string>
+    <string name="offline_status_removing">Removing…</string>
+    <string name="offline_status_remove_failed">Could not remove this pack</string>
+    <string name="offline_bundled_note">Included with the app and cannot be removed.</string>
+    <string name="offline_remove">Remove download</string>
+    <string name="offline_download_soon">Download available soon</string>
+    <string name="offline_retry_soon">Retry available soon</string>
 </resources>

@@ -212,6 +212,10 @@
           "items": {
             "$ref": "#/$defs/cardId"
           }
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }
