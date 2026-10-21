@@ -3,7 +3,7 @@
   "locale": "en",
   "cards": [
     {"id":"extra-04","koreanText":"공릉","label":"Gongneung Station","context":"Read this station name on the platform signs when you are traveling on Seoul Subway Line 7 to Gongneung."},
-    {"id":"extra-05","koreanText":"가락시장","label":"Garak Market Station","context":"This is the subway stop for Garak Market, one of Seoul’s large wholesale and public markets."},
+    {"id":"extra-05","koreanText":"가락시장","label":"Garak Market Station","context":"Use this subway stop for Garak Market, one of the largest wholesale and public markets in Seoul."},
     {"id":"extra-06","koreanText":"신사","label":"Sinsa Station","context":"Recognize this name on Line 3 signs for Sinsa, a neighborhood known for Garosu-gil’s shops and cafés."},
     {"id":"extra-07","koreanText":"강남","label":"Gangnam Station","context":"Follow this station name for Gangnam, a busy Seoul district with major shopping streets and office towers."},
     {"id":"extra-08","koreanText":"종로3가","label":"Jongno 3-ga Station","context":"This station name appears across several subway lines near Insadong, traditional shops, and historic sites."},
