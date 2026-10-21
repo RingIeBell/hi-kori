@@ -9,18 +9,19 @@ import org.junit.Test
 
 class CatalogManifestJsonParserTest {
     @Test
-    fun htmlCatalogMigration_containsAllSeventeenOrderedWordsAndLocalizations() {
+    fun bundledCatalog_containsAllEightyOrderedWordsAndLocalizations() {
         val json = File("src/main/assets/catalog/manifest.v1.json").readText()
         val manifest = CatalogManifestJsonParser.parse(json)
 
         assertEquals(
             listOf("호떡", "화장실", "명동역", "홍대입구역", "시장", "광화문역", "성수역", "여의도역", "핫도그", "출구", "환전", "약국", "택시", "카페", "삼겹살", "치킨", "한복"),
-            manifest.cards.sortedBy { it.order }.map { it.koreanText },
+            manifest.cards.sortedBy { it.order }.take(17).map { it.koreanText },
         )
-        assertEquals(17, manifest.cards.size)
+        assertEquals(80, manifest.cards.size)
+        assertEquals("종각", manifest.cards.maxBy { it.order }.koreanText)
         assertTrue(manifest.cards.all { "en" in it.meanings.keys.map { tag -> tag.value } && "ja" in it.meanings.keys.map { tag -> tag.value } })
         assertFalse(manifest.cards.any { it.koreanText == "포장" })
-        assertEquals(17, manifest.packs.single().cardIds.size)
+        assertEquals(80, manifest.packs.single { it.id.value == "core" }.cardIds.size)
         val validation = CatalogManifestValidator.validate(manifest, catalogMediaFiles())
         assertTrue(validation.isValid)
         assertFalse(validation.isReleaseReady)

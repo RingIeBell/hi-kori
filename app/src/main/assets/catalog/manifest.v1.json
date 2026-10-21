@@ -90,7 +90,6 @@
         "creator": "LERK",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-424-Myeongdong-station-entrance-02-20181124-082650.jpg",
         "licenseId": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "rightsStatus": "VERIFIED"
       }
     },
@@ -513,6 +512,1896 @@
         "licenseId": "UNVERIFIED",
         "rightsStatus": "REVIEW_REQUIRED"
       }
+    },
+    {
+      "id": "extra-01",
+      "order": 18,
+      "koreanText": "왕십리",
+      "romanizedPronunciation": "wang-sim-ni",
+      "meanings": {
+        "en": {
+          "label": "Wangsimni Station",
+          "context": "This station name appears on subway signs for Wangsimni, a major transfer point in eastern Seoul."
+        },
+        "ja": {
+          "label": "往十里駅",
+          "context": "ソウル東部の主要な乗換駅、往十里を示す駅名標です。路線を乗り換えるときにも目印になります。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-01-wangsimni.jpg",
+        "altText": "Wangsimni station name sign on a Line 2 platform.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-208-Wangsimni-station-sign-20180916-080526.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-02",
+      "order": 19,
+      "koreanText": "경복궁",
+      "romanizedPronunciation": "gyeong-bok-gung",
+      "meanings": {
+        "en": {
+          "label": "Gyeongbokgung Station",
+          "context": "On a subway sign, this name identifies the stop for Gyeongbokgung Palace and the surrounding historic district."
+        },
+        "ja": {
+          "label": "景福宮駅",
+          "context": "景福宮や周辺の歴史スポットへ行く際に利用する地下鉄の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-02-gyeongbokgung.jpg",
+        "altText": "Gyeongbokgung station name displayed above a subway platform.",
+        "focalPoint": [
+          0.5,
+          0.35
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-327-Gyeongbokgung-station-sign-20181126-084454.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-03",
+      "order": 20,
+      "koreanText": "구파발",
+      "romanizedPronunciation": "gu-pa-bal",
+      "meanings": {
+        "en": {
+          "label": "Gupabal Station",
+          "context": "This subway station serves Gupabal in northwest Seoul."
+        },
+        "ja": {
+          "label": "クパバル駅",
+          "context": "ソウル北西部のクパバル方面へ地下鉄で向かうときに見つける駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-03-gupabal.jpg",
+        "altText": "Large Korean Gupabal station name on an orange subway sign.",
+        "focalPoint": [
+          0.5,
+          0.4
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-320-Gupabal-station-sign-20191022-123304.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-04",
+      "order": 21,
+      "koreanText": "공릉",
+      "romanizedPronunciation": "gong-neung",
+      "meanings": {
+        "en": {
+          "label": "Gongneung Station",
+          "context": "Read this station name on the platform signs when you are traveling on Seoul Subway Line 7 to Gongneung."
+        },
+        "ja": {
+          "label": "孔陵駅",
+          "context": "ソウル地下鉄7号線の駅名です。コンヌン周辺へ向かうときに、ホームの案内表示で確認します。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-04-gongneung.jpg",
+        "altText": "Gongneung station name on a subway platform direction sign.",
+        "focalPoint": [
+          0.5,
+          0.35
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-716-Gongneung-station-sign-20181122-144504.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-05",
+      "order": 22,
+      "koreanText": "가락시장",
+      "romanizedPronunciation": "ga-rak-si-jang",
+      "meanings": {
+        "en": {
+          "label": "Garak Market Station",
+          "context": "Use this subway stop for Garak Market, one of the largest wholesale and public markets in Seoul."
+        },
+        "ja": {
+          "label": "可楽市場駅",
+          "context": "卸売市場や一般向け市場で知られる、ソウルのカラク市場へ行く際の最寄り駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-05-garak-market.jpg",
+        "altText": "Garak Market station name centered on a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-350-Garak-market-station-sign-20181124-163014.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-06",
+      "order": 23,
+      "koreanText": "신사",
+      "romanizedPronunciation": "sin-sa",
+      "meanings": {
+        "en": {
+          "label": "Sinsa Station",
+          "context": "Recognize this name on Line 3 signs for Sinsa, a neighborhood known for Garosu-gil’s shops and cafés."
+        },
+        "ja": {
+          "label": "新沙駅",
+          "context": "カロスキルのショップやカフェを訪れるときに便利な、地下鉄3号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-06-sinsa.jpg",
+        "altText": "Sinsa station name and neighboring station directions on a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-337-Sinsa-station-sign-20181125-095300.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-07",
+      "order": 24,
+      "koreanText": "강남",
+      "romanizedPronunciation": "gang-nam",
+      "meanings": {
+        "en": {
+          "label": "Gangnam Station",
+          "context": "Follow this station name for Gangnam, a busy Seoul district with major shopping streets and office towers."
+        },
+        "ja": {
+          "label": "江南駅",
+          "context": "大型商業施設やオフィスが集まる江南エリアで、乗り降りする駅を探す目印です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-07-gangnam.jpg",
+        "altText": "Gangnam station name clearly shown in the center of a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.4
+        ]
+      },
+      "source": {
+        "creator": "Aspere",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gangnam_Station_sign.jpg",
+        "licenseId": "CC0 1.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-08",
+      "order": 25,
+      "koreanText": "종로3가",
+      "romanizedPronunciation": "jong-no-sam-ga",
+      "meanings": {
+        "en": {
+          "label": "Jongno 3-ga Station",
+          "context": "This station name appears across several subway lines near Insadong, traditional shops, and historic sites."
+        },
+        "ja": {
+          "label": "鍾路3街駅",
+          "context": "仁寺洞や昔ながらの店へ行くときに使う、複数路線が乗り入れる駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-08-jongno-3ga.jpg",
+        "altText": "Jongno 3-ga station name and line information on a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "Ysjbserver",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Line_1_Jongno_3-ga_Station_sign.jpg",
+        "licenseId": "CC0 1.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-09",
+      "order": 26,
+      "koreanText": "석남",
+      "romanizedPronunciation": "seong-nam",
+      "meanings": {
+        "en": {
+          "label": "Seoknam Station",
+          "context": "Look for this name on Incheon Subway signs when heading to Seoknam in the city’s western district."
+        },
+        "ja": {
+          "label": "石南（ソクナム）駅",
+          "context": "仁川市にある地下鉄の駅名です。ソウル近郊を移動するとき、路線案内で見つけます。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-09-seoknam.jpg",
+        "altText": "Seoknam station name with nearby stations on a subway information screen.",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "Kth696586",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210522_7%ED%98%B8%EC%84%A0_%EC%84%9D%EB%82%A8%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg",
+        "licenseId": "CC BY-SA 3.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-10",
+      "order": 27,
+      "koreanText": "제천역",
+      "romanizedPronunciation": "je-cheon-yeok",
+      "meanings": {
+        "en": {
+          "label": "Jecheon Station",
+          "context": "This railway station sign identifies Jecheon, a city in North Chungcheong Province and a gateway to nearby lakes and mountains."
+        },
+        "ja": {
+          "label": "堤川駅",
+          "context": "忠清北道のチェチョン市にある鉄道駅です。湖や山の観光へ向かう際の起点になります。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-10-jecheon.jpg",
+        "altText": "Jecheon Station name sign above the station building entrance.",
+        "focalPoint": [
+          0.5,
+          0.2
+        ]
+      },
+      "source": {
+        "creator": "여행영화영우",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jecheonstation.jpg",
+        "licenseId": "CC BY-SA 3.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-11",
+      "order": 28,
+      "koreanText": "양산",
+      "romanizedPronunciation": "yang-san",
+      "meanings": {
+        "en": {
+          "label": "Yangsan Station",
+          "context": "The name marks a stop on Busan Metro Line 2 in Yangsan, a city just north of Busan."
+        },
+        "ja": {
+          "label": "梁山駅",
+          "context": "釜山の北にあるヤンサン市を走る釜山地下鉄2号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase18-11-yangsan.jpg",
+        "altText": "Yangsan station name on a tall vertical subway sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "JackHarkness",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BTC_Yangsan_station_nameplate_dscn0096.jpg",
+        "licenseId": "CC BY 2.5",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-12",
+      "order": 29,
+      "koreanText": "잠실",
+      "romanizedPronunciation": "jam-sil",
+      "meanings": {
+        "en": {
+          "label": "Jamsil Station",
+          "context": "Use this station name for Lotte World, Lotte World Tower, and the nearby sports complex in eastern Seoul."
+        },
+        "ja": {
+          "label": "蚕室駅",
+          "context": "ロッテワールドやロッテワールドタワー、蚕室総合運動場へ行くときに利用します。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-01.jpg",
+        "altText": "Jamsil station name sign on a Seoul subway platform.",
+        "focalPoint": [
+          0.5,
+          0.48
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-216-Jamsil-station-sign-20180914-141438.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-13",
+      "order": 30,
+      "koreanText": "신금호",
+      "romanizedPronunciation": "sin-geum-ho",
+      "meanings": {
+        "en": {
+          "label": "Singeumho Station",
+          "context": "This Line 5 station name helps you navigate the Geumho-dong area in central eastern Seoul."
+        },
+        "ja": {
+          "label": "新金湖駅",
+          "context": "ソウル東部のクムホドン周辺にある、地下鉄5号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-02.jpg",
+        "altText": "Large Singeumho station name in Hangul on a blue subway sign.",
+        "focalPoint": [
+          0.5,
+          0.35
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-538-Singeumho-station-sign-20180914-074500.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-14",
+      "order": 31,
+      "koreanText": "미아",
+      "romanizedPronunciation": "mi-a",
+      "meanings": {
+        "en": {
+          "label": "Mia Station",
+          "context": "Look for this name on Line 4 signs when traveling to the Mia neighborhood in northern Seoul."
+        },
+        "ja": {
+          "label": "弥阿駅",
+          "context": "ソウル北部のミア地区へ行く際、地下鉄4号線の案内で探す駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-03.jpg",
+        "altText": "Mia station name centered on a subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.56
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-415-Mia-station-sign-20181126-103434.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-15",
+      "order": 32,
+      "koreanText": "아현",
+      "romanizedPronunciation": "a-hyeon",
+      "meanings": {
+        "en": {
+          "label": "Ahyeon Station",
+          "context": "This Line 2 stop serves Ahyeon, between the central Seoul neighborhoods of City Hall and Hongdae."
+        },
+        "ja": {
+          "label": "阿峴駅",
+          "context": "アヒョン周辺へ向かうときに使う地下鉄2号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-04.jpg",
+        "altText": "Ahyeon station name on a green numbered subway sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-242-Ahyeon-station-sign-20181121-075034.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-16",
+      "order": 33,
+      "koreanText": "사당",
+      "romanizedPronunciation": "sa-dang",
+      "meanings": {
+        "en": {
+          "label": "Sadang Station",
+          "context": "Recognize this major transfer station name on Lines 2 and 4 in southern Seoul."
+        },
+        "ja": {
+          "label": "舎堂駅",
+          "context": "ソウル南部にある2号線と4号線の乗換駅です。路線図でもよく目にする駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-05.jpg",
+        "altText": "Sadang station name displayed prominently in Hangul on a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.35
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-433-Sadang-station-sign-20181121-132322.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-17",
+      "order": 34,
+      "koreanText": "종합운동장",
+      "romanizedPronunciation": "jong-hap-un-dong-jang",
+      "meanings": {
+        "en": {
+          "label": "Sports Complex Station",
+          "context": "This station name points to Seoul Sports Complex, home to Jamsil’s stadiums and large event venues."
+        },
+        "ja": {
+          "label": "総合運動場駅",
+          "context": "蚕室の競技場やイベント会場へ行くときに便利な、地下鉄の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-06.jpg",
+        "altText": "Sports Complex station sign with 종합운동장 clearly visible in Hangul.",
+        "focalPoint": [
+          0.48,
+          0.42
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-line-9-930-Sports-comlex-station-sign-20180914-143742.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-18",
+      "order": 35,
+      "koreanText": "올림픽공원",
+      "romanizedPronunciation": "ol-lim-pik-gong-won",
+      "meanings": {
+        "en": {
+          "label": "Olympic Park Station",
+          "context": "Follow this sign for Olympic Park, a large green space with museums, concert venues, and walking paths."
+        },
+        "ja": {
+          "label": "オリンピック公園駅",
+          "context": "広い公園や博物館、コンサート会場があるオリンピック公園の最寄り駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-07.jpg",
+        "altText": "Olympic Park station direction sign with 올림픽공원 in Hangul.",
+        "focalPoint": [
+          0.5,
+          0.48
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-P550-Olympic-park-station-sign-20180915-093312.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-19",
+      "order": 36,
+      "koreanText": "녹번",
+      "romanizedPronunciation": "nok-beon",
+      "meanings": {
+        "en": {
+          "label": "Nokbeon Station",
+          "context": "This Line 3 name identifies a stop in Eunpyeong, a residential district in northwest Seoul."
+        },
+        "ja": {
+          "label": "ノクポン駅",
+          "context": "ソウル北西部の恩平区にある駅です。3号線で移動するときにこの名前を探します。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-08.jpg",
+        "altText": "Nokbeon station name on a subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.56
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-323-Nokbeon-station-sign-20191022-130042.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-20",
+      "order": 37,
+      "koreanText": "용두",
+      "romanizedPronunciation": "yong-du",
+      "meanings": {
+        "en": {
+          "label": "Yongdu Station",
+          "context": "Read this station name on Line 2 when traveling around Yongdu-dong and nearby traditional markets."
+        },
+        "ja": {
+          "label": "龍頭駅",
+          "context": "ソウル東部のヨンドゥドンや近くの市場を訪れる際に使う、地下鉄2号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-09.jpg",
+        "altText": "Yongdu station name in Hangul on a Line 2 platform sign.",
+        "focalPoint": [
+          0.5,
+          0.58
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-211-3-Yongdu-station-sign-20181122-105650.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-21",
+      "order": 38,
+      "koreanText": "신도림",
+      "romanizedPronunciation": "sin-do-rim",
+      "meanings": {
+        "en": {
+          "label": "Sindorim Station",
+          "context": "This busy transfer station name is useful when changing between Seoul Subway Lines 1 and 2."
+        },
+        "ja": {
+          "label": "新道林駅",
+          "context": "地下鉄1号線と2号線を乗り換える人が多い、ソウルの主要駅のひとつです。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-10.jpg",
+        "altText": "Sindorim station name clearly printed on a green subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.58
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-234-Sindorim-station-sign-20181121-094120.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-22",
+      "order": 39,
+      "koreanText": "홍대입구",
+      "romanizedPronunciation": "hong-dae-ip-gu",
+      "meanings": {
+        "en": {
+          "label": "Hongik University Station",
+          "context": "The station name for Hongdae appears on several lines; use it for the neighborhood’s nightlife and shopping streets."
+        },
+        "ja": {
+          "label": "弘大入口駅",
+          "context": "弘大の繁華街へ向かうときに利用する駅です。複数路線の案内に表示されます。"
+        }
+      },
+      "image": {
+        "reference": "images/phase19-11.jpg",
+        "altText": "Hongik University station name displayed on a Line 2 platform sign.",
+        "focalPoint": [
+          0.5,
+          0.55
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-239-Hongik-university-station-sign-20181121-082818.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-23",
+      "order": 40,
+      "koreanText": "청량리",
+      "romanizedPronunciation": "cheong-nyang-ni",
+      "meanings": {
+        "en": {
+          "label": "Cheongnyangni Station",
+          "context": "This station name covers a major rail and subway hub, with trains connecting Seoul to destinations across Korea."
+        },
+        "ja": {
+          "label": "清凉里駅",
+          "context": "ソウル市内の地下鉄と地方へ向かう列車が集まる、交通の拠点となる駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-01.jpg",
+        "altText": "Cheongnyangni station name printed clearly on a subway station sign.",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-124-Cheongnyangni-station-sign-20191023-110238.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-24",
+      "order": 41,
+      "koreanText": "신림",
+      "romanizedPronunciation": "sil-lim",
+      "meanings": {
+        "en": {
+          "label": "Sillim Station",
+          "context": "This Line 2 station name is useful for Sillim’s busy restaurant streets and nearby Seoul National University."
+        },
+        "ja": {
+          "label": "新林駅",
+          "context": "飲食店が並ぶシルリムの繁華街や、近くのソウル大学方面へ行くときに使う2号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-02.jpg",
+        "altText": "Sillim station name in Hangul on a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-230-Sillim-station-sign-20181121-122304.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-25",
+      "order": 42,
+      "koreanText": "애오개",
+      "romanizedPronunciation": "ae-o-gae",
+      "meanings": {
+        "en": {
+          "label": "Aeogae Station",
+          "context": "Read this name on Line 5 signs for Aeogae, a stop between the Mapo and Ahyeon neighborhoods."
+        },
+        "ja": {
+          "label": "エオゲ駅",
+          "context": "孔徳駅と忠正路駅の間にある、地下鉄5号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-03.jpg",
+        "altText": "Aeogae station direction sign with 애오개 prominently written in Hangul.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-530-Aeogae-station-sign-20180915-134050.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-26",
+      "order": 43,
+      "koreanText": "연신내",
+      "romanizedPronunciation": "yeon-sin-nae",
+      "meanings": {
+        "en": {
+          "label": "Yeonsinnae Station",
+          "context": "This station serves as a convenient transfer between Seoul Subway Lines 3 and 6 in Eunpyeong."
+        },
+        "ja": {
+          "label": "延新内駅",
+          "context": "ソウル北西部で3号線と6号線を乗り換えるときに便利な駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-04.jpg",
+        "altText": "Yeonsinnae station name on a dark subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-614-Yeonsinnae-station-sign-20191021-092056.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-27",
+      "order": 44,
+      "koreanText": "선유도",
+      "romanizedPronunciation": "seon-yu-do",
+      "meanings": {
+        "en": {
+          "label": "Seonyudo Station",
+          "context": "Use this Line 9 stop for Seonyudo Park, a former water treatment site turned into a riverside park."
+        },
+        "ja": {
+          "label": "仙遊島駅",
+          "context": "かつての浄水場を再生したソニュド公園や、漢江沿いの散策路へ行く際の最寄り駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-05.jpg",
+        "altText": "Large Seonyudo station name on a subway sign with the surrounding station context visible.",
+        "focalPoint": [
+          0.5,
+          0.27
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-line-9-912-Seonyudo-station-sign-20180914-155750.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-28",
+      "order": 45,
+      "koreanText": "용답",
+      "romanizedPronunciation": "yong-dap",
+      "meanings": {
+        "en": {
+          "label": "Yongdap Station",
+          "context": "This name marks a stop on the Seongsu branch of Line 2 in eastern Seoul."
+        },
+        "ja": {
+          "label": "龍踏駅",
+          "context": "ソウル東部にある2号線聖水支線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-06.jpg",
+        "altText": "Yongdap station name on a subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.55
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-211-1-Yongdap-station-sign-20181122-101732.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-29",
+      "order": 46,
+      "koreanText": "태릉입구",
+      "romanizedPronunciation": "tae-reung-ip-gu",
+      "meanings": {
+        "en": {
+          "label": "Taereungipgu Station",
+          "context": "Recognize this transfer station on Lines 6 and 7 when traveling to northeast Seoul."
+        },
+        "ja": {
+          "label": "泰陵入口駅",
+          "context": "地下鉄6号線と7号線が接続する、ソウル北東部の乗換駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-07.jpg",
+        "altText": "Taereungipgu station name in Hangul on a green subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-717-Taereung-station-sign-20180914-101012.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-30",
+      "order": 47,
+      "koreanText": "길음",
+      "romanizedPronunciation": "gi-reum",
+      "meanings": {
+        "en": {
+          "label": "Gireum Station",
+          "context": "This Line 4 station name identifies a stop in Seongbuk, a residential area in northern Seoul."
+        },
+        "ja": {
+          "label": "吉音駅",
+          "context": "城北区のギルム地区へ向かうときに利用する、地下鉄4号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-08.jpg",
+        "altText": "Gireum station name on a subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.55
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-417-Gireum-station-sign-20181126-100324.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-31",
+      "order": 48,
+      "koreanText": "디지털미디어시티",
+      "romanizedPronunciation": "di-ji-teol-mi-di-eo-si-ti",
+      "meanings": {
+        "en": {
+          "label": "Digital Media City Station",
+          "context": "Look for this name when changing among Line 6, the Airport Railroad, and the Gyeongui-Jungang Line."
+        },
+        "ja": {
+          "label": "デジタルメディアシティ駅",
+          "context": "6号線や空港鉄道、京義・中央線への乗り換え案内で見つける駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-09.jpg",
+        "altText": "Digital Media City station name displayed on an orange subway sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-618-Digital-media-city-station-sign-20191022-092436.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-32",
+      "order": 49,
+      "koreanText": "독바위",
+      "romanizedPronunciation": "dok-ba-wi",
+      "meanings": {
+        "en": {
+          "label": "Dokbawi Station",
+          "context": "This Line 6 stop is a useful name to recognize when exploring Bukhansan’s foothills in Eunpyeong."
+        },
+        "ja": {
+          "label": "トクパウィ駅",
+          "context": "恩平区の北漢山のふもとを訪れる際に利用する、地下鉄6号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-10.jpg",
+        "altText": "Dokbawi station name on a gray subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-613-Dokbawi-station-sign-20191022-110122.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-33",
+      "order": 50,
+      "koreanText": "강변",
+      "romanizedPronunciation": "gang-byeon",
+      "meanings": {
+        "en": {
+          "label": "Gangbyeon Station",
+          "context": "This Line 2 station connects with the East Seoul Bus Terminal for intercity bus trips."
+        },
+        "ja": {
+          "label": "江辺駅",
+          "context": "東ソウル総合バスターミナルに隣接する、地下鉄2号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase20-11.jpg",
+        "altText": "Gangbyeon station name on a white subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-214-Gangbyeon-station-sign-20181121-163740.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-34",
+      "order": 51,
+      "koreanText": "서울",
+      "romanizedPronunciation": "seo-ul",
+      "meanings": {
+        "en": {
+          "label": "Seoul Station",
+          "context": "The name marks a major rail and subway hub for city trains, the airport railroad, and high-speed KTX services."
+        },
+        "ja": {
+          "label": "ソウル駅",
+          "context": "地下鉄や空港鉄道、KTXが集まる、韓国各地への移動に便利な大きな駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-01.jpg",
+        "altText": "Seoul station sign displaying 서울 in large Hangul lettering.",
+        "focalPoint": [
+          0.55,
+          0.4
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korail-P313-Seoul-station-sign-20191021-112136.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-35",
+      "order": 52,
+      "koreanText": "구로",
+      "romanizedPronunciation": "gu-ro",
+      "meanings": {
+        "en": {
+          "label": "Guro Station",
+          "context": "This Line 1 stop serves Guro, a district in southwestern Seoul with shopping and business areas."
+        },
+        "ja": {
+          "label": "九老駅",
+          "context": "ソウル南西部の九老エリアにある、地下鉄1号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-02.jpg",
+        "altText": "Guro station name centered on a Korail platform sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korail-141-Guro-station-sign-20191023-175124.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-36",
+      "order": 53,
+      "koreanText": "세류",
+      "romanizedPronunciation": "se-ryu",
+      "meanings": {
+        "en": {
+          "label": "Seryu Station",
+          "context": "Find this station name on Line 1 when traveling through the southern part of Suwon."
+        },
+        "ja": {
+          "label": "細柳駅",
+          "context": "水原市南部を通る1号線の駅名です。首都圏の郊外へ移動する際に目にします。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-03.jpg",
+        "altText": "Seryu station name on a blue Korail sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korail-P156-Seryu-station-sign-20191021-150304.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-37",
+      "order": 54,
+      "koreanText": "매봉",
+      "romanizedPronunciation": "mae-bong",
+      "meanings": {
+        "en": {
+          "label": "Maebong Station",
+          "context": "This Line 3 stop is a handy name to spot for the residential Dogok-dong area in southern Seoul."
+        },
+        "ja": {
+          "label": "梅峰駅",
+          "context": "ソウル南部の住宅街、道谷洞へ行くときに使う地下鉄3号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-04.jpg",
+        "altText": "Maebong station name on a subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.55
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-343-Maebong-station-sign-20181124-172704.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-38",
+      "order": 55,
+      "koreanText": "면목",
+      "romanizedPronunciation": "myeon-mok",
+      "meanings": {
+        "en": {
+          "label": "Myeonmok Station",
+          "context": "Follow this Line 7 station name for Myeonmok-dong, a neighborhood in northeastern Seoul."
+        },
+        "ja": {
+          "label": "面牧駅",
+          "context": "ソウル北東部のミョンモクドンにある、地下鉄7号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-05.jpg",
+        "altText": "Myeonmok station name on a green subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-721-Myeonmok-station-sign-20181123-091150.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-39",
+      "order": 56,
+      "koreanText": "녹천",
+      "romanizedPronunciation": "nok-cheon",
+      "meanings": {
+        "en": {
+          "label": "Nokcheon Station",
+          "context": "This Line 1 stop serves the Wolgye-dong area in northern Seoul."
+        },
+        "ja": {
+          "label": "鹿川駅",
+          "context": "ソウル北部のウォルゲドン周辺へ向かうとき、1号線の案内で探します。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-06.jpg",
+        "altText": "Nokcheon station name printed large on a blue platform sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korail-117-Nokcheon-station-sign-20181126-141630.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-40",
+      "order": 57,
+      "koreanText": "시청",
+      "romanizedPronunciation": "si-cheong",
+      "meanings": {
+        "en": {
+          "label": "City Hall Station",
+          "context": "This central Seoul station is served by Lines 1 and 2 and is close to Deoksugung Palace."
+        },
+        "ja": {
+          "label": "市庁駅",
+          "context": "ソウル中心部にあり、徳寿宮や市庁舎へ行くときに便利な駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-07.jpg",
+        "altText": "City Hall station name on a framed Seoul subway sign.",
+        "focalPoint": [
+          0.5,
+          0.32
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-132-City-hall-station-sign-20181126-073942.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-41",
+      "order": 58,
+      "koreanText": "종로5가",
+      "romanizedPronunciation": "jong-no-o-ga",
+      "meanings": {
+        "en": {
+          "label": "Jongno 5-ga Station",
+          "context": "This Line 1 stop is a useful landmark for Gwangjang Market and the traditional shops along Jongno."
+        },
+        "ja": {
+          "label": "鍾路5街駅",
+          "context": "広蔵市場や鍾路の昔ながらの商店を訪れる際の目印になる1号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-08.jpg",
+        "altText": "Jongno 5-ga station name on a white subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-129-Jongno-5ga-station-sign-20181122-114452.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-42",
+      "order": 59,
+      "koreanText": "상봉",
+      "romanizedPronunciation": "sang-bong",
+      "meanings": {
+        "en": {
+          "label": "Sangbong Station",
+          "context": "This northern Seoul station connects subway and regional rail services, including the Gyeongui-Jungang Line."
+        },
+        "ja": {
+          "label": "上鳳駅",
+          "context": "ソウル北部で地下鉄と京義・中央線などの鉄道を乗り換えられる駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-09.jpg",
+        "altText": "Sangbong station name written on a green subway sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-720-Sangbong-station-sign-20181122-155744.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-43",
+      "order": 60,
+      "koreanText": "석계",
+      "romanizedPronunciation": "seok-gye",
+      "meanings": {
+        "en": {
+          "label": "Seokgye Station",
+          "context": "This transfer point between Lines 1 and 6 serves the Seokgye area near the boundary of Nowon and Seongbuk."
+        },
+        "ja": {
+          "label": "石渓駅",
+          "context": "蘆原区と城北区の境に近い、1号線と6号線の乗換駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-10.jpg",
+        "altText": "Seokgye station name in large Hangul on an orange subway sign.",
+        "focalPoint": [
+          0.5,
+          0.48
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-644-Seokgye-station-sign-20180914-100302.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-44",
+      "order": 61,
+      "koreanText": "안암",
+      "romanizedPronunciation": "a-nam",
+      "meanings": {
+        "en": {
+          "label": "Anam Station",
+          "context": "This stop on Line 6 is close to Korea University and the lively student neighborhood around campus."
+        },
+        "ja": {
+          "label": "安岩駅",
+          "context": "高麗大学のキャンパスや学生街を訪れるときに便利な、地下鉄6号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase21-11.jpg",
+        "altText": "Anam station name on an orange numbered subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-639-Anam-station-sign-20181125-150738.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-45",
+      "order": 62,
+      "koreanText": "장한평",
+      "romanizedPronunciation": "jang-han-pyeong",
+      "meanings": {
+        "en": {
+          "label": "Janghanpyeong Station",
+          "context": "The station serves eastern Seoul’s Janghanpyeong area, known for its large used-car market."
+        },
+        "ja": {
+          "label": "長漢坪駅",
+          "context": "中古車市場で知られるソウル東部のチャンハンピョン地区にある駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-01.jpg",
+        "altText": "Janghanpyeong station name in Hangul on a framed subway sign.",
+        "focalPoint": [
+          0.5,
+          0.28
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-543-Janghanpyeong-station-sign-20180915-075902.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-46",
+      "order": 63,
+      "koreanText": "동대문역사문화공원",
+      "romanizedPronunciation": "dong-dae-mun-yeok-sa-mun-hwa-gong-won",
+      "meanings": {
+        "en": {
+          "label": "Dongdaemun History & Culture Park Station",
+          "context": "Look for this long station name to reach Dongdaemun Design Plaza, fashion markets, and nearby historic sites."
+        },
+        "ja": {
+          "label": "東大門歴史文化公園駅",
+          "context": "東大門デザインプラザやファッション市場、歴史スポットへ行くときの最寄り駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-02.jpg",
+        "altText": "Dongdaemun History and Culture Park station name displayed prominently in Hangul.",
+        "focalPoint": [
+          0.5,
+          0.27
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-sign-20181122-085026.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-47",
+      "order": 64,
+      "koreanText": "광명사거리",
+      "romanizedPronunciation": "gwang-myeong-sa-geo-ri",
+      "meanings": {
+        "en": {
+          "label": "Gwangmyeongsageori Station",
+          "context": "This Line 7 stop is a useful landmark for Gwangmyeong Traditional Market and the surrounding shopping streets."
+        },
+        "ja": {
+          "label": "クァンミョンサゴリ駅",
+          "context": "光明伝統市場や周辺の商店街へ向かう際に利用する、地下鉄7号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-03.jpg",
+        "altText": "Gwangmyeongsageori station name on a green direction sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-748-Gwangmyeongsageori-station-sign-20191023-163230.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-48",
+      "order": 65,
+      "koreanText": "동묘앞",
+      "romanizedPronunciation": "dong-myo-ap",
+      "meanings": {
+        "en": {
+          "label": "Dongmyo Station",
+          "context": "This station name points to Dongmyo Shrine and its well-known secondhand market in central Seoul."
+        },
+        "ja": {
+          "label": "東廟前駅",
+          "context": "東廟や、古着・骨董品を探す人でにぎわう蚤の市へ行くときに便利です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-04.jpg",
+        "altText": "Dongmyo-ap station name centered on a subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-127-Dongmyo-station-sign-20181125-170330.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-49",
+      "order": 66,
+      "koreanText": "금호",
+      "romanizedPronunciation": "geum-ho",
+      "meanings": {
+        "en": {
+          "label": "Geumho Station",
+          "context": "This Line 3 name identifies a stop in the hilly residential neighborhood of Geumho-dong."
+        },
+        "ja": {
+          "label": "金湖駅",
+          "context": "坂の多い住宅街、クムホドンにある地下鉄3号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-05.jpg",
+        "altText": "Geumho station name in large Hangul on a white subway sign.",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-334-Geumho-station-sign-20181125-091650.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-50",
+      "order": 67,
+      "koreanText": "화랑대",
+      "romanizedPronunciation": "hwa-rang-dae",
+      "meanings": {
+        "en": {
+          "label": "Hwarangdae Station",
+          "context": "The station is near the former Hwarangdae rail stop, now part of a popular walking trail and railway park."
+        },
+        "ja": {
+          "label": "花郎台駅",
+          "context": "廃線跡を生かした散策路や鉄道公園を訪れるときに利用する駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-06.jpg",
+        "altText": "Hwarangdae station name on an orange subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.48
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-646-Hwarangdae-station-sign-20181125-133956.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-51",
+      "order": 68,
+      "koreanText": "상수",
+      "romanizedPronunciation": "sang-su",
+      "meanings": {
+        "en": {
+          "label": "Sangsu Station",
+          "context": "Use this Line 6 stop for the cafés, small venues, and nightlife around the Hongdae area."
+        },
+        "ja": {
+          "label": "上水駅",
+          "context": "弘大エリアのカフェや小さなライブハウスを巡るなら、6号線のこの駅が便利です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-07.jpg",
+        "altText": "Sangsu station name on a dark Seoul subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.53
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-623-Sangsu-station-sign-20191022-080354.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-52",
+      "order": 69,
+      "koreanText": "미아사거리",
+      "romanizedPronunciation": "mi-a-sa-geo-ri",
+      "meanings": {
+        "en": {
+          "label": "Mia Sageori Station",
+          "context": "This Line 4 station serves a busy shopping and dining area in northern Seoul."
+        },
+        "ja": {
+          "label": "弥阿サゴリ駅",
+          "context": "ソウル北部のにぎやかなショッピング・飲食エリアにある4号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-08.jpg",
+        "altText": "Miasageori station name filling the center of a blue-framed sign.",
+        "focalPoint": [
+          0.5,
+          0.32
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-416-Miasageori-station-sign-20181126-101918.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-53",
+      "order": 70,
+      "koreanText": "마포",
+      "romanizedPronunciation": "ma-po",
+      "meanings": {
+        "en": {
+          "label": "Mapo Station",
+          "context": "The Line 5 stop is handy for Mapo’s riverside hotels, restaurants, and business district."
+        },
+        "ja": {
+          "label": "麻浦駅",
+          "context": "漢江沿いのホテルや飲食店、ビジネス街へ行くときに使う地下鉄5号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-09.jpg",
+        "altText": "Mapo station name in large Hangul on a framed subway sign.",
+        "focalPoint": [
+          0.5,
+          0.32
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-528-Mapo-station-sign-20180915-135704.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-54",
+      "order": 71,
+      "koreanText": "거여",
+      "romanizedPronunciation": "geo-yeo",
+      "meanings": {
+        "en": {
+          "label": "Geoyeo Station",
+          "context": "This Line 5 station name identifies a stop in Songpa, in southeastern Seoul."
+        },
+        "ja": {
+          "label": "巨余駅",
+          "context": "ソウル南東部の松坡区にある、地下鉄5号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-10.jpg",
+        "altText": "Geoyeo station name on a purple Seoul subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.53
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-P554-Geoyeo-station-sign-20180915-104214.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-55",
+      "order": 72,
+      "koreanText": "광나루",
+      "romanizedPronunciation": "gwang-na-ru",
+      "meanings": {
+        "en": {
+          "label": "Gwangnaru Station",
+          "context": "Follow this Line 5 name for Gwangnaru Hangang Park and the nearby riverside paths."
+        },
+        "ja": {
+          "label": "広渡口駅",
+          "context": "漢江公園や川沿いの遊歩道へ向かうときに目印になる駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase22-11.jpg",
+        "altText": "Gwangnaru station name on a blue subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-546-Gwangnaru-station-sign-20180914-111930.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-56",
+      "order": 73,
+      "koreanText": "신답",
+      "romanizedPronunciation": "sin-dap",
+      "meanings": {
+        "en": {
+          "label": "Sindap Station",
+          "context": "This small stop on Line 2’s Seongsu branch serves the Sindap area near Cheonggyecheon Stream."
+        },
+        "ja": {
+          "label": "新踏駅",
+          "context": "清渓川の近くにある、地下鉄2号線聖水支線の小さな駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-01.jpg",
+        "altText": "Sindap station name on a green Seoul subway platform sign.",
+        "focalPoint": [
+          0.5,
+          0.48
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-211-2-Sindap-station-sign-20181122-103946.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-57",
+      "order": 74,
+      "koreanText": "둔촌동",
+      "romanizedPronunciation": "dun-chon-dong",
+      "meanings": {
+        "en": {
+          "label": "Dunchon-dong Station",
+          "context": "The station serves a residential part of Gangdong, in eastern Seoul."
+        },
+        "ja": {
+          "label": "遁村洞駅",
+          "context": "ソウル東部の江東区にある住宅街へ行くときに利用します。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-02.jpg",
+        "altText": "Dunchon-dong station name in Hangul on a purple subway direction sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-P549-Dunchon-dong-station-sign-20180915-092620.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-58",
+      "order": 75,
+      "koreanText": "수유",
+      "romanizedPronunciation": "su-yu",
+      "meanings": {
+        "en": {
+          "label": "Suyu Station",
+          "context": "This Line 4 name is useful for Suyu’s traditional market streets and bus connections toward Bukhansan."
+        },
+        "ja": {
+          "label": "水踰駅",
+          "context": "伝統市場や北漢山方面へのバスを利用する際に便利な、4号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-03.jpg",
+        "altText": "Suyu station name printed on a blue-framed platform sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-414-Suyu-station-sign-20181126-105152.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-59",
+      "order": 76,
+      "koreanText": "을지로입구",
+      "romanizedPronunciation": "eul-ji-ro-ip-gu",
+      "meanings": {
+        "en": {
+          "label": "Euljiro 1-ga Station",
+          "context": "This central stop on Line 2 is close to Myeongdong, the Lotte department store, and major office streets."
+        },
+        "ja": {
+          "label": "乙支路入口駅",
+          "context": "明洞やロッテ百貨店、オフィス街に近いソウル中心部の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-04.jpg",
+        "altText": "Euljiro 1-ga station name in Hangul on a green Seoul subway sign.",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-202-Euljiro-1ga-station-sign-20181122-075402.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-60",
+      "order": 77,
+      "koreanText": "응암",
+      "romanizedPronunciation": "eung-am",
+      "meanings": {
+        "en": {
+          "label": "Eungam Station",
+          "context": "Look for this Line 6 station name at the start of the line’s one-way loop through northwest Seoul."
+        },
+        "ja": {
+          "label": "鷹岩駅",
+          "context": "ソウル北西部を一方向に巡る6号線のループ区間、その起点となる駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-05.jpg",
+        "altText": "Eungam station name in large white Hangul on an orange sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-610-Eungam-station-sign-20191022-100912.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-61",
+      "order": 78,
+      "koreanText": "구로디지털단지",
+      "romanizedPronunciation": "gu-ro-di-ji-teol-dan-ji",
+      "meanings": {
+        "en": {
+          "label": "Guro Digital Complex Station",
+          "context": "This Line 2 stop is a convenient sign to recognize for the offices and restaurants in Guro’s digital business district."
+        },
+        "ja": {
+          "label": "九老デジタル団地駅",
+          "context": "九老のIT企業や飲食店が集まるビジネス街へ行くときに使う2号線の駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-06.jpg",
+        "altText": "Guro Digital Complex station name on a green-framed subway sign.",
+        "focalPoint": [
+          0.5,
+          0.45
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-232-Guro-digital-complex-station-sign-20181121-113652.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-62",
+      "order": 79,
+      "koreanText": "혜화",
+      "romanizedPronunciation": "hye-hwa",
+      "meanings": {
+        "en": {
+          "label": "Hyehwa Station",
+          "context": "The station is the main subway stop for Daehangno, known for its small theaters and university arts scene."
+        },
+        "ja": {
+          "label": "恵化駅",
+          "context": "小劇場が集まる大学路や、学生街の芸術スポットを巡る際の最寄り駅です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-07.jpg",
+        "altText": "Hyehwa station name on a subway platform sign with nearby station labels.",
+        "focalPoint": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-420-Hyehwa-station-sign-20181126-094010.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
+    },
+    {
+      "id": "extra-63",
+      "order": 80,
+      "koreanText": "종각",
+      "romanizedPronunciation": "jong-gak",
+      "meanings": {
+        "en": {
+          "label": "Jonggak Station",
+          "context": "This Line 1 name marks a central Seoul stop near Bosingak Bell and the shops along Jongno."
+        },
+        "ja": {
+          "label": "鐘閣駅",
+          "context": "普信閣の鐘楼や鍾路の商店街を訪れるときに便利な、地下鉄1号線の駅名です。"
+        }
+      },
+      "image": {
+        "reference": "images/phase23-08.jpg",
+        "altText": "Jonggak station name in large Hangul on a subway sign.",
+        "focalPoint": [
+          0.5,
+          0.3
+        ]
+      },
+      "source": {
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-131-Jonggak-station-sign-20181125-171848.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "rightsStatus": "VERIFIED"
+      }
     }
   ],
   "packs": [
@@ -536,7 +2425,70 @@
         "vocab-14",
         "vocab-15",
         "vocab-16",
-        "vocab-17"
+        "vocab-17",
+        "extra-01",
+        "extra-02",
+        "extra-03",
+        "extra-04",
+        "extra-05",
+        "extra-06",
+        "extra-07",
+        "extra-08",
+        "extra-09",
+        "extra-10",
+        "extra-11",
+        "extra-12",
+        "extra-13",
+        "extra-14",
+        "extra-15",
+        "extra-16",
+        "extra-17",
+        "extra-18",
+        "extra-19",
+        "extra-20",
+        "extra-21",
+        "extra-22",
+        "extra-23",
+        "extra-24",
+        "extra-25",
+        "extra-26",
+        "extra-27",
+        "extra-28",
+        "extra-29",
+        "extra-30",
+        "extra-31",
+        "extra-32",
+        "extra-33",
+        "extra-34",
+        "extra-35",
+        "extra-36",
+        "extra-37",
+        "extra-38",
+        "extra-39",
+        "extra-40",
+        "extra-41",
+        "extra-42",
+        "extra-43",
+        "extra-44",
+        "extra-45",
+        "extra-46",
+        "extra-47",
+        "extra-48",
+        "extra-49",
+        "extra-50",
+        "extra-51",
+        "extra-52",
+        "extra-53",
+        "extra-54",
+        "extra-55",
+        "extra-56",
+        "extra-57",
+        "extra-58",
+        "extra-59",
+        "extra-60",
+        "extra-61",
+        "extra-62",
+        "extra-63"
       ]
     }
   ]
