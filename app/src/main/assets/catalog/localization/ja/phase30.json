@@ -3,7 +3,7 @@
   "locale": "ja",
   "cards": [
     {"id":"extra-24","koreanText":"신림","label":"新林駅","context":"飲食店が並ぶシルリムの繁華街や、近くのソウル大学方面へ行くときに使う2号線の駅です。"},
-    {"id":"extra-25","koreanText":"애오개","label":"エオゲ駅","context":"ソウルの麻浦とアヒョンの間にある、地下鉄5号線の駅名です。"},
+    {"id":"extra-25","koreanText":"애오개","label":"エオゲ駅","context":"孔徳駅と忠正路駅の間にある、地下鉄5号線の駅です。"},
     {"id":"extra-26","koreanText":"연신내","label":"延新内駅","context":"ソウル北西部で3号線と6号線を乗り換えるときに便利な駅です。"},
     {"id":"extra-27","koreanText":"선유도","label":"仙遊島駅","context":"かつての浄水場を再生したソニュド公園や、漢江沿いの散策路へ行く際の最寄り駅です。"},
     {"id":"extra-28","koreanText":"용답","label":"龍踏駅","context":"ソウル東部にある2号線聖水支線の駅です。"},
