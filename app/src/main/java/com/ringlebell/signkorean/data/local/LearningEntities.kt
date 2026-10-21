@@ -1,0 +1,72 @@
+package com.ringlebell.signkorean.data.local
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(
+    tableName = "favorites",
+    indices = [Index(value = ["addedAtEpochMillis"])],
+)
+data class FavoriteEntity(
+    @PrimaryKey val cardId: String,
+    val addedAtEpochMillis: Long,
+)
+
+@Entity(tableName = "learning_sessions")
+data class LearningSessionEntity(
+    @PrimaryKey val sessionId: String,
+    val currentIndex: Int,
+    val isCompleted: Boolean,
+    val startedAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long = startedAtEpochMillis,
+)
+
+@Entity(
+    tableName = "session_cards",
+    primaryKeys = ["sessionId", "cardId"],
+    indices = [Index(value = ["sessionId", "position"], unique = true)],
+    foreignKeys = [
+        ForeignKey(
+            entity = LearningSessionEntity::class,
+            parentColumns = ["sessionId"],
+            childColumns = ["sessionId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class SessionCardEntity(
+    val sessionId: String,
+    val cardId: String,
+    val position: Int,
+)
+
+@Entity(
+    tableName = "card_responses",
+    primaryKeys = ["sessionId", "cardId"],
+    foreignKeys = [
+        ForeignKey(
+            entity = SessionCardEntity::class,
+            parentColumns = ["sessionId", "cardId"],
+            childColumns = ["sessionId", "cardId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class CardResponseEntity(
+    val sessionId: String,
+    val cardId: String,
+    val response: String,
+    val answeredAtEpochMillis: Long,
+)
+
+@Entity(
+    tableName = "installed_packs",
+    indices = [Index(value = ["installedAtEpochMillis"])],
+)
+data class InstalledPackEntity(
+    @PrimaryKey val packId: String,
+    val version: String,
+    val installedAtEpochMillis: Long,
+)
