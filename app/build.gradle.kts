@@ -9,6 +9,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val packCatalogUrl = providers.gradleProperty("PACK_CATALOG_URL")
+    .orElse("https://raw.githubusercontent.com/RingIeBell/midterm/main/content-packs/index.json")
+
 android {
     namespace = "com.ringlebell.signkorean"
     compileSdk = 36
@@ -19,6 +22,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "PACK_CATALOG_URL", "\"${packCatalogUrl.get()}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -37,6 +41,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {

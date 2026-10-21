@@ -178,6 +178,8 @@ fun SignKoreanApp() {
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
                 onRemove = viewModel::remove,
+                onDownload = viewModel::download,
+                onCancelDownload = viewModel::cancelDownload,
                 onRetry = viewModel::refresh,
             )
         }
@@ -326,12 +328,22 @@ private fun OfflineContentDestination(
     uiState: com.ringlebell.signkorean.feature.offline.OfflineContentUiState,
     onBack: () -> Unit,
     onRemove: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit,
+    onDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit,
+    onCancelDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit,
     onRetry: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
-            OfflineContentScreen(uiState, onBack, onRemove, onRetry, Modifier.fillMaxWidth())
+            OfflineContentScreen(
+                uiState = uiState,
+                onBack = onBack,
+                onRemove = onRemove,
+                onRetry = onRetry,
+                modifier = Modifier.fillMaxWidth(),
+                onDownload = onDownload,
+                onCancelDownload = onCancelDownload,
+            )
         }
     }
 }

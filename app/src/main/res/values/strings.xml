@@ -62,7 +62,7 @@
     <string name="settings_about_title">About this app</string>
     <string name="settings_free_app">Sign Korean is free to use.</string>
     <string name="settings_privacy_title">Privacy</string>
-    <string name="settings_privacy_body">This version stores your learning progress, saved words, and settings on this device. It does not require an account or request network access.</string>
+    <string name="settings_privacy_body">Your learning progress, saved words, and settings stay on this device. Optional content packs are downloaded only when you choose to download them, over HTTPS. No account is required.</string>
     <string name="settings_language_title">App language</string>
     <string name="onboarding_title">Learn Korean from signs</string>
     <string name="onboarding_subtitle">Choose the language you want to learn with.</string>
@@ -88,6 +88,7 @@
     <string name="offline_status_remove_failed">Could not remove this pack</string>
     <string name="offline_bundled_note">Included with the app and cannot be removed.</string>
     <string name="offline_remove">Remove download</string>
-    <string name="offline_download_soon">Download available soon</string>
-    <string name="offline_retry_soon">Retry available soon</string>
+    <string name="offline_download">Download pack</string>
+    <string name="offline_cancel_download">Cancel download</string>
+    <string name="offline_retry_download">Retry download</string>
 </resources>

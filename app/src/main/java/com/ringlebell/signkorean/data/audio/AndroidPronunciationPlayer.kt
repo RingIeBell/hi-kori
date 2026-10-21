@@ -9,6 +9,7 @@ import android.speech.tts.UtteranceProgressListener
 import com.ringlebell.signkorean.domain.port.PronunciationPlayer
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
+import java.io.File
 import javax.inject.Inject
 
 class AndroidPronunciationPlayer @Inject constructor(
@@ -59,7 +60,14 @@ class AndroidPronunciationPlayer @Inject constructor(
                     }
                     true
                 }
-                context.assets.openFd(assetReference).use { descriptor ->
+                if (assetReference.startsWith("offline/")) {
+                    val relative = assetReference.removePrefix("offline/")
+                    require(relative.split('/').none { it.isBlank() || it == "." || it == ".." })
+                    val file = File(context.filesDir, "offline-packs/$relative").canonicalFile
+                    val root = File(context.filesDir, "offline-packs").canonicalFile
+                    require(file.canonicalPath.startsWith(root.canonicalPath + File.separator) && file.isFile)
+                    player.setDataSource(file.absolutePath)
+                } else context.assets.openFd(assetReference).use { descriptor ->
                     player.setDataSource(descriptor.fileDescriptor, descriptor.startOffset, descriptor.length)
                 }
                 player.prepareAsync()
@@ -151,5 +159,5 @@ class AndroidPronunciationPlayer @Inject constructor(
     }
 
     private fun String.isSafeAudioReference(): Boolean =
-        startsWith("audio/") && split('/').none { it.isBlank() || it == "." || it == ".." }
+        (startsWith("audio/") || startsWith("offline/")) && split('/').none { it.isBlank() || it == "." || it == ".." }
 }

@@ -31,6 +31,8 @@ fun OfflineContentScreen(
     onRemove: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    onDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit = {},
+    onCancelDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit = {},
 ) {
     Column(
         modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
@@ -51,14 +53,14 @@ fun OfflineContentScreen(
                 OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.home_retry)) }
             }
             is OfflineContentUiState.Ready -> uiState.items.forEach { item ->
-                PackCard(item, onRemove)
+                PackCard(item, onRemove, onDownload, onCancelDownload)
             }
         }
     }
 }
 
 @Composable
-private fun PackCard(item: OfflinePackItem, onRemove: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit) {
+private fun PackCard(item: OfflinePackItem, onRemove: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit, onDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit, onCancelDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit) {
     val locale = LocalConfiguration.current.locales.get(0)?.language ?: "en"
     val size = item.pack.sizeBytes?.let { bytes -> String.format(Locale.forLanguageTag(locale), "%.1f MB", bytes / 1_000_000.0) }
         ?: stringResource(R.string.offline_size_unknown)
@@ -75,11 +77,14 @@ private fun PackCard(item: OfflinePackItem, onRemove: (com.ringlebell.signkorean
         Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = if (item.isBundled) stringResource(R.string.offline_core_title)
-                else stringResource(R.string.offline_pack_title, item.pack.id.value),
+                else item.downloadable?.titles?.get(com.ringlebell.signkorean.domain.LocaleTag.from(locale.substringBefore('-')))
+                    ?: item.downloadable?.titles?.get(com.ringlebell.signkorean.domain.LocaleTag.from("en"))
+                    ?: stringResource(R.string.offline_pack_title, item.pack.id.value),
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(stringResource(R.string.offline_pack_details, item.pack.cardIds.size, size))
             Text(status, modifier = Modifier.testTag("pack-status-${item.pack.id.value}"), color = MaterialTheme.colorScheme.primary)
+            item.progress?.let { Text("${(it * 100).toInt()}%", modifier = Modifier.testTag("pack-progress-${item.pack.id.value}")) }
             if (item.isBundled) {
                 Text(stringResource(R.string.offline_bundled_note), style = MaterialTheme.typography.bodySmall)
             } else if (item.status == OfflinePackStatus.INSTALLED) {
@@ -88,12 +93,14 @@ private fun PackCard(item: OfflinePackItem, onRemove: (com.ringlebell.signkorean
                     modifier = Modifier.fillMaxWidth().testTag("remove-pack-${item.pack.id.value}"),
                 ) { Text(stringResource(R.string.offline_remove)) }
             } else if (item.status == OfflinePackStatus.NOT_INSTALLED) {
-                OutlinedButton(enabled = false, onClick = {}, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.offline_download_soon))
+                OutlinedButton(enabled = item.downloadable != null, onClick = { onDownload(item.pack.id) }, modifier = Modifier.fillMaxWidth().testTag("download-pack-${item.pack.id.value}")) {
+                    Text(stringResource(R.string.offline_download))
                 }
+            } else if (item.status == OfflinePackStatus.DOWNLOADING) {
+                OutlinedButton(onClick = { onCancelDownload(item.pack.id) }, modifier = Modifier.fillMaxWidth().testTag("cancel-download-${item.pack.id.value}")) { Text(stringResource(R.string.offline_cancel_download)) }
             } else if (item.status == OfflinePackStatus.FAILED) {
-                OutlinedButton(enabled = false, onClick = {}, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.offline_retry_soon))
+                OutlinedButton(enabled = item.downloadable != null, onClick = { onDownload(item.pack.id) }, modifier = Modifier.fillMaxWidth().testTag("retry-download-${item.pack.id.value}")) {
+                    Text(stringResource(R.string.offline_retry_download))
                 }
             } else if (item.status == OfflinePackStatus.REMOVE_FAILED) {
                 OutlinedButton(

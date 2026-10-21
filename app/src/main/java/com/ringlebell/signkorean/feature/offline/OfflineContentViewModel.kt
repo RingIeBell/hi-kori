@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.ringlebell.signkorean.domain.ContentPackId
 import com.ringlebell.signkorean.domain.catalog.CatalogPack
 import com.ringlebell.signkorean.domain.port.PackStore
+import com.ringlebell.signkorean.domain.port.PackDistribution
+import com.ringlebell.signkorean.domain.DownloadablePack
 import com.ringlebell.signkorean.domain.usecase.LoadCatalog
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -21,6 +23,8 @@ data class OfflinePackItem(
     val pack: CatalogPack,
     val status: OfflinePackStatus,
     val installedVersion: String? = null,
+    val downloadable: DownloadablePack? = null,
+    val progress: Float? = null,
 ) {
     val isBundled: Boolean get() = pack.id.value == CORE_PACK_ID
 }
@@ -49,7 +53,9 @@ internal fun mapOfflinePacks(
 class OfflineContentViewModel @Inject constructor(
     private val loadCatalog: LoadCatalog,
     private val packStore: PackStore,
+    private val distribution: PackDistribution,
 ) : ViewModel() {
+    private val downloads = mutableMapOf<ContentPackId, kotlinx.coroutines.Job>()
     private val _uiState = MutableStateFlow<OfflineContentUiState>(OfflineContentUiState.Loading)
     val uiState = _uiState.asStateFlow()
 
@@ -61,7 +67,12 @@ class OfflineContentViewModel @Inject constructor(
             try {
                 val manifest = withContext(Dispatchers.IO) { loadCatalog() }
                 val installed = withContext(Dispatchers.IO) { packStore.installedPackVersions() }
-                val items = mapOfflinePacks(manifest.packs, installed)
+                val releases = runCatching { distribution.availablePacks() }.getOrDefault(emptyList())
+                val releaseById = releases.associateBy { it.pack.id }
+                val packs = (manifest.packs + releases.map { it.pack }).distinctBy { it.id }
+                val items = mapOfflinePacks(packs, installed).map { item ->
+                    item.copy(downloadable = releaseById[item.pack.id])
+                }
                 _uiState.value = if (items.isEmpty()) OfflineContentUiState.Empty else OfflineContentUiState.Ready(items)
             } catch (cancellation: CancellationException) {
                 throw cancellation
@@ -80,9 +91,13 @@ class OfflineContentViewModel @Inject constructor(
         })
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) { packStore.remove(packId) }
+                withContext(Dispatchers.IO) { distribution.remove(packId) }
                 refresh()
             } catch (cancellation: CancellationException) {
+                val latest = _uiState.value as? OfflineContentUiState.Ready
+                if (latest != null) _uiState.value = latest.copy(items = latest.items.map {
+                    if (it.pack.id == packId) it.copy(status = OfflinePackStatus.NOT_INSTALLED, progress = null) else it
+                })
                 throw cancellation
             } catch (_: Exception) {
                 val latest = _uiState.value as? OfflineContentUiState.Ready ?: return@launch
@@ -92,6 +107,39 @@ class OfflineContentViewModel @Inject constructor(
             }
         }
     }
+
+    fun download(packId: ContentPackId) {
+        val ready = _uiState.value as? OfflineContentUiState.Ready ?: return
+        val item = ready.items.firstOrNull { it.pack.id == packId } ?: return
+        val release = item.downloadable ?: return
+        if (item.isBundled || item.status !in setOf(OfflinePackStatus.NOT_INSTALLED, OfflinePackStatus.FAILED)) return
+        _uiState.value = ready.copy(items = ready.items.map {
+            if (it.pack.id == packId) it.copy(status = OfflinePackStatus.DOWNLOADING, progress = 0f) else it
+        })
+        val job = viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { distribution.download(release) { progress ->
+                    viewModelScope.launch {
+                        val latest = _uiState.value as? OfflineContentUiState.Ready ?: return@launch
+                        _uiState.value = latest.copy(items = latest.items.map {
+                            if (it.pack.id == packId && it.status == OfflinePackStatus.DOWNLOADING) it.copy(progress = progress) else it
+                        })
+                    }
+                } }
+                refresh()
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (_: Exception) {
+                val latest = _uiState.value as? OfflineContentUiState.Ready ?: return@launch
+                _uiState.value = latest.copy(items = latest.items.map {
+                    if (it.pack.id == packId) it.copy(status = OfflinePackStatus.FAILED, progress = null) else it
+                })
+            } finally { downloads.remove(packId) }
+        }
+        downloads[packId] = job
+    }
+
+    fun cancelDownload(packId: ContentPackId) { downloads[packId]?.cancel() }
 }
 
 private const val CORE_PACK_ID = "core"

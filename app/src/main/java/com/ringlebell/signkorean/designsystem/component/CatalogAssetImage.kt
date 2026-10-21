@@ -2,6 +2,7 @@ package com.ringlebell.signkorean.designsystem.component
 
 import android.graphics.BitmapFactory
 import java.io.IOException
+import java.io.File
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -31,6 +32,17 @@ fun CatalogAssetImage(
     val image = produceState<ImageBitmap?>(initialValue = null, path) {
         value = withContext(Dispatchers.IO) {
             try {
+                if (path.startsWith("offline/")) {
+                    val relative = path.removePrefix("offline/")
+                    if (relative.split('/').any { it.isBlank() || it == "." || it == ".." }) return@withContext null
+                    val file = File(context.filesDir, "offline-packs/$relative").canonicalFile
+                    val root = File(context.filesDir, "offline-packs").canonicalFile
+                    if (!file.canonicalPath.startsWith(root.canonicalPath + File.separator)) return@withContext null
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeFile(file.absolutePath, bounds)
+                    val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / 1_600)
+                    return@withContext BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
+                }
                 val assetPath = "catalog/$path"
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, bounds) }
