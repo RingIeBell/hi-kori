@@ -6,7 +6,7 @@ Images were checked from the bundled files at full resolution and in a 4:3 conta
 | --- | --- | --- | --- |
 | vocab-01 | 호떡 | Adjusted | The word is on the yellow counter sign near the lower edge. Focus point moved to that sign so a future focal crop can retain it. |
 | life-1 | 화장실 | Pass | Korean restroom sign is visible on the station signboard. |
-| vocab-03 | 명동역 | Replace | The main marquee emphasizes `명동`; the full target appears only as small secondary text. |
+| vocab-03 | 명동역 | Replaced in Phase 36 | The new Commons entrance photo visibly reads `명동역 지하 쇼핑 센터`; the canopy is the focal point. |
 | vocab-04 | 홍대입구역 | Pass | Station name is readable on the entrance pillars and station sign. |
 | vocab-05 | 시장 | Pass | `광장시장` is prominent on the market exterior. |
 | vocab-06 | 광화문역 | Replace | The sign shows `광화문` with line/exit context, but not a clearly readable full `광화문역`. |
@@ -24,6 +24,6 @@ Images were checked from the bundled files at full resolution and in a 4:3 conta
 
 ## Follow-up
 
-Five cards need replacement before release: 명동역, 광화문역, 성수역, 핫도그, 출구. Their replacement must show the exact target word at readable size, without relying on nearby English text or inference. Phase 41 must verify the actual Compose crop at device aspect ratios.
+Four cards still need replacement before release: 광화문역, 성수역, 핫도그, 출구. Their replacement must show the exact target word at readable size, without relying on nearby English text or inference. Phase 41 must verify the actual Compose crop at device aspect ratios. The 명동역 replacement and image attribution are recorded in the Phase 36 QA report.
 
-Source and license status are separate from legibility. The manifest currently marks 11 of these 17 images `REVIEW_REQUIRED`; those need rights review before release even when the word is readable.
+Source and license status are separate from legibility. The manifest currently marks 10 of these 17 images `REVIEW_REQUIRED`; those need rights review before release even when the word is readable.

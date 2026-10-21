@@ -79,18 +79,19 @@
         }
       },
       "image": {
-        "reference": "images/myeongdong-sign-focus.jpg",
+        "reference": "images/myeongdong-station-entrance.jpg",
         "altText": "Prominent Myeongdong subway entrance name sign",
         "focalPoint": [
-          0.52,
-          0.28
+          0.5,
+          0.18
         ]
       },
       "source": {
-        "creator": "Myeongdong Head Spa photo contributor",
-        "sourceUrl": "https://www.myeongdongheadspa.com/",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "LERK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-424-Myeongdong-station-entrance-02-20181124-082650.jpg",
+        "licenseId": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
