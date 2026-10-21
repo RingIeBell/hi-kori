@@ -8,6 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Modifier
@@ -25,6 +29,8 @@ import com.ringlebell.signkorean.feature.home.HomeScreen
 import com.ringlebell.signkorean.feature.learning.LearningScreen
 import com.ringlebell.signkorean.feature.learning.LearningUiState
 import com.ringlebell.signkorean.feature.learning.LearningViewModel
+import com.ringlebell.signkorean.feature.favorites.FavoritesScreen
+import com.ringlebell.signkorean.feature.favorites.FavoritesViewModel
 
 @Composable
 fun SignKoreanApp() {
@@ -48,6 +54,7 @@ fun SignKoreanApp() {
                 onFavorites = { navController.navigate("favorites") { launchSingleTop = true } },
                 onSettings = { navController.navigate("settings") { launchSingleTop = true } },
                 onRetry = viewModel::refresh,
+                onScreenResume = viewModel::refresh,
             )
         }
         composable("learning/{sessionId}") {
@@ -64,8 +71,18 @@ fun SignKoreanApp() {
             )
         }
         composable("favorites") {
+            val viewModel: FavoritesViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsState()
+            FavoritesDestination(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpen = { id -> navController.navigate("favorite-detail/${id.value}") { launchSingleTop = true } },
+                onRemove = viewModel::remove,
+            )
+        }
+        composable("favorite-detail/{cardId}") {
             PlaceholderDestination(
-                title = stringResource(R.string.home_favorites_title),
+                title = stringResource(R.string.favorite_detail_soon),
                 onBack = { navController.popBackStack() },
             )
         }
@@ -114,7 +131,20 @@ private fun HomeDestination(
     onFavorites: () -> Unit,
     onSettings: () -> Unit,
     onRetry: () -> Unit,
+    onScreenResume: () -> Unit,
 ) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        var hasResumedOnce = false
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (hasResumedOnce) onScreenResume()
+                hasResumedOnce = true
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
         ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
@@ -127,6 +157,21 @@ private fun HomeDestination(
                 onRetry = onRetry,
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+    }
+}
+
+@Composable
+private fun FavoritesDestination(
+    uiState: com.ringlebell.signkorean.feature.favorites.FavoritesUiState,
+    onBack: () -> Unit,
+    onOpen: (com.ringlebell.signkorean.domain.SignCardId) -> Unit,
+    onRemove: (com.ringlebell.signkorean.domain.SignCardId) -> Unit,
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+            FavoritesScreen(uiState, onBack, onOpen, onRemove, Modifier.fillMaxWidth())
         }
     }
 }

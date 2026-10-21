@@ -38,4 +38,12 @@
     <string name="back_home">Back to home</string>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_loading">Loading favorites…</string>
+    <string name="favorites_empty_title">No favorite words yet</string>
+    <string name="favorites_empty_body">Star a word while you study to save it here.</string>
+    <string name="favorites_error">Favorites could not be loaded.</string>
+    <string name="favorites_count">%1$d saved words</string>
+    <string name="favorites_remove">Remove favorite</string>
+    <string name="favorite_detail_soon">Word details will be available soon</string>
 </resources>

@@ -27,7 +27,7 @@ class AppNavigationTest {
             composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
-        composeRule.onNodeWithText("Favorites will be available soon").assertIsDisplayed()
+        composeRule.onNodeWithText("Favorites").assertIsDisplayed()
         composeRule.onNodeWithText("Back to home").performClick()
 
         composeRule.onNodeWithContentDescription("Settings").performClick()
