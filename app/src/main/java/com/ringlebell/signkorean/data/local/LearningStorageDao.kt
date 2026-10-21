@@ -26,6 +26,9 @@ interface LearningStorageDao {
     @Query("SELECT * FROM learning_sessions WHERE sessionId = :sessionId")
     suspend fun getSession(sessionId: String): LearningSessionEntity?
 
+    @Query("SELECT * FROM learning_sessions WHERE isCompleted = 0 ORDER BY updatedAtEpochMillis DESC, sessionId DESC LIMIT 1")
+    suspend fun getLatestActiveSession(): LearningSessionEntity?
+
     @Query(
         "UPDATE learning_sessions SET currentIndex = :currentIndex, isCompleted = :isCompleted, " +
             "updatedAtEpochMillis = :updatedAtEpochMillis WHERE sessionId = :sessionId",

@@ -1,0 +1,167 @@
+package com.ringlebell.signkorean.domain.usecase
+
+import com.ringlebell.signkorean.domain.ContentPack
+import com.ringlebell.signkorean.domain.ContentPackId
+import com.ringlebell.signkorean.domain.LearningAction
+import com.ringlebell.signkorean.domain.LearningChoice
+import com.ringlebell.signkorean.domain.LearningResponse
+import com.ringlebell.signkorean.domain.LearningScreenState
+import com.ringlebell.signkorean.domain.LearningSession
+import com.ringlebell.signkorean.domain.LocaleTag
+import com.ringlebell.signkorean.domain.LocalizedMeaning
+import com.ringlebell.signkorean.domain.SessionId
+import com.ringlebell.signkorean.domain.SignCardId
+import com.ringlebell.signkorean.domain.catalog.CatalogCard
+import com.ringlebell.signkorean.domain.catalog.CatalogImage
+import com.ringlebell.signkorean.domain.catalog.CatalogManifest
+import com.ringlebell.signkorean.domain.catalog.CatalogPack
+import com.ringlebell.signkorean.domain.catalog.SourceAttribution
+import com.ringlebell.signkorean.domain.port.LearningProgressStore
+import com.ringlebell.signkorean.domain.port.PackStore
+import com.ringlebell.signkorean.domain.port.WordCatalog
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class LearningSessionUseCasesTest {
+    @Test
+    fun startsTheEntireEditorialDeckInOrderAndPersistsIt() = runBlocking {
+        val fixture = Fixture()
+
+        val started = fixture.start()
+
+        assertEquals(80, started.session.cardIds.size)
+        assertEquals(fixture.ids, started.session.cardIds)
+        assertEquals(0, started.session.currentIndex)
+        assertEquals(started.session, fixture.progress.latest)
+        assertEquals(1_000L, fixture.progress.startedAt)
+    }
+
+    @Test
+    fun notSureIsRestoredAsGuideAfterAppRestartThenNextCardResumes() = runBlocking {
+        val fixture = Fixture()
+        val question = fixture.start()
+
+        val guide = fixture.apply(question, LearningAction.NotSure(1_001))
+        val resumedGuide = fixture.resume()
+        assertTrue(guide.state is LearningScreenState.WordGuide)
+        assertEquals(guide.state, resumedGuide)
+        assertEquals(LearningChoice.NOT_SURE, fixture.progress.responses.single().choice)
+
+        val next = fixture.apply(guide.state, LearningAction.Next)
+        assertTrue(next.state is LearningScreenState.Question)
+        assertEquals(1, next.state.session.currentIndex)
+        assertEquals(next.state, fixture.resume())
+    }
+
+    @Test
+    fun knownAdvancesWithoutOpeningGuideAndRepeatedStaleResponseIsIgnored() = runBlocking {
+        val fixture = Fixture()
+        val question = fixture.start()
+
+        val first = fixture.apply(question, LearningAction.Known(1_001))
+        val repeated = fixture.apply(question, LearningAction.Known(1_002))
+
+        assertTrue(first.state is LearningScreenState.Question)
+        assertEquals(1, first.state.session.currentIndex)
+        assertEquals(first.state, repeated.state)
+        assertEquals(1, fixture.progress.responses.size)
+        assertEquals(LearningChoice.KNOWN, fixture.progress.responses.single().choice)
+    }
+
+    @Test
+    fun fullEightyCardRoundCompletesExactlyOnceAndHasNoActiveResume() = runBlocking {
+        val fixture = Fixture()
+        var state: LearningScreenState = fixture.start()
+        var timestamp = 2_000L
+
+        while (state is LearningScreenState.Question) {
+            val guide = fixture.apply(state, LearningAction.NotSure(timestamp++))
+            state = fixture.apply(guide.state, LearningAction.Next).state
+        }
+
+        assertTrue(state is LearningScreenState.Complete)
+        assertEquals(80, fixture.progress.responses.size)
+        assertEquals(80, fixture.progress.responses.map { it.cardId }.distinct().size)
+        assertNull(fixture.resume())
+    }
+
+    private class Fixture {
+        val ids = (1..80).map { SignCardId.from("word-${it.toString().padStart(3, '0')}") }
+        private val manifest = CatalogManifest(
+            schemaVersion = 1,
+            defaultLocale = LocaleTag.from("en"),
+            cards = ids.mapIndexed { index, id ->
+                CatalogCard(
+                    id = id,
+                    order = index,
+                    koreanText = "단어${index + 1}",
+                    romanizedPronunciation = "daneo-${index + 1}",
+                    meanings = mapOf(
+                        LocaleTag.from("en") to LocalizedMeaning(LocaleTag.from("en"), "Word ${index + 1}", "A sample word."),
+                        LocaleTag.from("ja") to LocalizedMeaning(LocaleTag.from("ja"), "単語${index + 1}", "単語の説明です。"),
+                    ),
+                    image = CatalogImage("images/word-${index + 1}.jpg", "Korean word sign"),
+                    source = SourceAttribution("Author", "https://example.org/image", "CC0"),
+                )
+            },
+            packs = listOf(CatalogPack(ContentPackId.from("core"), "1", ids)),
+        )
+        val progress = FakeProgressStore()
+        private val startSession = StartLearningSession(
+            catalog = object : WordCatalog {
+                override fun load() = manifest
+            },
+            packStore = FakePackStore(),
+            progressStore = progress,
+            sessionIdFactory = SessionIdFactory { SessionId.from("session-1") },
+            clock = EpochClock { 1_000L },
+        )
+        private val resumeSession = ResumeLearningSession(progress)
+        private val applyAction = ApplyLearningAction(progress, EpochClock { 1_500L })
+
+        suspend fun start() = startSession()
+        suspend fun resume() = resumeSession()
+        suspend fun apply(state: LearningScreenState, action: LearningAction) = applyAction(state, action)
+    }
+
+    private class FakePackStore : PackStore {
+        override suspend fun install(pack: ContentPack, installedAtEpochMillis: Long) = Unit
+        override suspend fun remove(packId: ContentPackId) = Unit
+        override suspend fun installedPackVersions(): Map<ContentPackId, String> = emptyMap()
+    }
+
+    private class FakeProgressStore : LearningProgressStore {
+        var latest: LearningSession? = null
+        var startedAt: Long? = null
+        val responses = mutableListOf<LearningResponse>()
+
+        override suspend fun startSession(session: LearningSession, startedAtEpochMillis: Long) {
+            latest = session
+            startedAt = startedAtEpochMillis
+            responses.clear()
+        }
+
+        override suspend fun saveProgress(session: LearningSession, updatedAtEpochMillis: Long) {
+            latest = session
+        }
+
+        override suspend fun getSession(sessionId: SessionId): LearningSession? = latest?.takeIf { it.id == sessionId }
+
+        override suspend fun getLatestActiveSession(): LearningSession? = latest?.takeUnless { it.isCompleted }
+
+        override suspend fun recordResponse(sessionId: SessionId, response: LearningResponse) {
+            responses.removeAll { it.cardId == response.cardId }
+            responses += response
+        }
+
+        override suspend fun saveTransition(session: LearningSession, response: LearningResponse, updatedAtEpochMillis: Long) {
+            latest = session
+            recordResponse(session.id, response)
+        }
+
+        override suspend fun getResponses(sessionId: SessionId): List<LearningResponse> = responses.toList()
+    }
+}

@@ -39,13 +39,48 @@ class RoomLearningProgressStore @Inject constructor(
     override suspend fun getSession(sessionId: SessionId): LearningSession? {
         val entity = dao.getSession(sessionId.value) ?: return null
         val cardIds = dao.getSessionCards(sessionId.value).map { SignCardId.from(it.cardId) }
-        return LearningSession(
-            id = SessionId.from(entity.sessionId),
-            cardIds = cardIds,
-            currentIndex = entity.currentIndex,
-            isCompleted = entity.isCompleted,
-        )
+        return entity.toDomain(cardIds)
     }
+
+    override suspend fun getLatestActiveSession(): LearningSession? {
+        val entity = dao.getLatestActiveSession() ?: return null
+        val cardIds = dao.getSessionCards(entity.sessionId).map { SignCardId.from(it.cardId) }
+        return entity.toDomain(cardIds)
+    }
+
+    override suspend fun saveTransition(
+        session: LearningSession,
+        response: LearningResponse,
+        updatedAtEpochMillis: Long,
+    ) {
+        require(updatedAtEpochMillis >= 0) { "Session update time must not be negative." }
+        require(response.cardId in session.cardIds) { "Response card must belong to the session." }
+        database.withTransaction {
+            check(
+                dao.updateSessionProgress(
+                    sessionId = session.id.value,
+                    currentIndex = session.currentIndex,
+                    isCompleted = session.isCompleted,
+                    updatedAtEpochMillis = updatedAtEpochMillis,
+                ) == 1,
+            ) { "Cannot update progress for a session that has not been started." }
+            dao.upsertResponse(
+                CardResponseEntity(
+                    sessionId = session.id.value,
+                    cardId = response.cardId.value,
+                    response = response.choice.name,
+                    answeredAtEpochMillis = response.answeredAtEpochMillis,
+                ),
+            )
+        }
+    }
+
+    private fun LearningSessionEntity.toDomain(cardIds: List<SignCardId>) = LearningSession(
+        id = SessionId.from(sessionId),
+        cardIds = cardIds,
+        currentIndex = currentIndex,
+        isCompleted = isCompleted,
+    )
 
     override suspend fun recordResponse(sessionId: SessionId, response: LearningResponse) {
         dao.upsertResponse(

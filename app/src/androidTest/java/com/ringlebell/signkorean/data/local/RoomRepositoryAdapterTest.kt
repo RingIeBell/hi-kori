@@ -15,6 +15,7 @@ import com.ringlebell.signkorean.domain.SignCardId
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,6 +67,26 @@ class RoomRepositoryAdapterTest {
         val response = LearningResponse(cardId, LearningChoice.NOT_SURE, answeredAtEpochMillis = 110)
         progressStore.recordResponse(sessionId, response)
         assertEquals(listOf(response), progressStore.getResponses(sessionId))
+    }
+
+    @Test
+    fun progressStoreAtomicallySavesResponseAndFindsOnlyActiveSessions() = runBlocking {
+        val sessionId = SessionId.from("session-active")
+        val firstCardId = SignCardId.from("vocab-01")
+        val secondCardId = SignCardId.from("vocab-02")
+        val session = LearningSession(sessionId, listOf(firstCardId, secondCardId))
+        progressStore.startSession(session, startedAtEpochMillis = 100)
+        val response = LearningResponse(firstCardId, LearningChoice.KNOWN, answeredAtEpochMillis = 110)
+        val advanced = session.copy(currentIndex = 1)
+
+        progressStore.saveTransition(advanced, response, updatedAtEpochMillis = 120)
+
+        assertEquals(advanced, progressStore.getLatestActiveSession())
+        assertEquals(listOf(response), progressStore.getResponses(sessionId))
+
+        val completed = advanced.copy(currentIndex = 2, isCompleted = true)
+        progressStore.saveProgress(completed, updatedAtEpochMillis = 130)
+        assertNull(progressStore.getLatestActiveSession())
     }
 
     @Test
