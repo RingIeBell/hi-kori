@@ -7,6 +7,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.ringlebell.signkorean.designsystem.SignKoreanTheme
 import com.ringlebell.signkorean.domain.ContentPackId
 import com.ringlebell.signkorean.domain.SignCardId
@@ -37,10 +40,13 @@ class OfflineContentScreenTest {
     fun installedOptionalPackCanBeRemovedAndEmptyStateIsClear() {
         val pack = CatalogPack(ContentPackId.from("street-food"), "1", listOf(SignCardId.from("food-1")), 1_048_576L)
         var removed: ContentPackId? = null
+        var uiState by mutableStateOf<OfflineContentUiState>(
+            OfflineContentUiState.Ready(listOf(OfflinePackItem(pack, OfflinePackStatus.INSTALLED))),
+        )
         composeRule.setContent {
             SignKoreanTheme {
                 OfflineContentScreen(
-                    OfflineContentUiState.Ready(listOf(OfflinePackItem(pack, OfflinePackStatus.INSTALLED))),
+                    uiState,
                     onBack = {}, onRemove = { removed = it }, onRetry = {},
                 )
             }
@@ -50,8 +56,8 @@ class OfflineContentScreenTest {
         composeRule.onNodeWithTag("remove-pack-street-food").performClick()
         assertEquals(pack.id, removed)
 
-        composeRule.setContent {
-            SignKoreanTheme { OfflineContentScreen(OfflineContentUiState.Empty, {}, {}, {}) }
+        composeRule.runOnIdle {
+            uiState = OfflineContentUiState.Empty
         }
         composeRule.onNodeWithTag("offline-empty").assertIsDisplayed()
     }

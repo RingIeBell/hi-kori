@@ -68,7 +68,7 @@ class LearningScreenTest {
     }
 
     @Test
-    fun knownAnswerCelebratesUnlessReduceMotionIsEnabled() {
+    fun knownAnswerCelebratesWhenReduceMotionIsDisabled() {
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             SignKoreanTheme {
@@ -76,12 +76,15 @@ class LearningScreenTest {
             }
         }
         composeRule.onNodeWithTag("answer-known").performClick()
+        composeRule.mainClock.advanceTimeByFrame()
         composeRule.onNodeWithTag("answer-confetti").assertIsDisplayed()
+    }
 
-        val reducedMotionQuestion = sampleQuestion().copy(reduceMotion = true)
+    @Test
+    fun knownAnswerSkipsCelebrationWhenReduceMotionIsEnabled() {
         composeRule.setContent {
             SignKoreanTheme {
-                LearningScreen(uiState = reducedMotionQuestion, onBack = {})
+                LearningScreen(uiState = sampleQuestion().copy(reduceMotion = true), onBack = {})
             }
         }
         composeRule.onNodeWithTag("answer-known").performClick()

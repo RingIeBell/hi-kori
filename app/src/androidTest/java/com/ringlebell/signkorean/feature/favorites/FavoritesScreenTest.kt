@@ -49,7 +49,7 @@ class FavoritesScreenTest {
         composeRule.onNodeWithText(card.koreanText).assertIsDisplayed()
         composeRule.onNodeWithTag("favorite-${card.id.value}").assertHasClickAction().performClick()
         assertEquals(card.id, opened)
-        composeRule.onNodeWithContentDescription("Remove favorite: ${card.koreanText}").performClick()
+        composeRule.onNodeWithContentDescription("Remove ${card.koreanText} from favorites").performClick()
         assertEquals(card.id, removed)
     }
 
