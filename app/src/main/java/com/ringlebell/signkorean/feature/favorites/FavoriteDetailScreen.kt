@@ -24,6 +24,7 @@ import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
 import com.ringlebell.signkorean.designsystem.component.FavoriteIconButton
 import com.ringlebell.signkorean.domain.LocaleTag
+import com.ringlebell.signkorean.designsystem.primaryLanguageCode
 
 @Composable
 fun FavoriteDetailScreen(
@@ -42,7 +43,7 @@ fun FavoriteDetailScreen(
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
         }
         is FavoriteDetailUiState.Ready -> {
-            val language = LocalConfiguration.current.locales.get(0)?.language ?: "en"
+            val language = LocalConfiguration.current.primaryLanguageCode()
             val meaning = uiState.card.meanings[LocaleTag.from(if (language == "ja") "ja" else "en")]
                 ?: uiState.card.meanings[LocaleTag.from("en")] ?: uiState.card.meanings.values.first()
             Column(
@@ -61,7 +62,7 @@ fun FavoriteDetailScreen(
                     )
                 }
                 CatalogAssetImage(
-                    path = uiState.card.image.reference.removePrefix("images/"),
+                    path = uiState.card.image.reference,
                     contentDescription = uiState.card.image.altText,
                     modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).testTag("favorite-detail-image"),
                     focalX = uiState.card.image.focalX,

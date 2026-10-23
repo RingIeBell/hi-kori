@@ -55,6 +55,7 @@ import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
 import com.ringlebell.signkorean.designsystem.component.FavoriteIconButton
 import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.catalog.CatalogCard
+import com.ringlebell.signkorean.designsystem.primaryLanguageCode
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
@@ -128,7 +129,7 @@ private fun WordGuideContent(
     onPlayPronunciation: () -> Unit,
     modifier: Modifier,
 ) {
-    val language = LocalConfiguration.current.locales.get(0)?.language ?: "en"
+    val language = LocalConfiguration.current.primaryLanguageCode()
     val meaning = state.card.meanings.entries.firstOrNull { it.key.language == language }?.value
         ?: state.card.meanings.entries.firstOrNull { it.key.language == "en" }?.value
         ?: state.card.meanings.values.first()
@@ -162,7 +163,7 @@ private fun WordGuideContent(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         ) {
             CatalogAssetImage(
-                path = state.card.image.reference.removePrefix("images/"),
+                path = state.card.image.reference,
                 contentDescription = state.card.image.altText,
                 modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).testTag("guide-image"),
                 focalX = state.card.image.focalX,
@@ -356,7 +357,7 @@ private fun LearningCardStack(
         ) {
             Column(Modifier.fillMaxSize()) {
                 CatalogAssetImage(
-                    path = currentCard.image.reference.removePrefix("images/"),
+                    path = currentCard.image.reference,
                     contentDescription = currentCard.image.altText,
                     modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).testTag("current-card-image"),
                     focalX = currentCard.image.focalX,

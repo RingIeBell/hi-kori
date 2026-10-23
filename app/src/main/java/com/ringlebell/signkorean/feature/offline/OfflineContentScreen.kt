@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ringlebell.signkorean.R
 import java.util.Locale
+import com.ringlebell.signkorean.designsystem.primaryLanguageCode
 
 @Composable
 fun OfflineContentScreen(
@@ -61,7 +62,7 @@ fun OfflineContentScreen(
 
 @Composable
 private fun PackCard(item: OfflinePackItem, onRemove: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit, onDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit, onCancelDownload: (com.ringlebell.signkorean.domain.ContentPackId) -> Unit) {
-    val locale = LocalConfiguration.current.locales.get(0)?.language ?: "en"
+    val locale = LocalConfiguration.current.primaryLanguageCode()
     val size = item.pack.sizeBytes?.let { bytes -> String.format(Locale.forLanguageTag(locale), "%.1f MB", bytes / 1_000_000.0) }
         ?: stringResource(R.string.offline_size_unknown)
     val status = when (item.status) {

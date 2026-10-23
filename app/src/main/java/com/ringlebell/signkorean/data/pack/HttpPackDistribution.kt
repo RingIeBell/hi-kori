@@ -1,6 +1,7 @@
 package com.ringlebell.signkorean.data.pack
 
 import android.content.Context
+import android.os.Build
 import com.ringlebell.signkorean.BuildConfig
 import com.ringlebell.signkorean.data.catalog.CatalogManifestJsonParser
 import com.ringlebell.signkorean.domain.ContentPack
@@ -52,7 +53,11 @@ class HttpPackArchiveSource @Inject constructor() : PackArchiveSource {
             try {
                 val code = connection.responseCode
                 require(code == HttpURLConnection.HTTP_OK) { "Pack download returned HTTP $code." }
-                val remoteSize = connection.contentLengthLong
+                val remoteSize = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    connection.contentLengthLong
+                } else {
+                    connection.contentLength.toLong()
+                }
                 require(remoteSize < 0 || remoteSize == expectedSizeBytes) { "Pack archive size did not match the index." }
                 var received = 0L
                 connection.inputStream.use { input ->

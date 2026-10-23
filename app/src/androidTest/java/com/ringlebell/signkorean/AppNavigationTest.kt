@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.Role
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
@@ -32,14 +34,14 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("current-card-image").assertIsDisplayed()
+        assertImageLoaded("current-card-image")
         composeRule.onNodeWithText("호떡").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("answer-not-sure").performScrollTo().performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("guide-image").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("guide-image").assertIsDisplayed()
+        assertImageLoaded("guide-image")
         composeRule.onNodeWithText("Sweet Korean pancake").performScrollTo().assertIsDisplayed()
     }
 
@@ -182,6 +184,9 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("Favorites, 1 saved").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("favorite-vocab-01").fetchSemanticsNodes().isNotEmpty()
@@ -191,7 +196,7 @@ class AppNavigationTest {
             composeRule.onAllNodesWithTag("favorite-detail-korean").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("favorite-detail-korean").assertIsDisplayed()
-        composeRule.onNodeWithTag("favorite-detail-image").assertIsDisplayed()
+        assertImageLoaded("favorite-detail-image")
         composeRule.onNodeWithTag("favorite-detail-meaning").assertIsDisplayed()
     }
 
@@ -211,4 +216,19 @@ class AppNavigationTest {
 
     private fun currentWord(): String = composeRule.onNodeWithTag("current-word")
         .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+
+    private fun assertImageLoaded(tag: String) {
+        val node = composeRule.onNodeWithTag(tag)
+        composeRule.waitUntil(10_000) {
+            runCatching {
+                node.fetchSemanticsNode().config[SemanticsProperties.Role] == Role.Image
+            }.getOrDefault(false)
+        }
+        node.assertIsDisplayed()
+        assertEquals(
+            "Expected $tag to contain a decoded image, not the placeholder surface",
+            Role.Image,
+            node.fetchSemanticsNode().config[SemanticsProperties.Role],
+        )
+    }
 }

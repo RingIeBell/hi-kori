@@ -62,8 +62,9 @@ fun SignKoreanApp() {
         AppUiState.Failed -> Text(stringResource(R.string.settings_error))
         is AppUiState.Ready -> {
             val baseContext = LocalContext.current
-            val configuration = remember(baseContext, state.settings.language) {
-                Configuration(baseContext.resources.configuration).apply {
+            val baseConfiguration = LocalConfiguration.current
+            val configuration = remember(baseConfiguration, state.settings.language) {
+                Configuration(baseConfiguration).apply {
                     setLocale(Locale.forLanguageTag(state.settings.language.value))
                 }
             }
@@ -247,12 +248,8 @@ private fun HomeDestination(
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
-        var hasResumedOnce = false
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                if (hasResumedOnce) onScreenResume()
-                hasResumedOnce = true
-            }
+            if (event == Lifecycle.Event.ON_RESUME) onScreenResume()
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }

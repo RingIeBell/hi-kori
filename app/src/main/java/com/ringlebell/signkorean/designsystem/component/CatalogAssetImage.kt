@@ -30,7 +30,7 @@ fun CatalogAssetImage(
 ) {
     val context = LocalContext.current
     val image = produceState<ImageBitmap?>(initialValue = null, path) {
-        value = withContext(Dispatchers.IO) {
+        val bitmap = withContext(Dispatchers.IO) {
             try {
                 if (path.startsWith("offline/")) {
                     val relative = path.removePrefix("offline/")
@@ -41,18 +41,19 @@ fun CatalogAssetImage(
                     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                     BitmapFactory.decodeFile(file.absolutePath, bounds)
                     val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / 1_600)
-                    return@withContext BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
+                    return@withContext BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
                 }
                 val assetPath = "catalog/$path"
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, bounds) }
                 val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / 1_600)
                 val options = BitmapFactory.Options().apply { inSampleSize = sample }
-                context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, options)?.asImageBitmap() }
+                context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, options) }
             } catch (_: IOException) {
                 null
             }
         }
+        value = bitmap?.asImageBitmap()
     }.value
     if (image == null) {
         Box(

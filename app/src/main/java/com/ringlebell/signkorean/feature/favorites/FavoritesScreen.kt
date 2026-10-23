@@ -29,6 +29,7 @@ import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
 import com.ringlebell.signkorean.domain.LocaleTag
 import com.ringlebell.signkorean.domain.SignCardId
+import com.ringlebell.signkorean.designsystem.primaryLanguageCode
 
 @Composable
 fun FavoritesScreen(
@@ -72,7 +73,7 @@ fun FavoritesScreen(
 
 @Composable
 private fun FavoriteRow(item: FavoriteListItem, onOpen: () -> Unit, onRemove: () -> Unit) {
-    val language = androidx.compose.ui.platform.LocalConfiguration.current.locales.get(0)?.language ?: "en"
+    val language = androidx.compose.ui.platform.LocalConfiguration.current.primaryLanguageCode()
     val removeLabel = stringResource(R.string.remove_favorite_for_word, item.card.koreanText)
     val meaning = item.card.meanings[LocaleTag.from(if (language == "ja") "ja" else "en")]
         ?: item.card.meanings[LocaleTag.from("en")]
@@ -83,7 +84,7 @@ private fun FavoriteRow(item: FavoriteListItem, onOpen: () -> Unit, onRemove: ()
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             CatalogAssetImage(
-                path = item.card.image.reference.removePrefix("images/"),
+                path = item.card.image.reference,
                 contentDescription = item.card.image.altText,
                 modifier = Modifier.size(width = 92.dp, height = 80.dp),
                 focalX = item.card.image.focalX,
