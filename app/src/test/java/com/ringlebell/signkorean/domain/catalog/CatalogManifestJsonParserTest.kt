@@ -20,6 +20,16 @@ class CatalogManifestJsonParserTest {
         assertEquals(80, manifest.cards.size)
         assertEquals("종각", manifest.cards.maxBy { it.order }.koreanText)
         assertTrue(manifest.cards.all { "en" in it.meanings.keys.map { tag -> tag.value } && "ja" in it.meanings.keys.map { tag -> tag.value } })
+        val orderedCards = manifest.cards.sortedBy { it.order }
+        assertEquals((0 until 80).toList(), orderedCards.map { it.order })
+        assertEquals(orderedCards.map { it.id }, manifest.packs.single { it.id.value == "core" }.cardIds)
+        assertTrue(orderedCards.all { card ->
+            card.koreanText.isNotBlank() && card.romanizedPronunciation.isNotBlank() &&
+                listOf("en", "ja").all { locale ->
+                    val meaning = card.meanings.entries.single { it.key.value == locale }.value
+                    meaning.label.isNotBlank() && meaning.context.isNotBlank()
+                }
+        })
         assertFalse(manifest.cards.any { it.koreanText == "포장" })
         assertEquals(80, manifest.packs.single { it.id.value == "core" }.cardIds.size)
         assertEquals(26312466L, manifest.packs.single { it.id.value == "core" }.sizeBytes)

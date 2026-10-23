@@ -34,4 +34,15 @@ class LocaleResolverTest {
             LocaleResolver.resolve(english, emptySet(), english)
         }
     }
+
+    @Test
+    fun languageMatchAndLastResortFallbackAreDeterministic() {
+        val englishGb = LocaleTag.from("en-GB")
+        val englishUs = LocaleTag.from("en-US")
+        val japanese = LocaleTag.from("ja")
+        val available = linkedSetOf(japanese, englishUs, englishGb)
+
+        assertEquals(englishGb, LocaleResolver.resolve(LocaleTag.from("en-AU"), available, japanese))
+        assertEquals(englishGb, LocaleResolver.resolve(LocaleTag.from("fr-FR"), available, LocaleTag.from("ko")))
+    }
 }
