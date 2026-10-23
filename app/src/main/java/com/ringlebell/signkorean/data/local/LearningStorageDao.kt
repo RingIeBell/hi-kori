@@ -59,7 +59,7 @@ interface LearningStorageDao {
     @Query("SELECT * FROM card_responses WHERE sessionId = :sessionId ORDER BY answeredAtEpochMillis, cardId")
     suspend fun getResponses(sessionId: String): List<CardResponseEntity>
 
-    @Insert(onConflict = OnConflictStrategy.ABORT)
+    @Upsert
     suspend fun installPack(pack: InstalledPackEntity)
 
     @Query("SELECT * FROM installed_packs ORDER BY installedAtEpochMillis, packId")

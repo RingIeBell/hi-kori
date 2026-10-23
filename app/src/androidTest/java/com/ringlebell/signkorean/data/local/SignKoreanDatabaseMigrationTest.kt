@@ -21,7 +21,11 @@ class SignKoreanDatabaseMigrationTest {
 
     @Test
     fun upgradesVersionOneToThreeAndAddsGuideDismissalDefault() {
-        helper.createDatabase(DATABASE_NAME, 1).close()
+        helper.createDatabase(DATABASE_NAME, 1).apply {
+            execSQL("INSERT INTO learning_sessions (sessionId, currentIndex, isCompleted, startedAtEpochMillis, updatedAtEpochMillis) VALUES ('session-v1', 2, 0, 100, 120)")
+            execSQL("INSERT INTO installed_packs (packId, version, installedAtEpochMillis) VALUES ('museum', '1.0', 110)")
+            close()
+        }
 
         val migrated = helper.runMigrationsAndValidate(
             DATABASE_NAME,
@@ -30,8 +34,18 @@ class SignKoreanDatabaseMigrationTest {
             SignKoreanDatabase.MIGRATION_1_2,
             SignKoreanDatabase.MIGRATION_2_3,
         )
-        migrated.query("SELECT guideDismissed FROM learning_sessions LIMIT 1").use { cursor ->
-            assertEquals(0, cursor.count)
+        migrated.query("SELECT sessionId, currentIndex, guideDismissed FROM learning_sessions").use { cursor ->
+            assertEquals(1, cursor.count)
+            assertEquals(true, cursor.moveToFirst())
+            assertEquals("session-v1", cursor.getString(0))
+            assertEquals(2, cursor.getInt(1))
+            assertEquals(0, cursor.getInt(2))
+        }
+        migrated.query("SELECT packId, version FROM installed_packs").use { cursor ->
+            assertEquals(1, cursor.count)
+            assertEquals(true, cursor.moveToFirst())
+            assertEquals("museum", cursor.getString(0))
+            assertEquals("1.0", cursor.getString(1))
         }
         migrated.close()
     }

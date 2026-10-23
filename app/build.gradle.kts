@@ -54,6 +54,8 @@ android {
             jvmTarget.set(JvmTarget.JVM_17)
         }
     }
+
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 }
 
 dependencies {

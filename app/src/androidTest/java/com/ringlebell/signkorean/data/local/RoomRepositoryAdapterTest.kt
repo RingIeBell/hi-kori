@@ -117,8 +117,10 @@ class RoomRepositoryAdapterTest {
     @Test
     fun packStorePersistsInstalledVersionAndRemoval() = runBlocking {
         val packId = ContentPackId.from("core")
-        packStore.install(ContentPack(packId, "2", listOf(SignCardId.from("vocab-01"))), installedAtEpochMillis = 100)
+        packStore.install(ContentPack(packId, "1", listOf(SignCardId.from("vocab-01"))), installedAtEpochMillis = 100)
+        packStore.install(ContentPack(packId, "2", listOf(SignCardId.from("vocab-01"))), installedAtEpochMillis = 200)
         assertEquals(mapOf(packId to "2"), packStore.installedPackVersions())
+        assertEquals(1, database.learningStorageDao().getInstalledPacks().size)
         packStore.remove(packId)
         assertEquals(emptyMap<ContentPackId, String>(), packStore.installedPackVersions())
     }
