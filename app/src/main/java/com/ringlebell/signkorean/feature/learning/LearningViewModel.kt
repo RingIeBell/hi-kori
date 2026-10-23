@@ -14,6 +14,7 @@ import com.ringlebell.signkorean.domain.usecase.ApplyLearningAction
 import com.ringlebell.signkorean.domain.usecase.EpochClock
 import com.ringlebell.signkorean.domain.usecase.LoadLearningCard
 import com.ringlebell.signkorean.domain.usecase.LoadLearningSummary
+import com.ringlebell.signkorean.domain.usecase.ResumeLearningSession
 import com.ringlebell.signkorean.domain.usecase.AddFavorite
 import com.ringlebell.signkorean.domain.usecase.RemoveFavorite
 import com.ringlebell.signkorean.domain.usecase.ListFavorites
@@ -60,6 +61,7 @@ class LearningViewModel @Inject constructor(
     private val loadLearningCard: LoadLearningCard,
     private val applyLearningAction: ApplyLearningAction,
     private val loadLearningSummary: LoadLearningSummary,
+    private val resumeLearningSession: ResumeLearningSession,
     private val listFavorites: ListFavorites,
     private val addFavorite: AddFavorite,
     private val removeFavorite: RemoveFavorite,
@@ -90,8 +92,17 @@ class LearningViewModel @Inject constructor(
         } else {
             viewModelScope.launch {
                 try {
-                    val content = withContext(Dispatchers.IO) { loadLearningCard(sessionId) }
-                    _uiState.value = content?.let { question(it.session) } ?: LearningUiState.Failed
+                    val restored = withContext(Dispatchers.IO) { resumeLearningSession(sessionId) }
+                    _uiState.value = when (restored) {
+                        null -> LearningUiState.Failed
+                        is LearningScreenState.Question -> question(restored.session)
+                        is LearningScreenState.WordGuide -> {
+                            val card = withContext(Dispatchers.IO) { loadLearningCard(sessionId)?.card }
+                                ?: error("The restored guide card is missing from the catalog.")
+                            wordGuide(restored.session, card)
+                        }
+                        is LearningScreenState.Complete -> completion(restored.session.id)
+                    }
                 } catch (cancellation: CancellationException) {
                     throw cancellation
                 } catch (_: Exception) {

@@ -17,6 +17,7 @@ class RoomLearningProgressStore @Inject constructor(
     override suspend fun startSession(session: LearningSession, startedAtEpochMillis: Long) {
         require(startedAtEpochMillis >= 0) { "Session start time must not be negative." }
         database.withTransaction {
+            dao.discardActiveSessions()
             dao.insertSession(session.toEntity(startedAtEpochMillis))
             dao.insertSessionCards(session.cardIds.mapIndexed { index, cardId ->
                 SessionCardEntity(session.id.value, cardId.value, index)
@@ -32,6 +33,7 @@ class RoomLearningProgressStore @Inject constructor(
                 currentIndex = session.currentIndex,
                 isCompleted = session.isCompleted,
                 updatedAtEpochMillis = updatedAtEpochMillis,
+                guideDismissed = session.guideDismissed,
             ) == 1,
         ) { "Cannot update progress for a session that has not been started." }
     }
@@ -62,6 +64,7 @@ class RoomLearningProgressStore @Inject constructor(
                     currentIndex = session.currentIndex,
                     isCompleted = session.isCompleted,
                     updatedAtEpochMillis = updatedAtEpochMillis,
+                    guideDismissed = session.guideDismissed,
                 ) == 1,
             ) { "Cannot update progress for a session that has not been started." }
             dao.upsertResponse(
@@ -80,6 +83,7 @@ class RoomLearningProgressStore @Inject constructor(
         cardIds = cardIds,
         currentIndex = currentIndex,
         isCompleted = isCompleted,
+        guideDismissed = guideDismissed,
     )
 
     override suspend fun recordResponse(sessionId: SessionId, response: LearningResponse) {
@@ -104,5 +108,6 @@ class RoomLearningProgressStore @Inject constructor(
         isCompleted = isCompleted,
         startedAtEpochMillis = timestamp,
         updatedAtEpochMillis = timestamp,
+        guideDismissed = guideDismissed,
     )
 }

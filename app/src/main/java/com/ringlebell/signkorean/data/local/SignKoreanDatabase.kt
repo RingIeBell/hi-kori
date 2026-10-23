@@ -14,7 +14,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         InstalledPackEntity::class,
         IssueReportEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class SignKoreanDatabase : RoomDatabase() {
@@ -29,6 +29,12 @@ abstract class SignKoreanDatabase : RoomDatabase() {
                         "`createdAtEpochMillis` INTEGER NOT NULL, `status` TEXT NOT NULL, PRIMARY KEY(`reportId`))",
                 )
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_issue_reports_createdAtEpochMillis` ON `issue_reports` (`createdAtEpochMillis`)")
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `learning_sessions` ADD COLUMN `guideDismissed` INTEGER NOT NULL DEFAULT 0")
             }
         }
     }

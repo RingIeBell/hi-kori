@@ -54,7 +54,7 @@ object StorageModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): SignKoreanDatabase =
         Room.databaseBuilder(context, SignKoreanDatabase::class.java, "sign-korean.db")
-            .addMigrations(SignKoreanDatabase.MIGRATION_1_2)
+            .addMigrations(SignKoreanDatabase.MIGRATION_1_2, SignKoreanDatabase.MIGRATION_2_3)
             .build()
 
     @Provides

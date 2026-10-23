@@ -8,6 +8,7 @@
     <string name="home_card_count">%1$d signs in your deck</string>
     <string name="home_start">Start all signs</string>
     <string name="home_starting">Getting your deck ready…</string>
+    <string name="home_start_fresh">Start a new session</string>
     <string name="home_continue">Continue learning</string>
     <string name="home_offline_note">Your learning deck is ready offline.</string>
     <string name="home_load_error">We couldn’t load your learning deck.</string>

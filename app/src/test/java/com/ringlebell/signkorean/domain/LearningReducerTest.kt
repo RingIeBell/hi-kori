@@ -56,7 +56,7 @@ class LearningReducerTest {
         val guide = LearningScreenState.WordGuide(session, first)
         val closed = LearningReducer.reduce(guide, LearningAction.CloseGuide)
 
-        assertEquals(LearningScreenState.Question(session, first), closed.state)
+        assertEquals(LearningScreenState.Question(session.copy(guideDismissed = true), first), closed.state)
         assertEquals(null, closed.response)
     }
 }

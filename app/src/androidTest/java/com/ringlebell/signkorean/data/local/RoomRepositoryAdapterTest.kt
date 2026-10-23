@@ -73,6 +73,28 @@ class RoomRepositoryAdapterTest {
     }
 
     @Test
+    fun startingFreshSessionReplacesThePreviousActiveSession() = runBlocking {
+        val firstId = SessionId.from("session-old")
+        val secondId = SessionId.from("session-new")
+        progressStore.startSession(LearningSession(firstId, listOf(SignCardId.from("word-old"))), 100)
+        progressStore.startSession(LearningSession(secondId, listOf(SignCardId.from("word-new"))), 101)
+
+        assertNull(progressStore.getSession(firstId))
+        assertEquals(secondId, progressStore.getLatestActiveSession()?.id)
+    }
+
+    @Test
+    fun progressStorePersistsDismissedGuideAcrossRestoration() = runBlocking {
+        val cardId = SignCardId.from("guide-word")
+        val sessionId = SessionId.from("guide-session")
+        progressStore.startSession(LearningSession(sessionId, listOf(cardId, SignCardId.from("next-word"))), 100)
+        val dismissed = LearningSession(sessionId, listOf(cardId, SignCardId.from("next-word")), guideDismissed = true)
+        progressStore.saveProgress(dismissed, 120)
+
+        assertEquals(dismissed, progressStore.getSession(sessionId))
+    }
+
+    @Test
     fun progressStoreAtomicallySavesResponseAndFindsOnlyActiveSessions() = runBlocking {
         val sessionId = SessionId.from("session-active")
         val firstCardId = SignCardId.from("vocab-01")

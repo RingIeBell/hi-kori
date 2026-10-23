@@ -65,14 +65,27 @@ class LearningSessionUseCasesTest {
 
         val guide = fixture.apply(question, LearningAction.NotSure(1_001))
         val resumedGuide = fixture.resume()
+        val resumedBySessionId = fixture.resume(question.session.id)
         assertTrue(guide.state is LearningScreenState.WordGuide)
         assertEquals(guide.state, resumedGuide)
+        assertEquals(guide.state, resumedBySessionId)
         assertEquals(LearningChoice.NOT_SURE, fixture.progress.responses.single().choice)
 
         val next = fixture.apply(guide.state, LearningAction.Next)
         assertTrue(next.state is LearningScreenState.Question)
         assertEquals(1, next.state.session.currentIndex)
         assertEquals(next.state, fixture.resume())
+    }
+
+    @Test
+    fun dismissedGuideRestoresAsTheQuestionInsteadOfOpeningAgain() = runBlocking {
+        val fixture = Fixture()
+        val question = fixture.start()
+        val guide = fixture.apply(question, LearningAction.NotSure(1_001)).state
+        val dismissed = fixture.apply(guide, LearningAction.CloseGuide)
+
+        assertTrue(dismissed.state is LearningScreenState.Question)
+        assertEquals(dismissed.state, fixture.resume())
     }
 
     @Test
@@ -182,7 +195,7 @@ class LearningSessionUseCasesTest {
         private val applyAction = ApplyLearningAction(progress, EpochClock { 1_500L })
 
         suspend fun start() = startSession()
-        suspend fun resume() = resumeSession()
+        suspend fun resume(sessionId: SessionId? = null) = resumeSession(sessionId)
         suspend fun apply(state: LearningScreenState, action: LearningAction) = applyAction(state, action)
         suspend fun summary(id: SessionId) = LoadLearningSummary(progress)(id)
     }

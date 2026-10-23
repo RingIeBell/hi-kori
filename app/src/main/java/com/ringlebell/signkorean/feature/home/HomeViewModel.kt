@@ -43,12 +43,14 @@ class HomeViewModel @Inject constructor(
 
     fun startLearning(onReady: (SessionId) -> Unit) {
         viewModelScope.launch {
-            val ready = _uiState.value as? HomeUiState.Ready ?: return@launch
-            if (ready.isStarting) return@launch
-            _uiState.value = ready.copy(isStarting = true)
+            val previous = _uiState.value
+            val ready = previous as? HomeUiState.Ready
+            if (ready?.isStarting == true || (ready == null && previous !is HomeUiState.Failed)) return@launch
+            _uiState.value = ready?.copy(isStarting = true) ?: HomeUiState.Loading
             try {
                 val state = withContext(Dispatchers.IO) { startSession() }
-                _uiState.value = ready.copy(canResume = true)
+                if (ready != null) _uiState.value = ready.copy(canResume = true, isStarting = false)
+                else refresh()
                 onReady(state.session.id)
             } catch (cancellation: CancellationException) {
                 throw cancellation

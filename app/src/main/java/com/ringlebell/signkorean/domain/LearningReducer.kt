@@ -55,7 +55,7 @@ object LearningReducer {
             LearningResponse(state.cardId, LearningChoice.KNOWN, action.answeredAtEpochMillis),
         )
         is LearningAction.NotSure -> LearningReduction(
-            LearningScreenState.WordGuide(state.session, state.cardId),
+            LearningScreenState.WordGuide(state.session.copy(guideDismissed = false), state.cardId),
             LearningResponse(state.cardId, LearningChoice.NOT_SURE, action.answeredAtEpochMillis),
         )
         LearningAction.Next, LearningAction.CloseGuide -> LearningReduction(state)
@@ -66,7 +66,9 @@ object LearningReducer {
         action: LearningAction,
     ): LearningReduction = when (action) {
         LearningAction.Next -> LearningReduction(advance(state.session))
-        LearningAction.CloseGuide -> LearningReduction(LearningScreenState.Question(state.session, state.cardId))
+        LearningAction.CloseGuide -> LearningReduction(
+            LearningScreenState.Question(state.session.copy(guideDismissed = true), state.cardId),
+        )
         is LearningAction.Known, is LearningAction.NotSure -> LearningReduction(state)
     }
 
@@ -74,10 +76,10 @@ object LearningReducer {
         val nextIndex = session.currentIndex + 1
         if (nextIndex == session.cardIds.size) {
             return LearningScreenState.Complete(
-                session.copy(currentIndex = nextIndex, isCompleted = true),
+                session.copy(currentIndex = nextIndex, isCompleted = true, guideDismissed = false),
             )
         }
-        val nextSession = session.copy(currentIndex = nextIndex)
+        val nextSession = session.copy(currentIndex = nextIndex, guideDismissed = false)
         return LearningScreenState.Question(nextSession, nextSession.cardIds[nextIndex])
     }
 }

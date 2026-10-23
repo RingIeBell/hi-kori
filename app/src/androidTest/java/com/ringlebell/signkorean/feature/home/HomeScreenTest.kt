@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithTag
 import com.ringlebell.signkorean.designsystem.SignKoreanTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -40,5 +41,25 @@ class HomeScreenTest {
         composeRule.onNodeWithText("Manage offline packs").performClick()
 
         assertEquals(listOf("start", "continue", "favorites", "settings", "offline"), actions)
+    }
+
+    @Test
+    fun recoveryFailureOffersRetryAndSafeFreshSession() {
+        val actions = mutableListOf<String>()
+        composeRule.setContent {
+            SignKoreanTheme {
+                HomeScreen(
+                    uiState = HomeUiState.Failed,
+                    onStartLearning = { actions += "fresh" },
+                    onContinueLearning = {},
+                    onOpenFavorites = {},
+                    onOpenSettings = {},
+                    onManageOffline = {},
+                    onRetry = { actions += "retry" },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("home-start-fresh").assertIsDisplayed().performClick()
+        assertEquals(listOf("fresh"), actions)
     }
 }

@@ -5,6 +5,7 @@ data class LearningSession(
     val cardIds: List<SignCardId>,
     val currentIndex: Int = 0,
     val isCompleted: Boolean = false,
+    val guideDismissed: Boolean = false,
 ) {
     init {
         require(cardIds.isNotEmpty()) { "A learning session must contain at least one card." }

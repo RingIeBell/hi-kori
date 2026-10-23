@@ -54,8 +54,10 @@ class StartLearningSession(
 class ResumeLearningSession(
     private val progressStore: LearningProgressStore,
 ) {
-    suspend operator fun invoke(): LearningScreenState? {
-        val session = progressStore.getLatestActiveSession() ?: return null
+    suspend operator fun invoke(sessionId: SessionId? = null): LearningScreenState? {
+        val session = (if (sessionId == null) progressStore.getLatestActiveSession() else progressStore.getSession(sessionId))
+            ?: return null
+        if (session.isCompleted) return LearningScreenState.Complete(session)
         return session.toScreenState(progressStore.getResponses(session.id))
     }
 }
@@ -89,7 +91,7 @@ private fun LearningSession.toScreenState(responses: List<LearningResponse>): Le
     if (isCompleted) return LearningScreenState.Complete(this)
     val currentCardId: SignCardId = cardIds[currentIndex]
     val currentResponse = responses.lastOrNull { it.cardId == currentCardId }
-    return if (currentResponse?.choice == LearningChoice.NOT_SURE) {
+    return if (currentResponse?.choice == LearningChoice.NOT_SURE && !guideDismissed) {
         LearningScreenState.WordGuide(this, currentCardId)
     } else {
         LearningScreenState.Question(this, currentCardId)

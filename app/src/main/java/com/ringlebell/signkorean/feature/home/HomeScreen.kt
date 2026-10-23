@@ -102,6 +102,9 @@ fun HomeScreen(
             HomeUiState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.home_load_error), color = MaterialTheme.colorScheme.error)
                 OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.home_retry)) }
+                Button(onClick = onStartLearning, modifier = Modifier.fillMaxWidth().testTag("home-start-fresh")) {
+                    Text(stringResource(R.string.home_start_fresh))
+                }
             }
             is HomeUiState.Ready -> {
                 Text(

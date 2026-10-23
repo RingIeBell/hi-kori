@@ -29,15 +29,19 @@ interface LearningStorageDao {
     @Query("SELECT * FROM learning_sessions WHERE isCompleted = 0 ORDER BY updatedAtEpochMillis DESC, sessionId DESC LIMIT 1")
     suspend fun getLatestActiveSession(): LearningSessionEntity?
 
+    @Query("DELETE FROM learning_sessions WHERE isCompleted = 0")
+    suspend fun discardActiveSessions()
+
     @Query(
         "UPDATE learning_sessions SET currentIndex = :currentIndex, isCompleted = :isCompleted, " +
-            "updatedAtEpochMillis = :updatedAtEpochMillis WHERE sessionId = :sessionId",
+            "updatedAtEpochMillis = :updatedAtEpochMillis, guideDismissed = :guideDismissed WHERE sessionId = :sessionId",
     )
     suspend fun updateSessionProgress(
         sessionId: String,
         currentIndex: Int,
         isCompleted: Boolean,
         updatedAtEpochMillis: Long,
+        guideDismissed: Boolean,
     ): Int
 
     @Insert(onConflict = OnConflictStrategy.ABORT)

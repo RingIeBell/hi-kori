@@ -1,6 +1,7 @@
 package com.ringlebell.signkorean.data.local
 
 import androidx.room.Entity
+import androidx.room.ColumnInfo
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -21,6 +22,7 @@ data class LearningSessionEntity(
     val isCompleted: Boolean,
     val startedAtEpochMillis: Long,
     val updatedAtEpochMillis: Long = startedAtEpochMillis,
+    @ColumnInfo(defaultValue = "0") val guideDismissed: Boolean = false,
 )
 
 @Entity(
