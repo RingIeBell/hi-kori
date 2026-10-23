@@ -78,9 +78,9 @@ fun HomeScreen(
         ) {
             Box {
                 CatalogAssetImage(
-                    path = "images/market-sign.png",
+                    path = "images/phase63-market.png",
                     contentDescription = stringResource(R.string.home_hero_description),
-                    modifier = Modifier.fillMaxWidth().height(250.dp),
+                    modifier = Modifier.fillMaxWidth().height(250.dp).testTag("home-hero-image"),
                 )
                 Surface(
                     modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth(),

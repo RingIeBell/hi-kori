@@ -24,6 +24,7 @@ class AppNavigationTest {
     fun launch_opensHomeDestination() {
         completeOnboardingIfNeeded()
         composeRule.onNodeWithText("Learn Korean signs").assertIsDisplayed()
+        assertImageLoaded("home-hero-image")
     }
 
     @Test
