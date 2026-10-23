@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.semantics.SemanticsProperties
 import org.junit.Rule
 import org.junit.Test
@@ -21,6 +22,25 @@ class AppNavigationTest {
     fun launch_opensHomeDestination() {
         completeOnboardingIfNeeded()
         composeRule.onNodeWithText("Learn Korean signs").assertIsDisplayed()
+    }
+
+    @Test
+    fun offlineLaunchShowsBundledDeckAndLocalSignImages() {
+        completeOnboardingIfNeeded()
+        composeRule.onNodeWithText("Your learning deck is ready offline.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("current-card-image").assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("answer-not-sure").performScrollTo().performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("guide-image").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("guide-image").assertIsDisplayed()
+        composeRule.onNodeWithText("Sweet Korean pancake").performScrollTo().assertIsDisplayed()
     }
 
     @Test
