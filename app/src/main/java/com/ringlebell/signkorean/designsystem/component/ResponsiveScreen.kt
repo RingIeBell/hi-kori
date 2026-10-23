@@ -18,6 +18,7 @@ import com.ringlebell.signkorean.designsystem.SignKoreanDimensions
 @Composable
 fun ResponsiveScreen(
     modifier: Modifier = Modifier,
+    scrollable: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     BoxWithConstraints(
@@ -25,12 +26,12 @@ fun ResponsiveScreen(
         contentAlignment = Alignment.TopCenter,
     ) {
         val contentWidth = maxWidth.coerceAtMost(640.dp)
+        val columnModifier = Modifier
+            .width(contentWidth)
+            .fillMaxHeight()
+            .padding(horizontal = SignKoreanDimensions.ScreenPadding, vertical = 16.dp)
         Column(
-            modifier = Modifier
-                .width(contentWidth)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = SignKoreanDimensions.ScreenPadding, vertical = 16.dp),
+            modifier = if (scrollable) columnModifier.verticalScroll(rememberScrollState()) else columnModifier,
             content = content,
         )
     }

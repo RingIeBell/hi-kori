@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import android.content.res.Configuration
+import android.view.ContextThemeWrapper
 import java.util.Locale
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -67,7 +68,9 @@ fun SignKoreanApp() {
                 }
             }
             val localizedContext = remember(baseContext, configuration) {
-                baseContext.createConfigurationContext(configuration)
+                ContextThemeWrapper(baseContext, baseContext.theme).apply {
+                    applyOverrideConfiguration(configuration)
+                }
             }
             val navController = rememberNavController()
             CompositionLocalProvider(
@@ -293,7 +296,7 @@ private fun FavoritesDestination(
     }
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
-        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding), scrollable = false) {
             FavoritesScreen(uiState, onBack, onOpen, onRemove, Modifier.fillMaxWidth())
         }
     }
@@ -308,7 +311,7 @@ private fun FavoriteDetailDestination(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
-        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding), scrollable = false) {
             FavoriteDetailScreen(
                 uiState, onBack, onToggleFavorite, onPlayPronunciation, Modifier.fillMaxWidth(),
             )
@@ -328,7 +331,7 @@ private fun SettingsDestination(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
-        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding), scrollable = false) {
             SettingsScreen(
                 uiState, onBack, onAutoPlayChanged, onSoundEffectsChanged, onReduceMotionChanged,
                 onLanguageChanged,
@@ -366,7 +369,7 @@ private fun OfflineContentDestination(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
-        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+        ResponsiveScreen(modifier = Modifier.padding(contentPadding), scrollable = false) {
             OfflineContentScreen(
                 uiState = uiState,
                 onBack = onBack,

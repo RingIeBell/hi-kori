@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsProperties
 import org.junit.Rule
 import org.junit.Test
 
@@ -30,11 +31,11 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
         composeRule.onNodeWithText("Favorites").assertIsDisplayed()
-        composeRule.onNodeWithText("Back to home").performClick()
+        composeRule.onNodeWithText("Back").performClick()
 
         composeRule.onNodeWithContentDescription("Settings").performClick()
         composeRule.onNodeWithText("Settings").assertIsDisplayed()
-        composeRule.onNodeWithText("Back to home").performClick()
+        composeRule.onNodeWithText("Back").performClick()
 
         composeRule.onNodeWithText("Manage offline packs").performClick()
         composeRule.onNodeWithText("Offline content").assertIsDisplayed()
@@ -64,9 +65,9 @@ class AppNavigationTest {
         }
 
         composeRule.onNodeWithText("Sweet Korean pancake").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Add to favorites").performClick()
+        composeRule.onNodeWithContentDescription("Add 호떡 to favorites").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithContentDescription("Remove from favorites").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithContentDescription("Remove 호떡 from favorites").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Next word").performClick()
         composeRule.waitUntil(10_000) {
@@ -106,6 +107,74 @@ class AppNavigationTest {
         composeRule.onNodeWithText("호떡").assertIsDisplayed()
     }
 
+    @Test
+    fun fullRoundHasEightyDistinctCardsPersistsFavoriteAndCompletesAfterActivityRestart() {
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        val seenWords = linkedSetOf<String>()
+        seenWords += currentWord()
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("guide-favorite").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (composeRule.onAllNodesWithContentDescription("Add 호떡 to favorites").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithTag("guide-favorite").performClick()
+        }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("Remove 호떡 from favorites").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("guide-next-word").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("2 / 80").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("2 / 80").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        for (index in 2..80) {
+            seenWords += currentWord()
+            composeRule.onNodeWithTag("answer-known").performClick()
+            if (index < 80) {
+                val nextProgress = "${index + 1} / 80"
+                composeRule.waitUntil(10_000) {
+                    composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
+                }
+            }
+        }
+
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Round complete").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Known: 79").assertIsDisplayed()
+        composeRule.onNodeWithText("Not sure: 1").assertIsDisplayed()
+        org.junit.Assert.assertEquals("All 80 cards should be distinct", 80, seenWords.size)
+
+        composeRule.onNodeWithText("Back").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("favorite-vocab-01").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("favorite-vocab-01").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("favorite-detail-korean").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("favorite-detail-korean").assertIsDisplayed()
+        composeRule.onNodeWithTag("favorite-detail-image").assertIsDisplayed()
+        composeRule.onNodeWithTag("favorite-detail-meaning").assertIsDisplayed()
+    }
+
     private fun completeOnboardingIfNeeded() {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty() ||
@@ -119,4 +188,7 @@ class AppNavigationTest {
             }
         }
     }
+
+    private fun currentWord(): String = composeRule.onNodeWithTag("current-word")
+        .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
 }
