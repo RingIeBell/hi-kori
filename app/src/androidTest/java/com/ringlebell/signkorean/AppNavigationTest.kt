@@ -46,6 +46,31 @@ class AppNavigationTest {
     }
 
     @Test
+    fun replacementSignPhotosRenderOnTheirLearningCards() {
+        val replacementWords = setOf("호떡", "홍대입구역", "시장", "핫도그", "환전", "택시", "카페", "삼겹살", "치킨", "한복")
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        for (index in 1..17) {
+            val word = currentWord()
+            if (word in replacementWords) assertImageLoaded("current-card-image")
+            composeRule.onNodeWithTag("answer-known").performClick()
+            if (index < 17) {
+                val nextProgress = "${index + 1} / 80"
+                composeRule.waitUntil(10_000) {
+                    composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
+                }
+            }
+        }
+    }
+
+    @Test
     fun homeActionsNavigateToFavoritesSettingsAndLearningDestinations() {
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {

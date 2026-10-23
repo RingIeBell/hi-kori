@@ -27,7 +27,7 @@ class AssetWordCatalogTest {
     }
 
     @Test
-    fun packagedCatalogHasAllImagesAndOnlyKnownReviewRequiredRights() {
+    fun packagedCatalogHasAllImagesAndNoUnresolvedRightsReviews() {
         val catalogDirectory = File("src/main/assets/catalog")
         val fakeReader = CatalogTextReader { path -> File("src/main/assets/$path").readText() }
         val manifest = AssetWordCatalog(fakeReader).load()
@@ -38,7 +38,8 @@ class AssetWordCatalogTest {
         val result = com.ringlebell.signkorean.domain.catalog.CatalogManifestValidator.validate(manifest, availableMedia)
 
         assertTrue("Catalog issues: ${result.issues}", result.isValid)
-        assertEquals(10, result.rightsReviewRequired.size)
+        assertTrue("Release readiness issues: ${result.rightsReviewRequired}", result.isReleaseReady)
+        assertEquals(0, result.rightsReviewRequired.size)
     }
 
     @Test

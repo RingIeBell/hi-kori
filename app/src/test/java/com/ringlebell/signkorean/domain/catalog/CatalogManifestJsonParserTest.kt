@@ -32,10 +32,11 @@ class CatalogManifestJsonParserTest {
         })
         assertFalse(manifest.cards.any { it.koreanText == "포장" })
         assertEquals(80, manifest.packs.single { it.id.value == "core" }.cardIds.size)
-        assertEquals(26312466L, manifest.packs.single { it.id.value == "core" }.sizeBytes)
+        assertEquals(45354753L, manifest.packs.single { it.id.value == "core" }.sizeBytes)
         val validation = CatalogManifestValidator.validate(manifest, catalogMediaFiles())
         assertTrue(validation.isValid)
-        assertFalse(validation.isReleaseReady)
+        assertTrue(validation.isReleaseReady)
+        assertTrue(validation.rightsReviewRequired.isEmpty())
         assertEquals(manifest.cards.filter { it.source.rightsStatus == MediaRightsStatus.REVIEW_REQUIRED }.map { it.id }.toSet(), validation.rightsReviewRequired)
     }
 

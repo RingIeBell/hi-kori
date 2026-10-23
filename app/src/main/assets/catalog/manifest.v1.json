@@ -18,18 +18,18 @@
         }
       },
       "image": {
-        "reference": "images/hotteok-sign.jpg",
-        "altText": "Korean street-food stall and hotteok sign",
+        "reference": "images/phase63-hotteok.png",
+        "altText": "Korean hotteok street stall with a prominent 호떡 sign",
         "focalPoint": [
-          0.62,
-          0.84
+          0.5,
+          0.24
         ]
       },
       "source": {
-        "creator": "Hanyouwang photo contributor",
-        "sourceUrl": "https://www.hanyouwang.com/topic/content-3379.html",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -109,18 +109,18 @@
         }
       },
       "image": {
-        "reference": "images/hongdae-station.jpg",
-        "altText": "Hongdae subway station exterior with Korean station name sign",
+        "reference": "images/phase63-hongdae-station.png",
+        "altText": "Seoul subway entrance with the full 홍대입구역 name sign",
         "focalPoint": [
-          0.1,
-          0.55
+          0.5,
+          0.3
         ]
       },
       "source": {
-        "creator": "KONEST photo contributor",
-        "sourceUrl": "https://www.konest.com/contents/hot_report_detail.html?id=1550",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -139,18 +139,18 @@
         }
       },
       "image": {
-        "reference": "images/market-sign.png",
-        "altText": "Gwangjang Market building entrance with Korean market sign",
+        "reference": "images/phase63-market.png",
+        "altText": "Traditional market entrance with a prominent 시장 sign",
         "focalPoint": [
-          0.53,
-          0.2
+          0.5,
+          0.39
         ]
       },
       "source": {
-        "creator": "uBitto",
-        "sourceUrl": "https://ubitto.com/blog/food/must-visit-open-street-markets-in-south-korea/",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -259,18 +259,18 @@
         }
       },
       "image": {
-        "reference": "images/hotdog-sign.jpg",
-        "altText": "Street-food stall sign with Korean word 핫도그 visible",
+        "reference": "images/phase63-hotdog.png",
+        "altText": "Korean street food cart with a prominent 핫도그 sign",
         "focalPoint": [
-          0.7,
-          0.12
+          0.5,
+          0.14
         ]
       },
       "source": {
-        "creator": "DiningCode photo contributor",
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=FmLQ5BpVZOgn",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -319,18 +319,18 @@
         }
       },
       "image": {
-        "reference": "images/exchange-machine.jpg",
-        "altText": "Self-service currency exchange machine and Korean exchange sign",
+        "reference": "images/phase63-exchange.png",
+        "altText": "Currency exchange kiosk with a prominent 환전 sign",
         "focalPoint": [
-          0.5,
-          0.45
+          0.32,
+          0.18
         ]
       },
       "source": {
-        "creator": "Tabicoffret article contributor",
-        "sourceUrl": "https://tabicoffret.com/article/79914/",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -379,18 +379,18 @@
         }
       },
       "image": {
-        "reference": "images/taxi-stand-focus.jpg",
-        "altText": "Taxi stand sign and waiting taxis on a Seoul street",
+        "reference": "images/phase63-taxi.png",
+        "altText": "Seoul taxi stand with a prominent 택시 sign",
         "focalPoint": [
-          0.18,
-          0.5
+          0.68,
+          0.2
         ]
       },
       "source": {
-        "creator": "Newsis photo contributor",
-        "sourceUrl": "https://mobile.newsis.com/view/NISX20220902_0002000806",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -409,18 +409,18 @@
         }
       },
       "image": {
-        "reference": "images/cafe-sign-card.jpg",
-        "altText": "Cafe storefront with Korean word 카페 on its sign",
+        "reference": "images/phase63-cafe.png",
+        "altText": "Korean neighborhood cafe storefront with a prominent 카페 sign",
         "focalPoint": [
           0.5,
-          0.26
+          0.22
         ]
       },
       "source": {
-        "creator": "Kyunghyang Shinmun",
-        "sourceUrl": "https://www.khan.co.kr/article/202201161311001",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -439,18 +439,18 @@
         }
       },
       "image": {
-        "reference": "images/samgyeopsal-sign-focus.jpg",
-        "altText": "Restaurant exterior sign clearly reading 삼겹살 전문",
+        "reference": "images/phase63-samgyeopsal.png",
+        "altText": "Korean barbecue restaurant storefront with a prominent 삼겹살 sign",
         "focalPoint": [
           0.5,
-          0.3
+          0.27
         ]
       },
       "source": {
-        "creator": "Tripadvisor contributor",
-        "sourceUrl": "https://www.tripadvisor.com/Restaurant_Review-g294197-d25569018-Reviews-Hando_Samgyeopsal-Seoul.html",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -469,18 +469,18 @@
         }
       },
       "image": {
-        "reference": "images/chicken-sign.jpg",
-        "altText": "Korean chicken restaurant exterior and Korean chicken sign",
+        "reference": "images/phase63-chicken.png",
+        "altText": "Korean fried chicken shop with a prominent 치킨 sign",
         "focalPoint": [
           0.5,
-          0.18
+          0.2
         ]
       },
       "source": {
-        "creator": "Creatrip photo contributor",
-        "sourceUrl": "https://creatrip.com/en/blog/3401",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -499,18 +499,18 @@
         }
       },
       "image": {
-        "reference": "images/hanbok-sign.jpg",
-        "altText": "Hanbok rental shop with Korean hanbok rental sign",
+        "reference": "images/phase63-hanbok.png",
+        "altText": "Hanbok shop storefront with a prominent 한복 sign",
         "focalPoint": [
           0.5,
-          0.18
+          0.21
         ]
       },
       "source": {
-        "creator": "Ameba blog contributor",
-        "sourceUrl": "https://ameblo.jp/misakko1105/entry-12827058179.html",
-        "licenseId": "UNVERIFIED",
-        "rightsStatus": "REVIEW_REQUIRED"
+        "creator": "AI-generated with OpenAI",
+        "sourceUrl": "https://openai.com/policies/terms-of-use/",
+        "licenseId": "User-owned generated output",
+        "rightsStatus": "VERIFIED"
       }
     },
     {
@@ -2408,7 +2408,7 @@
     {
       "id": "core",
       "version": "1",
-      "sizeBytes": 26312466,
+      "sizeBytes": 45354753,
       "cardIds": [
         "vocab-01",
         "life-1",

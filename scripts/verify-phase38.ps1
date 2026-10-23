@@ -49,6 +49,18 @@ foreach ($phase in @(32, 33)) {
     }
 }
 if ($speechCount -ne 80) { throw "Expected 80 offline pronunciation records; found $speechCount." }
+$generatedTargets = @{
+    '호떡' = 'phase63-hotteok.png'; '홍대입구역' = 'phase63-hongdae-station.png'; '시장' = 'phase63-market.png'
+    '핫도그' = 'phase63-hotdog.png'; '환전' = 'phase63-exchange.png'; '택시' = 'phase63-taxi.png'
+    '카페' = 'phase63-cafe.png'; '삼겹살' = 'phase63-samgyeopsal.png'; '치킨' = 'phase63-chicken.png'; '한복' = 'phase63-hanbok.png'
+}
+foreach ($card in $cards | Where-Object { $generatedTargets.ContainsKey($_.koreanText) }) {
+    $expectedImage = "images/$($generatedTargets[$card.koreanText])"
+    if ($card.image.reference -ne $expectedImage) { throw "Phase 63 image mapping mismatch for $($card.koreanText)." }
+    if ($card.source.rightsStatus -ne 'VERIFIED' -or $card.source.licenseId -ne 'User-owned generated output') { throw "Generated image rights metadata is incomplete for $($card.koreanText)." }
+}
 $unresolved = @($cards | Where-Object { $_.source.rightsStatus -eq 'REVIEW_REQUIRED' })
-if ($unresolved.Count -ne 10) { throw "Expected the ten original rights-review flags; found $($unresolved.Count)." }
-Write-Output 'Phase 38 content check passed: 80 offline bilingual cards, local images, one free core pack, and aligned offline TTS metadata.'
+if ($unresolved.Count -ne 0) { throw "Expected no unresolved image rights; found $($unresolved.Count)." }
+$referencedImageBytes = [long](($cards | ForEach-Object { (Get-Item -LiteralPath (Join-Path $catalog $_.image.reference)).Length } | Measure-Object -Sum).Sum)
+if ($manifest.packs[0].sizeBytes -ne $referencedImageBytes) { throw "Core pack image size is stale: expected $referencedImageBytes bytes." }
+Write-Output 'Phase 38/63 content check passed: 80 offline bilingual cards, readable replacement-sign mappings, verified media, one free core pack, and aligned offline TTS metadata.'
