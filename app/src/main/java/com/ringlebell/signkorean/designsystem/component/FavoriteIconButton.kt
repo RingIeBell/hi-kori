@@ -28,8 +28,10 @@ fun FavoriteIconButton(
     isFavorite: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    accessibilityLabel: String? = null,
 ) {
-    val label = stringResource(if (isFavorite) R.string.remove_favorite else R.string.add_favorite)
+    val defaultLabel = stringResource(if (isFavorite) R.string.remove_favorite else R.string.add_favorite)
+    val label = accessibilityLabel ?: defaultLabel
     Box(
         modifier = modifier
             .size(SignKoreanDimensions.TouchTarget)
@@ -56,11 +58,10 @@ fun FavoriteIconButton(
                 }
                 close()
             }
-            drawPath(
-                path = path,
-                color = if (isFavorite) Color(0xFFF0CF38) else SignKoreanColors.Muted,
-                style = if (isFavorite) androidx.compose.ui.graphics.drawscope.Fill else Stroke(width = 2.dp.toPx()),
-            )
+            if (isFavorite) {
+                drawPath(path, Color(0xFFFFCF40))
+                drawPath(path, SignKoreanColors.Navy, style = Stroke(width = 2.dp.toPx()))
+            } else drawPath(path, SignKoreanColors.Muted, style = Stroke(width = 2.dp.toPx()))
         }
     }
 }

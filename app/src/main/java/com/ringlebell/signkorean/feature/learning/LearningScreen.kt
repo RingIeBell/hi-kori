@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.material3.Card
@@ -53,6 +52,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
+import com.ringlebell.signkorean.designsystem.component.FavoriteIconButton
 import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.catalog.CatalogCard
 import kotlinx.coroutines.launch
@@ -133,7 +133,8 @@ private fun WordGuideContent(
         ?: state.card.meanings.entries.firstOrNull { it.key.language == "en" }?.value
         ?: state.card.meanings.values.first()
     val favoriteDescription = stringResource(
-        if (state.isFavorite) R.string.remove_favorite else R.string.add_favorite,
+        if (state.isFavorite) R.string.remove_favorite_for_word else R.string.add_favorite_for_word,
+        state.card.koreanText,
     )
 
     Column(
@@ -149,25 +150,12 @@ private fun WordGuideContent(
                 Text(stringResource(R.string.learning_close_guide))
             }
             Text(stringResource(R.string.learning_word_guide), style = MaterialTheme.typography.titleLarge)
-            Surface(
+            FavoriteIconButton(
+                isFavorite = state.isFavorite,
                 onClick = onToggleFavorite,
-                shape = CircleShape,
-                color = Color(0xFFFFF2B2),
-                modifier = Modifier
-                    .size(52.dp)
-                    .semantics {
-                        contentDescription = favoriteDescription
-                    }
-                    .testTag("guide-favorite"),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        if (state.isFavorite) "★" else "☆",
-                        color = if (state.isFavorite) Color(0xFFFFC928) else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 30.sp,
-                    )
-                }
-            }
+                accessibilityLabel = favoriteDescription,
+                modifier = Modifier.testTag("guide-favorite"),
+            )
         }
         androidx.compose.material3.Card(
             shape = RoundedCornerShape(24.dp),
@@ -235,11 +223,12 @@ private fun QuestionContent(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
+            val progressLabel = stringResource(R.string.learning_progress_description, state.currentIndex + 1, state.totalCount)
             Text(
                 stringResource(R.string.learning_progress, state.currentIndex + 1, state.totalCount),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics {
-                    contentDescription = "${state.currentIndex + 1} of ${state.totalCount}"
+                    contentDescription = progressLabel
                 },
             )
         }
@@ -252,7 +241,9 @@ private fun QuestionContent(
             nextCardId = state.nextCardId,
             onAnswer = onAnswer,
             reduceMotion = state.reduceMotion,
-            modifier = Modifier.fillMaxWidth().height(440.dp),
+            modifier = Modifier.fillMaxWidth().height(with(LocalDensity.current) {
+                (440.dp.toPx() * fontScale.coerceIn(1f, 1.4f)).toDp()
+            }),
         )
         Row(
             modifier = Modifier.fillMaxWidth(),

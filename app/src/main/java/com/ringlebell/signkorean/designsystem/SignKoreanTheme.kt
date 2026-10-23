@@ -8,7 +8,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 
 private val LightColors = lightColorScheme(
-    primary = SignKoreanColors.Teal,
+    primary = SignKoreanColors.TealDark,
     onPrimary = SignKoreanColors.Surface,
     secondary = SignKoreanColors.Lime,
     onSecondary = SignKoreanColors.Navy,

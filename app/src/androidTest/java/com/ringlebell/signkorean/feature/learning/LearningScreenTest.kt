@@ -43,6 +43,7 @@ class LearningScreenTest {
         }
 
         composeRule.onNodeWithText("1 / 80").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Sign 1 of 80").assertIsDisplayed()
         composeRule.onNodeWithTag("current-word").assertTextEquals("호떡")
         composeRule.onNodeWithTag("current-card-image").assertIsDisplayed()
         composeRule.onNodeWithTag("stack-back-1").assertIsDisplayed()
@@ -141,7 +142,7 @@ class LearningScreenTest {
         composeRule.onNodeWithTag("guide-pronunciation").assertTextEquals(question.card.romanizedPronunciation)
         composeRule.onNodeWithTag("guide-meaning").assertTextEquals(meaning.label)
         composeRule.onNodeWithTag("guide-context").assertTextEquals(meaning.context)
-        composeRule.onNodeWithContentDescription("Add to favorites").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Add 호떡 to favorites").assertIsDisplayed()
         composeRule.onNodeWithTag("guide-play-pronunciation").assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("guide-korean-word").assertIsDisplayed()
     }

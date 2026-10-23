@@ -2,6 +2,7 @@ package com.ringlebell.signkorean.feature.favorites
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -46,7 +47,7 @@ class FavoritesScreenTest {
         }
         composeRule.onNodeWithText("1 saved words").assertIsDisplayed()
         composeRule.onNodeWithText(card.koreanText).assertIsDisplayed()
-        composeRule.onNodeWithTag("favorite-${card.id.value}").performClick()
+        composeRule.onNodeWithTag("favorite-${card.id.value}").assertHasClickAction().performClick()
         assertEquals(card.id, opened)
         composeRule.onNodeWithContentDescription("Remove favorite: ${card.koreanText}").performClick()
         assertEquals(card.id, removed)

@@ -20,6 +20,7 @@
     <string name="learning_placeholder">学習カードは次の開発段階で追加します。</string>
     <string name="learning_back">戻る</string>
     <string name="learning_progress">%1$d / %2$d</string>
+    <string name="learning_progress_description">全%2$d問中%1$d問目</string>
     <string name="learning_load_error">学習セッションを読み込めませんでした。</string>
     <string name="learning_not_sure">まだわからない</string>
     <string name="learning_known">知っている</string>
@@ -39,6 +40,9 @@
     <string name="back_home">ホームに戻る</string>
     <string name="add_favorite">お気に入りに追加</string>
     <string name="remove_favorite">お気に入りから削除</string>
+    <string name="add_favorite_for_word">%1$sをお気に入りに追加</string>
+    <string name="remove_favorite_for_word">%1$sをお気に入りから削除</string>
+    <string name="favorites_open_word">%1$sの詳細を開く</string>
     <string name="favorites_title">お気に入り</string>
     <string name="favorites_loading">お気に入りを読み込んでいます…</string>
     <string name="favorites_empty_title">お気に入りはまだありません</string>

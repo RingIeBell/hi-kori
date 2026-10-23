@@ -16,15 +16,14 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
+import com.ringlebell.signkorean.designsystem.component.FavoriteIconButton
 import androidx.compose.ui.unit.dp
 import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
@@ -74,11 +73,11 @@ fun FavoritesScreen(
 @Composable
 private fun FavoriteRow(item: FavoriteListItem, onOpen: () -> Unit, onRemove: () -> Unit) {
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales.get(0)?.language ?: "en"
-    val removeLabel = stringResource(R.string.favorites_remove)
+    val removeLabel = stringResource(R.string.remove_favorite_for_word, item.card.koreanText)
     val meaning = item.card.meanings[LocaleTag.from(if (language == "ja") "ja" else "en")]
         ?: item.card.meanings[LocaleTag.from("en")]
     Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen).testTag("favorite-${item.card.id.value}"),
+        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = stringResource(R.string.favorites_open_word, item.card.koreanText), onClick = onOpen).testTag("favorite-${item.card.id.value}"),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
@@ -96,18 +95,11 @@ private fun FavoriteRow(item: FavoriteListItem, onOpen: () -> Unit, onRemove: ()
                 Text(item.card.romanizedPronunciation, style = MaterialTheme.typography.bodyMedium)
                 if (meaning != null) Text(meaning.label, style = MaterialTheme.typography.bodySmall)
             }
-            Surface(
+            FavoriteIconButton(
+                isFavorite = true,
                 onClick = onRemove,
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.size(48.dp).semantics {
-                    contentDescription = "$removeLabel: ${item.card.koreanText}"
-                },
-            ) {
-                androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
-                    Text("★", color = androidx.compose.ui.graphics.Color(0xFFF0CF38))
-                }
-            }
+                accessibilityLabel = removeLabel,
+            )
         }
     }
 }
