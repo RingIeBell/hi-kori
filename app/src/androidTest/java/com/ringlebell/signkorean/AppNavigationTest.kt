@@ -152,7 +152,7 @@ class AppNavigationTest {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("1 / 80").assertIsDisplayed()
-        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+        composeRule.onNodeWithTag("current-word").assertTextEquals("호떡")
     }
 
     @Test
