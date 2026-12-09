@@ -1,6 +1,7 @@
 package com.ringlebell.signkorean
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -10,7 +11,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.Role
@@ -203,7 +203,7 @@ class AppNavigationTest {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
-        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+        composeRule.onNodeWithTag("current-word").assertTextEquals("호떡")
     }
 
     @Test
