@@ -23,26 +23,26 @@ class AppNavigationTest {
     @Test
     fun launch_opensHomeDestination() {
         completeOnboardingIfNeeded()
-        composeRule.onNodeWithText("Learn Korean signs").assertIsDisplayed()
-        assertImageLoaded("home-hero-image")
+        composeRule.onNodeWithText("Korea, one", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("home-start").assertIsDisplayed()
     }
 
     @Test
     fun offlineLaunchShowsBundledDeckAndLocalSignImages() {
         completeOnboardingIfNeeded()
         composeRule.onNodeWithText("Your learning deck is ready offline.").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
         }
         assertImageLoaded("current-card-image")
-        composeRule.onNodeWithText("호떡").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
 
-        composeRule.onNodeWithTag("answer-not-sure").performScrollTo().performClick()
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithTag("guide-image").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("guide-korean-word").fetchSemanticsNodes().isNotEmpty()
         }
-        assertImageLoaded("guide-image")
+        composeRule.onNodeWithTag("guide-korean-word").assertIsDisplayed()
         composeRule.onNodeWithText("Sweet Korean pancake").performScrollTo().assertIsDisplayed()
     }
 
@@ -51,9 +51,9 @@ class AppNavigationTest {
         val replacementWords = setOf("호떡", "홍대입구역", "시장", "핫도그", "환전", "택시", "카페", "삼겹살", "치킨", "한복")
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
         }
@@ -75,7 +75,7 @@ class AppNavigationTest {
     fun homeActionsNavigateToFavoritesSettingsAndLearningDestinations() {
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
         composeRule.onNodeWithText("Favorites").assertIsDisplayed()
@@ -89,7 +89,7 @@ class AppNavigationTest {
         composeRule.onNodeWithText("Offline content").assertIsDisplayed()
         composeRule.onNodeWithText("Back").performClick()
 
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("호떡").fetchSemanticsNodes().isNotEmpty()
         }
@@ -101,11 +101,11 @@ class AppNavigationTest {
     fun notSureImmediatelyOpensWordGuideAndCanSaveFavoriteAndContinue() {
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Not sure").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
@@ -129,9 +129,9 @@ class AppNavigationTest {
     fun closeButtonAndSystemBackReturnFromGuideToTheSameQuestion() {
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
@@ -159,9 +159,9 @@ class AppNavigationTest {
     fun fullRoundHasEightyDistinctCardsPersistsFavoriteAndCompletesAfterActivityRestart() {
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
@@ -203,12 +203,11 @@ class AppNavigationTest {
             composeRule.onAllNodesWithText("Round complete").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Known: 79").assertIsDisplayed()
-        composeRule.onNodeWithText("Not sure: 1").assertIsDisplayed()
         org.junit.Assert.assertEquals("All 80 cards should be distinct", 80, seenWords.size)
 
-        composeRule.onNodeWithText("Back").performClick()
+        composeRule.onNodeWithText("Return home").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithContentDescription("Favorites, 1 saved").fetchSemanticsNodes().isNotEmpty()
@@ -229,13 +228,13 @@ class AppNavigationTest {
     private fun completeOnboardingIfNeeded() {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty() ||
-                composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
         if (composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty()) {
             composeRule.onNodeWithTag("onboarding-language-en").performClick()
             composeRule.onNodeWithTag("onboarding-continue").performClick()
             composeRule.waitUntil(10_000) {
-                composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
             }
         }
     }

@@ -28,7 +28,7 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install compile SDK packages
         run: sdkmanager --install 'platforms;android-36' 'build-tools;35.0.0'
@@ -69,7 +69,7 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install compile SDK packages
         run: sdkmanager --install 'platforms;android-36' 'build-tools;35.0.0'

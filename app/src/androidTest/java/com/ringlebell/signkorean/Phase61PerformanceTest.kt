@@ -21,14 +21,14 @@ class Phase61PerformanceTest {
     @Test
     fun startingAndAnsweringLearningDoesNotDoDiskOrNetworkIoOnMainThread() {
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty() ||
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty() ||
                 composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty()
         }
         if (composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty()) {
             composeRule.onNodeWithTag("onboarding-language-en").performClick()
             composeRule.onNodeWithTag("onboarding-continue").performClick()
             composeRule.waitUntil(10_000) {
-                composeRule.onAllNodesWithText("Start all signs").fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
             }
         }
         val violations = CopyOnWriteArrayList<String>()
@@ -48,11 +48,11 @@ class Phase61PerformanceTest {
         }
 
         try {
-            composeRule.onNodeWithText("Start all signs").performScrollTo().performClick()
+            composeRule.onNodeWithText("Learn all signs").performScrollTo().performClick()
             composeRule.waitUntil(10_000) {
                 composeRule.onAllNodesWithText("1 / 80").fetchSemanticsNodes().isNotEmpty()
             }
-            composeRule.onNodeWithTag("answer-known").performScrollTo().performClick()
+            composeRule.onNodeWithTag("answer-known").performClick()
             composeRule.waitUntil(10_000) {
                 composeRule.onAllNodesWithText("2 / 80").fetchSemanticsNodes().isNotEmpty()
             }

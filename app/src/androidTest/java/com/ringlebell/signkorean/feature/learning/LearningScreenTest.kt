@@ -112,7 +112,7 @@ class LearningScreenTest {
     }
 
     @Test
-    fun completionShowsKnownAndNotSureCounts() {
+    fun completionShowsTheHtmlKnownCountSummary() {
         composeRule.setContent {
             SignKoreanTheme {
                 LearningScreen(
@@ -123,7 +123,6 @@ class LearningScreenTest {
         }
         composeRule.onNodeWithText("Round complete").assertIsDisplayed()
         composeRule.onNodeWithText("Known: 73").assertIsDisplayed()
-        composeRule.onNodeWithText("Not sure: 7").assertIsDisplayed()
     }
 
     @Test
@@ -139,8 +138,7 @@ class LearningScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("Word guide").assertIsDisplayed()
-        composeRule.onNodeWithTag("guide-image").assertIsDisplayed()
+        composeRule.onNodeWithText("WORD GUIDE").assertIsDisplayed()
         composeRule.onNodeWithTag("guide-korean-word").assertTextEquals(question.card.koreanText)
         composeRule.onNodeWithTag("guide-pronunciation").assertTextEquals(question.card.romanizedPronunciation)
         composeRule.onNodeWithTag("guide-meaning").assertTextEquals(meaning.label)

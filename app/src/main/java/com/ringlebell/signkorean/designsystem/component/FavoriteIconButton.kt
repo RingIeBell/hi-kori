@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -35,8 +37,10 @@ fun FavoriteIconButton(
     Box(
         modifier = modifier
             .size(SignKoreanDimensions.TouchTarget)
+            .shadow(3.dp, CircleShape)
+            .border(2.dp, SignKoreanColors.Line, CircleShape)
             .clip(CircleShape)
-            .background(if (isFavorite) SignKoreanColors.SoftYellow else SignKoreanColors.Paper)
+            .background(if (isFavorite) SignKoreanColors.SoftYellow else SignKoreanColors.Surface)
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics {
                 contentDescription = label
@@ -60,8 +64,8 @@ fun FavoriteIconButton(
             }
             if (isFavorite) {
                 drawPath(path, Color(0xFFFFCF40))
-                drawPath(path, SignKoreanColors.Navy, style = Stroke(width = 2.dp.toPx()))
-            } else drawPath(path, SignKoreanColors.Muted, style = Stroke(width = 2.dp.toPx()))
+                drawPath(path, Color(0xFFFFC83D), style = Stroke(width = 1.5.dp.toPx()))
+            } else drawPath(path, Color(0xFFFFC83D), style = Stroke(width = 2.dp.toPx()))
         }
     }
 }

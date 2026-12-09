@@ -5,24 +5,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal object SignKoreanColors {
-    val Navy = Color(0xFF16324F)
-    val NavyVariant = Color(0xFF254B6E)
-    val Teal = Color(0xFF1E908F)
-    val TealDark = Color(0xFF107574)
-    val Lime = Color(0xFFCBE886)
-    val Paper = Color(0xFFF6F7F8)
-    val Surface = Color(0xFFFFFFFF)
-    val Ink = Color(0xFF1F2A37)
-    val Muted = Color(0xFF65727E)
-    val Line = Color(0xFFDDE3E7)
-    val SoftTeal = Color(0xFFE7F5F4)
-    val SoftYellow = Color(0xFFFFF8DC)
+    // Match the final polished HTML prototype palette.
+    val Navy = Color(0xFF17181C)
+    val NavyVariant = Color(0xFF2A2C33)
+    val Teal = Color(0xFFFF5A3C)
+    val TealDark = Color(0xFFD93F24)
+    val Lime = Color(0xFFD9F36B)
+    val Paper = Color(0xFFF7F2E8)
+    val Surface = Color(0xFFFFFDF8)
+    val Ink = Color(0xFF17181C)
+    val Muted = Color(0xFF8A8274)
+    val Line = Color(0xFFE8DFCF)
+    val SoftTeal = Color(0xFFFFEFE8)
+    val SoftYellow = Color(0xFFFFF3C2)
 }
 
 internal object SignKoreanDimensions {
     val TouchTarget = 48.dp
-    val ScreenPadding = 20.dp
-    val CardRadius = 20.dp
+    val ScreenPadding = 22.dp
+    val CardRadius = 22.dp
     val ComponentGap = 12.dp
 }
 

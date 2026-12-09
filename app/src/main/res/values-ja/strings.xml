@@ -1,12 +1,12 @@
 <resources>
     <string name="app_name">看板で学ぶ韓国語</string>
-    <string name="home_title">韓国の看板から韓国語を学ぶ</string>
+    <string name="home_title">看板ひとつから、韓国を知る。</string>
     <string name="home_brand">SIGN KOREAN</string>
     <string name="home_hero_description">韓国の市場にある看板</string>
     <string name="home_hero_title">街で見かける看板から学ぼう</string>
-    <string name="home_hero_subtitle">街・駅・お店の看板で韓国語を見つけます。</string>
+    <string name="home_hero_subtitle">街で見つけた言葉を、その場で使ってみよう。</string>
     <string name="home_card_count">学習できる看板は %1$d 枚</string>
-    <string name="home_start">80枚すべてを学習</string>
+    <string name="home_start">すべての看板を学ぶ</string>
     <string name="home_starting">カードを準備しています…</string>
     <string name="home_start_fresh">新しい学習を始める</string>
     <string name="home_continue">学習を続ける</string>
@@ -29,6 +29,8 @@
     <string name="learning_complete">学習完了</string>
     <string name="learning_summary_known">知っていた：%1$d</string>
     <string name="learning_summary_not_sure">わからなかった：%1$d</string>
+    <string name="learning_summary_known_label">知っていた</string>
+    <string name="learning_return_home">ホームに戻る</string>
     <string name="learning_word_guide">単語ガイド</string>
     <string name="learning_korean_label">韓国語</string>
     <string name="learning_pronunciation_label">発音</string>
@@ -55,6 +57,7 @@
     <string name="favorite_detail_error">保存した単語を読み込めませんでした。</string>
     <string name="favorite_detail_source">写真のクレジットとライセンス</string>
     <string name="settings_title">設定</string>
+    <string name="settings_page_heading">自分に合わせる</string>
     <string name="settings_loading">設定を読み込んでいます…</string>
     <string name="settings_error">設定を読み込めませんでした。</string>
     <string name="settings_autoplay_title">発音を自動で再生</string>
@@ -76,6 +79,9 @@
     <string name="onboarding_error">言語を保存できませんでした。</string>
     <string name="home_offline_content">オフラインパックを管理</string>
     <string name="offline_title">オフラインコンテンツ</string>
+    <string name="offline_page_heading">看板を持ち歩こう</string>
+    <string name="offline_always_included">最初から使えるコンテンツ</string>
+    <string name="offline_topic_downloads">テーマ別ダウンロード</string>
     <string name="offline_intro">通信なしで使えるコンテンツと保存済みパックを管理します。</string>
     <string name="offline_loading">コンテンツパックを読み込んでいます…</string>
     <string name="offline_empty">利用できるコンテンツパックはありません。</string>

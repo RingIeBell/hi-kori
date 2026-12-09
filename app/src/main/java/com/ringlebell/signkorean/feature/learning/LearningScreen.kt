@@ -9,11 +9,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Button
@@ -34,25 +45,35 @@ import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.designsystem.component.CatalogAssetImage
 import com.ringlebell.signkorean.designsystem.component.FavoriteIconButton
+import com.ringlebell.signkorean.designsystem.SignKoreanColors
 import com.ringlebell.signkorean.domain.LearningChoice
 import com.ringlebell.signkorean.domain.catalog.CatalogCard
 import com.ringlebell.signkorean.designsystem.primaryLanguageCode
@@ -73,7 +94,7 @@ fun LearningScreen(
     modifier: Modifier = Modifier,
 ) {
     var showConfetti by remember { mutableStateOf(false) }
-    Box(modifier.fillMaxWidth()) {
+    Box(modifier.fillMaxSize()) {
     when (uiState) {
         LearningUiState.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             androidx.compose.material3.CircularProgressIndicator(Modifier.size(36.dp))
@@ -88,6 +109,7 @@ fun LearningScreen(
         is LearningUiState.Question -> QuestionContent(
             uiState,
             onBack,
+            onToggleFavorite = onToggleFavorite,
             onAnswer = { choice ->
                 if (shouldShowKnownConfetti(choice, uiState.reduceMotion)) showConfetti = true
                 onAnswer(choice)
@@ -96,7 +118,6 @@ fun LearningScreen(
         )
         is LearningUiState.WordGuide -> WordGuideContent(
             state = uiState,
-            onHome = onBack,
             onClose = onCloseGuide,
             onContinue = onContinue,
             onToggleFavorite = onToggleFavorite,
@@ -104,14 +125,42 @@ fun LearningScreen(
             modifier = modifier,
         )
         is LearningUiState.Complete -> Column(
-            modifier = modifier.fillMaxWidth().padding(top = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            modifier = modifier.fillMaxSize().background(
+                Brush.radialGradient(listOf(Color(0x66D9F36B), SignKoreanColors.Paper), radius = 720f),
+            ).padding(horizontal = 22.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(stringResource(R.string.learning_complete, uiState.summary.totalCount), style = MaterialTheme.typography.headlineSmall)
-            Text(stringResource(R.string.learning_summary_known, uiState.summary.knownCount))
-            Text(stringResource(R.string.learning_summary_not_sure, uiState.summary.notSureCount))
-            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.learning_back))
+            val knownSummary = stringResource(R.string.learning_summary_known, uiState.summary.knownCount)
+            Spacer(Modifier.height(48.dp))
+            Box(Modifier.size(88.dp).clip(RoundedCornerShape(32.dp)).background(SignKoreanColors.Lime), contentAlignment = Alignment.Center) {
+                Text("✓", color = SignKoreanColors.Ink, fontSize = 44.sp, fontWeight = FontWeight.Black)
+            }
+            Text(stringResource(R.string.learning_complete, uiState.summary.totalCount), modifier = Modifier.padding(top = 8.dp), color = SignKoreanColors.Ink, fontSize = 34.sp, lineHeight = 39.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, letterSpacing = (-1.8).sp)
+            Text(stringResource(R.string.home_hero_subtitle), color = SignKoreanColors.Muted, fontSize = 15.sp, textAlign = TextAlign.Center)
+            Surface(
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                shape = RoundedCornerShape(22.dp),
+                color = Color(0xFFF1FBD0),
+                border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFFD3E88A)),
+            ) {
+                Column(Modifier.padding(18.dp).clearAndSetSemantics {
+                    this[SemanticsProperties.Text] = listOf(
+                        AnnotatedString(knownSummary),
+                    )
+                }) {
+                    Text(uiState.summary.knownCount.toString(), color = SignKoreanColors.Ink, fontSize = 42.sp, lineHeight = 44.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(stringResource(R.string.learning_summary_known_label), color = SignKoreanColors.Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = .5.sp)
+                }
+            }
+            Surface(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("learning-return-home").clickable(onClick = onBack),
+                shape = RoundedCornerShape(18.dp), color = SignKoreanColors.Surface,
+                border = androidx.compose.foundation.BorderStroke(2.dp, SignKoreanColors.Line),
+            ) {
+                Box(Modifier.height(56.dp), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.learning_return_home), color = SignKoreanColors.Ink, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
+                }
             }
         }
     }
@@ -122,7 +171,6 @@ fun LearningScreen(
 @Composable
 private fun WordGuideContent(
     state: LearningUiState.WordGuide,
-    onHome: () -> Unit,
     onClose: () -> Unit,
     onContinue: () -> Unit,
     onToggleFavorite: () -> Unit,
@@ -138,19 +186,79 @@ private fun WordGuideContent(
         state.card.koreanText,
     )
 
-    Column(
-        modifier = modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
-    ) {
+    Box(modifier.fillMaxSize()) {
+      QuestionContent(
+          state = LearningUiState.Question(
+              sessionId = state.session.id,
+              session = state.session,
+              card = state.card,
+              currentIndex = (state.session.currentIndex - 1).coerceAtLeast(0),
+              totalCount = state.session.cardIds.size,
+              nextCardId = state.session.cardIds.getOrNull(state.session.currentIndex),
+              isFavorite = state.isFavorite,
+          ),
+          onBack = onClose,
+          onToggleFavorite = {},
+          onAnswer = {},
+          modifier = Modifier.fillMaxSize().blur(6.dp).semantics { hideFromAccessibility() },
+      )
+      Box(Modifier.fillMaxSize().background(Color(0x99090A0E)).clickable(onClick = onClose))
+      Column(
+        modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().wrapContentHeight()
+            .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
+            .background(com.ringlebell.signkorean.designsystem.SignKoreanColors.Paper)
+            .padding(horizontal = 22.dp)
+            .padding(top = 10.dp, bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+      ) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+        Box(Modifier.align(Alignment.CenterHorizontally).padding(bottom = 1.dp).size(width = 42.dp, height = 5.dp).background(Color(0xFFD7CCB8), CircleShape))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            OutlinedButton(onClick = onClose, modifier = Modifier.testTag("close-word-guide")) {
-                Text(stringResource(R.string.learning_close_guide))
+            Text(stringResource(R.string.learning_word_guide).uppercase(), color = Color(0xFF99978E), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp)
+            Box(Modifier.size(42.dp).clip(CircleShape).clickable(onClick = onClose).testTag("close-word-guide"), contentAlignment = Alignment.Center) {
+                Text("×", color = SignKoreanColors.Ink, fontSize = 26.sp)
             }
-            Text(stringResource(R.string.learning_word_guide), style = MaterialTheme.typography.titleLarge)
+        }
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
+                .drawBehind {
+                    drawRect(Brush.linearGradient(listOf(Color(0xFF17181C), Color(0xFF2C2F3A))))
+                    drawRect(
+                        Brush.radialGradient(
+                            colors = listOf(Color(0x66FF5A3C), Color.Transparent),
+                            center = Offset(size.width, 0f),
+                            radius = size.width * .72f,
+                        ),
+                    )
+                }
+                .padding(horizontal = 20.dp, vertical = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(R.string.learning_korean_label).uppercase(), color = Color.White.copy(alpha = .52f), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.4.sp)
+            Text(state.card.koreanText, modifier = Modifier.testTag("guide-korean-word"), color = Color.White, fontSize = 56.sp, lineHeight = 59.sp, fontWeight = FontWeight.Black)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.learning_pronunciation_label).uppercase(), color = Color.White.copy(alpha = .55f), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    state.card.romanizedPronunciation,
+                    modifier = Modifier.clip(CircleShape).background(Color(0xFFD9F36B)).padding(horizontal = 12.dp, vertical = 5.dp).testTag("guide-pronunciation"),
+                    color = SignKoreanColors.Ink,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                )
+            }
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Text(stringResource(R.string.learning_meaning_label).uppercase(), color = SignKoreanColors.TealDark, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.3.sp)
+                Text(meaning.label, modifier = Modifier.testTag("guide-meaning"), color = SignKoreanColors.Ink, fontSize = 27.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1.3).sp)
+            }
             FavoriteIconButton(
                 isFavorite = state.isFavorite,
                 onClick = onToggleFavorite,
@@ -158,52 +266,27 @@ private fun WordGuideContent(
                 modifier = Modifier.testTag("guide-favorite"),
             )
         }
-        androidx.compose.material3.Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        ) {
-            CatalogAssetImage(
-                path = state.card.image.reference,
-                contentDescription = state.card.image.altText,
-                modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).testTag("guide-image"),
-                focalX = state.card.image.focalX,
-                focalY = state.card.image.focalY,
-            )
+        Text(meaning.context, modifier = Modifier.testTag("guide-context"), color = SignKoreanColors.Muted, fontSize = 14.sp, lineHeight = 21.sp)
         }
-        Text(stringResource(R.string.learning_korean_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(
-            state.card.koreanText,
-            modifier = Modifier.testTag("guide-korean-word"),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.learning_pronunciation_label), style = MaterialTheme.typography.labelMedium)
-            Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.secondary) {
-                Text(
-                    state.card.romanizedPronunciation,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp).testTag("guide-pronunciation"),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+        Surface(
+            modifier = Modifier.fillMaxWidth().height(60.dp).testTag("guide-play-pronunciation")
+                .clickable(enabled = !state.isPronunciationPlaying, onClick = onPlayPronunciation),
+            shape = RoundedCornerShape(18.dp), color = Color(0xFFFFFDFA), border = androidx.compose.foundation.BorderStroke(2.dp, SignKoreanColors.Line), shadowElevation = 0.dp,
+        ) {
+            Row(Modifier.padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(SignKoreanColors.Teal), contentAlignment = Alignment.Center) { Text("▶", color = Color.White, fontSize = 14.sp) }
+                Text(stringResource(if (state.isPronunciationPlaying) R.string.pronunciation_playing else R.string.pronunciation_play), modifier = Modifier.weight(1f), color = SignKoreanColors.Ink, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                Text("›", color = SignKoreanColors.Muted, fontSize = 27.sp)
             }
         }
-        OutlinedButton(
-            onClick = onPlayPronunciation,
-            modifier = Modifier.fillMaxWidth().testTag("guide-play-pronunciation"),
-            enabled = !state.isPronunciationPlaying,
-        ) { Text(stringResource(if (state.isPronunciationPlaying) R.string.pronunciation_playing else R.string.pronunciation_play)) }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.learning_meaning_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text(meaning.label, modifier = Modifier.testTag("guide-meaning"), style = MaterialTheme.typography.headlineSmall)
-            Text(meaning.context, modifier = Modifier.testTag("guide-context"), style = MaterialTheme.typography.bodyLarge)
+        Surface(
+            modifier = Modifier.fillMaxWidth().height(56.dp).testTag("guide-next-word").clickable(onClick = onContinue),
+            shape = RoundedCornerShape(18.dp), color = Color(0xFFFFFDFA), border = androidx.compose.foundation.BorderStroke(2.dp, SignKoreanColors.Line), shadowElevation = 0.dp,
+        ) {
+            Box(contentAlignment = Alignment.Center) { Text(stringResource(R.string.learning_next_word), color = SignKoreanColors.Ink, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold) }
         }
-        OutlinedButton(
-            onClick = onContinue,
-            modifier = Modifier.fillMaxWidth().testTag("guide-next-word"),
-        ) { Text(stringResource(R.string.learning_next_word)) }
-        OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().testTag("guide-home")) {
-            Text(stringResource(R.string.back_home))
-        }
+        Spacer(Modifier.height(8.dp))
+    }
     }
 }
 
@@ -211,53 +294,51 @@ private fun WordGuideContent(
 private fun QuestionContent(
     state: LearningUiState.Question,
     onBack: () -> Unit,
+    onToggleFavorite: () -> Unit,
     onAnswer: (LearningChoice) -> Unit,
     modifier: Modifier,
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            OutlinedButton(onClick = onBack) { Text(stringResource(R.string.learning_back)) }
-            val progressLabel = stringResource(R.string.learning_progress_description, state.currentIndex + 1, state.totalCount)
-            Text(
-                stringResource(R.string.learning_progress, state.currentIndex + 1, state.totalCount),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics {
-                    contentDescription = progressLabel
-                },
+    Box(modifier.fillMaxSize().background(Color(0xFF0B0C10))) {
+        Column(Modifier.fillMaxSize().padding(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding())) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Box(Modifier.size(42.dp).background(Color(0x70222622), CircleShape).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
+                    Text("×", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Light)
+                }
+                val progressLabel = stringResource(R.string.learning_progress_description, state.currentIndex + 1, state.totalCount)
+                Text(
+                    stringResource(R.string.learning_progress, state.currentIndex + 1, state.totalCount),
+                    modifier = Modifier.background(Color(0x80222622), CircleShape).padding(horizontal = 12.dp, vertical = 7.dp)
+                        .semantics { contentDescription = progressLabel },
+                    color = Color.White,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            LinearProgressIndicator(
+                progress = { (state.currentIndex + 1).toFloat() / state.totalCount.coerceAtLeast(1) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 19.dp).height(5.dp),
+                color = Color(0xFFD9F36B),
+                trackColor = Color.White.copy(alpha = .2f),
             )
-        }
-        LinearProgressIndicator(
-            progress = { (state.currentIndex + 1).toFloat() / state.totalCount.coerceAtLeast(1) },
-            modifier = Modifier.fillMaxWidth().height(6.dp),
-        )
-        LearningCardStack(
-            currentCard = state.card,
-            nextCardId = state.nextCardId,
-            onAnswer = onAnswer,
-            reduceMotion = state.reduceMotion,
-            modifier = Modifier.fillMaxWidth().height(with(LocalDensity.current) {
-                (440.dp.toPx() * fontScale.coerceIn(1f, 1.4f)).toDp()
-            }),
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            OutlinedButton(
-                onClick = { onAnswer(LearningChoice.NOT_SURE) },
-                modifier = Modifier.weight(1f).testTag("answer-not-sure"),
-            ) { Text(stringResource(R.string.learning_not_sure)) }
-            androidx.compose.material3.Button(
-                onClick = { onAnswer(LearningChoice.KNOWN) },
-                modifier = Modifier.weight(1f).testTag("answer-known"),
-            ) { Text(stringResource(R.string.learning_known)) }
+            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp).padding(top = 6.dp, bottom = 38.dp)) {
+                LearningCardStack(
+                    currentCard = state.card,
+                    nextCardId = state.nextCardId,
+                    isFavorite = state.isFavorite,
+                    onToggleFavorite = onToggleFavorite,
+                    onAnswer = onAnswer,
+                    reduceMotion = state.reduceMotion,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+            Row(Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, bottom = 17.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("←  ${stringResource(R.string.learning_not_sure)}", modifier = Modifier.testTag("answer-not-sure").clickable { onAnswer(LearningChoice.NOT_SURE) }, color = Color(0xFFFF8A73), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                Text("${stringResource(R.string.learning_known)}  →", modifier = Modifier.testTag("answer-known").clickable { onAnswer(LearningChoice.KNOWN) }, color = Color(0xFFD9F36B), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+            }
         }
     }
 }
@@ -266,6 +347,8 @@ private fun QuestionContent(
 private fun LearningCardStack(
     currentCard: CatalogCard,
     nextCardId: com.ringlebell.signkorean.domain.SignCardId?,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
     onAnswer: (LearningChoice) -> Unit,
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
@@ -282,25 +365,26 @@ private fun LearningCardStack(
             Card(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 12.dp, vertical = 14.dp)
-                    .graphicsLayer(scaleX = 0.94f, scaleY = 0.96f)
+                    .padding(start = 30.dp, end = 1.dp, top = 20.dp, bottom = 8.dp)
+                    .border(4.dp, Color(0xFFFFFDF8), RoundedCornerShape(27.dp))
                     .testTag("stack-back-2"),
                 shape = RoundedCornerShape(26.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF25272A)),
             ) {}
             Card(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 6.dp, vertical = 7.dp)
-                    .graphicsLayer(scaleX = 0.97f, scaleY = 0.98f)
+                    .padding(start = 22.dp, end = 8.dp, top = 10.dp, bottom = 20.dp)
+                    .border(4.dp, Color(0xFFFFFDF8), RoundedCornerShape(27.dp))
                     .testTag("stack-back-1"),
                 shape = RoundedCornerShape(26.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF303236)),
             ) {}
         }
         Card(
             modifier = Modifier
                 .fillMaxSize()
+                .border(4.dp, Color(0xFFFFFDF8), RoundedCornerShape(30.dp))
                 .graphicsLayer {
                     val currentOffset = if (isDragging) dragOffsetX else offsetX.value
                     translationX = currentOffset
@@ -351,29 +435,36 @@ private fun LearningCardStack(
                     )
                 }
                 .testTag("current-card-${currentCard.id.value}"),
-            shape = RoundedCornerShape(26.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+            shape = RoundedCornerShape(30.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF20282D)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 12.dp),
         ) {
-            Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize()) {
                 CatalogAssetImage(
                     path = currentCard.image.reference,
                     contentDescription = currentCard.image.altText,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).testTag("current-card-image"),
+                    modifier = Modifier.fillMaxSize().testTag("current-card-image"),
                     focalX = currentCard.image.focalX,
                     focalY = currentCard.image.focalY,
                 )
-                Spacer(Modifier.weight(1f))
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x30000000), Color.Transparent, Color(0xE6000000)))))
+                FavoriteIconButton(
+                    isFavorite = isFavorite,
+                    onClick = onToggleFavorite,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(14.dp).background(Color(0xB3090A0E), CircleShape).testTag("question-favorite"),
+                )
                 Text(
                     text = currentCard.koreanText,
                     modifier = Modifier
+                        .align(Alignment.BottomStart)
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 16.dp)
+                        .padding(horizontal = 20.dp, vertical = 76.dp)
                         .testTag("current-word"),
-                    textAlign = TextAlign.Center,
-                    fontSize = 34.sp,
+                    textAlign = TextAlign.Start,
+                    fontSize = 48.sp,
+                    lineHeight = 52.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = Color.White,
                 )
             }
         }

@@ -1,12 +1,12 @@
 <resources>
     <string name="app_name">Sign Korean</string>
-    <string name="home_title">Learn Korean signs</string>
-    <string name="home_brand">SIGN KOREAN</string>
+    <string name="home_title">Korea, one\nsign at a time.</string>
+    <string name="home_brand">Sign Korean</string>
     <string name="home_hero_description">A real Korean market sign</string>
     <string name="home_hero_title">Learn from signs you see every day</string>
-    <string name="home_hero_subtitle">Recognize Korean words on streets, stations, and shops.</string>
+    <string name="home_hero_subtitle">Learn what you see. Use it as you go.</string>
     <string name="home_card_count">%1$d signs in your deck</string>
-    <string name="home_start">Start all signs</string>
+    <string name="home_start">Learn all signs</string>
     <string name="home_starting">Getting your deck ready…</string>
     <string name="home_start_fresh">Start a new session</string>
     <string name="home_continue">Continue learning</string>
@@ -29,6 +29,8 @@
     <string name="learning_complete">Round complete</string>
     <string name="learning_summary_known">Known: %1$d</string>
     <string name="learning_summary_not_sure">Not sure: %1$d</string>
+    <string name="learning_summary_known_label">Known</string>
+    <string name="learning_return_home">Return home</string>
     <string name="learning_word_guide">Word guide</string>
     <string name="learning_korean_label">Korean</string>
     <string name="learning_pronunciation_label">Pronunciation</string>
@@ -55,6 +57,7 @@
     <string name="favorite_detail_error">This saved word could not be loaded.</string>
     <string name="favorite_detail_source">Photo credit and license</string>
     <string name="settings_title">Settings</string>
+    <string name="settings_page_heading">Make it yours</string>
     <string name="settings_loading">Loading settings…</string>
     <string name="settings_error">Settings could not be loaded.</string>
     <string name="settings_autoplay_title">Play pronunciation automatically</string>
@@ -76,6 +79,9 @@
     <string name="onboarding_error">We couldn’t save your language choice.</string>
     <string name="home_offline_content">Manage offline packs</string>
     <string name="offline_title">Offline content</string>
+    <string name="offline_page_heading">Take signs with you</string>
+    <string name="offline_always_included">Always included</string>
+    <string name="offline_topic_downloads">Topic downloads</string>
     <string name="offline_intro">See what is available without a connection and manage saved packs.</string>
     <string name="offline_loading">Loading content packs…</string>
     <string name="offline_empty">No content packs are available.</string>

@@ -32,9 +32,9 @@ class HomeScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("Learn Korean signs").assertIsDisplayed()
+        composeRule.onNodeWithText("Korea, one", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("80 signs in your deck").assertIsDisplayed()
-        composeRule.onNodeWithText("Start all signs").performClick()
+        composeRule.onNodeWithText("Learn all signs").performClick()
         composeRule.onNodeWithText("Continue learning").performClick()
         composeRule.onNodeWithContentDescription("Favorites, 3 saved").performClick()
         composeRule.onNodeWithContentDescription("Settings").performClick()

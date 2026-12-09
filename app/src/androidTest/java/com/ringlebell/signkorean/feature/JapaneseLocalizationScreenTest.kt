@@ -44,8 +44,8 @@ class JapaneseLocalizationScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("韓国の看板から韓国語を学ぶ").assertIsDisplayed()
-        composeRule.onNodeWithText("80枚すべてを学習").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("看板ひとつから、韓国を知る。").assertIsDisplayed()
+        composeRule.onNodeWithText("すべての看板を学ぶ").assertIsDisplayed().performClick()
         composeRule.onNodeWithContentDescription("お気に入り、2件").assertIsDisplayed()
         composeRule.runOnIdle { assertTrue(started) }
     }
@@ -71,7 +71,7 @@ class JapaneseLocalizationScreenTest {
             }
         }
         composeRule.onNodeWithContentDescription("全80問中1問目").assertIsDisplayed()
-        composeRule.onNodeWithText("まだわからない").assertIsDisplayed()
+        composeRule.onNodeWithTag("answer-not-sure").assertIsDisplayed()
     }
 
     @Test

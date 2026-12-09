@@ -44,6 +44,7 @@ sealed interface LearningUiState {
         val nextCardId: SignCardId?,
         val soundEffectsEnabled: Boolean = true,
         val reduceMotion: Boolean = false,
+        val isFavorite: Boolean = false,
     ) : LearningUiState
     data class WordGuide(
         val session: LearningSession,
@@ -143,17 +144,31 @@ class LearningViewModel @Inject constructor(
     }
 
     fun toggleGuideFavorite() {
-        val current = _uiState.value as? LearningUiState.WordGuide ?: return
+        val currentState = _uiState.value
+        val card = when (currentState) {
+            is LearningUiState.Question -> currentState.card
+            is LearningUiState.WordGuide -> currentState.card
+            else -> return
+        }
+        val wasFavorite = when (currentState) {
+            is LearningUiState.Question -> currentState.isFavorite
+            is LearningUiState.WordGuide -> currentState.isFavorite
+            else -> false
+        }
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    if (current.isFavorite) {
-                        removeFavorite(current.card.id)
+                    if (wasFavorite) {
+                        removeFavorite(card.id)
                     } else {
-                        addFavorite(Favorite(current.card.id, clock.now()))
+                        addFavorite(Favorite(card.id, clock.now()))
                     }
                 }
-                _uiState.value = current.copy(isFavorite = !current.isFavorite)
+                _uiState.value = when (val latest = _uiState.value) {
+                    is LearningUiState.Question -> if (latest.card.id == card.id) latest.copy(isFavorite = !wasFavorite) else latest
+                    is LearningUiState.WordGuide -> if (latest.card.id == card.id) latest.copy(isFavorite = !wasFavorite) else latest
+                    else -> latest
+                }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: Exception) {
@@ -249,6 +264,7 @@ class LearningViewModel @Inject constructor(
     private suspend fun question(session: LearningSession): LearningUiState.Question {
         val content = withContext(Dispatchers.IO) { loadLearningCard(session.id) }
             ?: throw IllegalStateException("The learning card is missing.")
+        val favorite = withContext(Dispatchers.IO) { listFavorites().any { it.cardId == content.card.id } }
         return LearningUiState.Question(
             sessionId = content.session.id,
             session = content.session,
@@ -258,6 +274,7 @@ class LearningViewModel @Inject constructor(
             nextCardId = content.nextCardId,
             soundEffectsEnabled = soundEffectsEnabled,
             reduceMotion = shouldReduceMotion(appReduceMotion, systemMotionPreference.isReducedMotionEnabled()),
+            isFavorite = favorite,
         )
     }
 

@@ -1,5 +1,12 @@
 package com.ringlebell.signkorean.app
 
+import android.app.Activity
+import android.content.ContextWrapper
+import android.graphics.Color as AndroidColor
+import androidx.core.graphics.toColorInt
+import androidx.core.view.WindowCompat
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.SnackbarHostState
@@ -23,12 +30,14 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ringlebell.signkorean.R
 import com.ringlebell.signkorean.feature.home.HomeUiState
 import com.ringlebell.signkorean.feature.home.HomeViewModel
@@ -74,6 +83,8 @@ fun SignKoreanApp() {
                 }
             }
             val navController = rememberNavController()
+            val backStackEntry by navController.currentBackStackEntryAsState()
+            AppSystemBars(backStackEntry?.destination?.route)
             CompositionLocalProvider(
                 LocalConfiguration provides configuration,
                 LocalContext provides localizedContext,
@@ -208,6 +219,25 @@ fun SignKoreanApp() {
 }
 
 @Composable
+private fun AppSystemBars(route: String?) {
+    val view = LocalView.current
+    val isLearning = route?.startsWith("learning/") == true
+    SideEffect {
+        var context = view.context
+        while (context is ContextWrapper && context !is Activity) context = context.baseContext
+        val window = (context as? Activity)?.window ?: return@SideEffect
+        val barColor = if (isLearning) AndroidColor.rgb(11, 12, 16) else "#F7F2E8".toColorInt()
+        WindowCompat.setDecorFitsSystemWindows(window, !isLearning)
+        window.statusBarColor = if (isLearning) AndroidColor.TRANSPARENT else barColor
+        window.navigationBarColor = if (isLearning) AndroidColor.TRANSPARENT else barColor
+        WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = !isLearning
+            isAppearanceLightNavigationBars = !isLearning
+        }
+    }
+}
+
+@Composable
 private fun LearningDestination(
     uiState: LearningUiState,
     onBack: () -> Unit,
@@ -220,7 +250,7 @@ private fun LearningDestination(
     BackHandler(enabled = uiState is LearningUiState.WordGuide) { onCloseGuide() }
     val snackbarHostState = remember { SnackbarHostState() }
     SignKoreanScaffold(snackbarHostState = snackbarHostState) { contentPadding ->
-        ResponsiveScreen(modifier = Modifier.padding(contentPadding)) {
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
             LearningScreen(
                 uiState = uiState,
                 onBack = onBack,
@@ -229,7 +259,7 @@ private fun LearningDestination(
                 onToggleFavorite = onToggleFavorite,
                 onPlayPronunciation = onPlayPronunciation,
                 onCloseGuide = onCloseGuide,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxSize(),
             )
         }
     }

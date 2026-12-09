@@ -63,7 +63,7 @@ class HomeViewModel @Inject constructor(
     fun continueLearning(onReady: (SessionId) -> Unit) {
         viewModelScope.launch {
             try {
-                val state = resumeSession()
+                val state = withContext(Dispatchers.IO) { resumeSession() }
                 if (state != null) onReady(state.session.id) else refresh()
             } catch (cancellation: CancellationException) {
                 throw cancellation
@@ -77,12 +77,13 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = HomeUiState.Loading
             try {
-                withContext(Dispatchers.IO) {
+                val summary = withContext(Dispatchers.IO) {
                     val cardCount = loadCatalog().cards.size
                     val favoriteCount = listFavorites().size
                     val canResume = resumeSession() != null
-                    _uiState.value = HomeUiState.Ready(cardCount, favoriteCount, canResume)
+                    HomeUiState.Ready(cardCount, favoriteCount, canResume)
                 }
+                _uiState.value = summary
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: Exception) {
