@@ -1,0 +1,26 @@
+{
+  "phase": 27,
+  "locale": "en",
+  "cards": [
+    {"id":"extra-44","koreanText":"안암","label":"Anam Station","context":"This stop on Line 6 is close to Korea University and the lively student neighborhood around campus."},
+    {"id":"extra-45","koreanText":"장한평","label":"Janghanpyeong Station","context":"The station serves eastern Seoul’s Janghanpyeong area, known for its large used-car market."},
+    {"id":"extra-46","koreanText":"동대문역사문화공원","label":"Dongdaemun History & Culture Park Station","context":"Look for this long station name to reach Dongdaemun Design Plaza, fashion markets, and nearby historic sites."},
+    {"id":"extra-47","koreanText":"광명사거리","label":"Gwangmyeongsageori Station","context":"This Line 7 stop is a useful landmark for Gwangmyeong Traditional Market and the surrounding shopping streets."},
+    {"id":"extra-48","koreanText":"동묘앞","label":"Dongmyo Station","context":"This station name points to Dongmyo Shrine and its well-known secondhand market in central Seoul."},
+    {"id":"extra-49","koreanText":"금호","label":"Geumho Station","context":"This Line 3 name identifies a stop in the hilly residential neighborhood of Geumho-dong."},
+    {"id":"extra-50","koreanText":"화랑대","label":"Hwarangdae Station","context":"The station is near the former Hwarangdae rail stop, now part of a popular walking trail and railway park."},
+    {"id":"extra-51","koreanText":"상수","label":"Sangsu Station","context":"Use this Line 6 stop for the cafés, small venues, and nightlife around the Hongdae area."},
+    {"id":"extra-52","koreanText":"미아사거리","label":"Mia Sageori Station","context":"This Line 4 station serves a busy shopping and dining area in northern Seoul."},
+    {"id":"extra-53","koreanText":"마포","label":"Mapo Station","context":"The Line 5 stop is handy for Mapo’s riverside hotels, restaurants, and business district."},
+    {"id":"extra-54","koreanText":"거여","label":"Geoyeo Station","context":"This Line 5 station name identifies a stop in Songpa, in southeastern Seoul."},
+    {"id":"extra-55","koreanText":"광나루","label":"Gwangnaru Station","context":"Follow this Line 5 name for Gwangnaru Hangang Park and the nearby riverside paths."},
+    {"id":"extra-56","koreanText":"신답","label":"Sindap Station","context":"This small stop on Line 2’s Seongsu branch serves the Sindap area near Cheonggyecheon Stream."},
+    {"id":"extra-57","koreanText":"둔촌동","label":"Dunchon-dong Station","context":"The station serves a residential part of Gangdong, in eastern Seoul."},
+    {"id":"extra-58","koreanText":"수유","label":"Suyu Station","context":"This Line 4 name is useful for Suyu’s traditional market streets and bus connections toward Bukhansan."},
+    {"id":"extra-59","koreanText":"을지로입구","label":"Euljiro 1-ga Station","context":"This central stop on Line 2 is close to Myeongdong, the Lotte department store, and major office streets."},
+    {"id":"extra-60","koreanText":"응암","label":"Eungam Station","context":"Look for this Line 6 station name at the start of the line’s one-way loop through northwest Seoul."},
+    {"id":"extra-61","koreanText":"구로디지털단지","label":"Guro Digital Complex Station","context":"This Line 2 stop is a convenient sign to recognize for the offices and restaurants in Guro’s digital business district."},
+    {"id":"extra-62","koreanText":"혜화","label":"Hyehwa Station","context":"The station is the main subway stop for Daehangno, known for its small theaters and university arts scene."},
+    {"id":"extra-63","koreanText":"종각","label":"Jonggak Station","context":"This Line 1 name marks a central Seoul stop near Bosingak Bell and the shops along Jongno."}
+  ]
+}

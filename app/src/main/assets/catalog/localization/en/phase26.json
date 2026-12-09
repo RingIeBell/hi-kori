@@ -1,0 +1,26 @@
+{
+  "phase": 26,
+  "locale": "en",
+  "cards": [
+    {"id":"extra-24","koreanText":"신림","label":"Sillim Station","context":"This Line 2 station name is useful for Sillim’s busy restaurant streets and nearby Seoul National University."},
+    {"id":"extra-25","koreanText":"애오개","label":"Aeogae Station","context":"Read this name on Line 5 signs for Aeogae, a stop between the Mapo and Ahyeon neighborhoods."},
+    {"id":"extra-26","koreanText":"연신내","label":"Yeonsinnae Station","context":"This station serves as a convenient transfer between Seoul Subway Lines 3 and 6 in Eunpyeong."},
+    {"id":"extra-27","koreanText":"선유도","label":"Seonyudo Station","context":"Use this Line 9 stop for Seonyudo Park, a former water treatment site turned into a riverside park."},
+    {"id":"extra-28","koreanText":"용답","label":"Yongdap Station","context":"This name marks a stop on the Seongsu branch of Line 2 in eastern Seoul."},
+    {"id":"extra-29","koreanText":"태릉입구","label":"Taereungipgu Station","context":"Recognize this transfer station on Lines 6 and 7 when traveling to northeast Seoul."},
+    {"id":"extra-30","koreanText":"길음","label":"Gireum Station","context":"This Line 4 station name identifies a stop in Seongbuk, a residential area in northern Seoul."},
+    {"id":"extra-31","koreanText":"디지털미디어시티","label":"Digital Media City Station","context":"Look for this name when changing among Line 6, the Airport Railroad, and the Gyeongui-Jungang Line."},
+    {"id":"extra-32","koreanText":"독바위","label":"Dokbawi Station","context":"This Line 6 stop is a useful name to recognize when exploring Bukhansan’s foothills in Eunpyeong."},
+    {"id":"extra-33","koreanText":"강변","label":"Gangbyeon Station","context":"This Line 2 station connects with the East Seoul Bus Terminal for intercity bus trips."},
+    {"id":"extra-34","koreanText":"서울","label":"Seoul Station","context":"The name marks a major rail and subway hub for city trains, the airport railroad, and high-speed KTX services."},
+    {"id":"extra-35","koreanText":"구로","label":"Guro Station","context":"This Line 1 stop serves Guro, a district in southwestern Seoul with shopping and business areas."},
+    {"id":"extra-36","koreanText":"세류","label":"Seryu Station","context":"Find this station name on Line 1 when traveling through the southern part of Suwon."},
+    {"id":"extra-37","koreanText":"매봉","label":"Maebong Station","context":"This Line 3 stop is a handy name to spot for the residential Dogok-dong area in southern Seoul."},
+    {"id":"extra-38","koreanText":"면목","label":"Myeonmok Station","context":"Follow this Line 7 station name for Myeonmok-dong, a neighborhood in northeastern Seoul."},
+    {"id":"extra-39","koreanText":"녹천","label":"Nokcheon Station","context":"This Line 1 stop serves the Wolgye-dong area in northern Seoul."},
+    {"id":"extra-40","koreanText":"시청","label":"City Hall Station","context":"This central Seoul station is served by Lines 1 and 2 and is close to Deoksugung Palace."},
+    {"id":"extra-41","koreanText":"종로5가","label":"Jongno 5-ga Station","context":"This Line 1 stop is a useful landmark for Gwangjang Market and the traditional shops along Jongno."},
+    {"id":"extra-42","koreanText":"상봉","label":"Sangbong Station","context":"This northern Seoul station connects subway and regional rail services, including the Gyeongui-Jungang Line."},
+    {"id":"extra-43","koreanText":"석계","label":"Seokgye Station","context":"This transfer point between Lines 1 and 6 serves the Seokgye area near the boundary of Nowon and Seongbuk."}
+  ]
+}

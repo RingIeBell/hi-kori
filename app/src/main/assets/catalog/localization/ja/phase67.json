@@ -1,0 +1,131 @@
+{
+  "locale": "ja",
+  "cards": [
+    {
+      "id": "busan-haeundae-station",
+      "koreanText": "해운대역",
+      "label": "海雲台駅",
+      "context": "釜山地下鉄で海雲台エリアへ行くときに利用する駅です。"
+    },
+    {
+      "id": "busan-jagalchi-station",
+      "koreanText": "자갈치역",
+      "label": "チャガルチ駅",
+      "context": "釜山のチャガルチ市場エリアへ行くときに利用する駅です。"
+    },
+    {
+      "id": "busan-hadan-station",
+      "koreanText": "하단역",
+      "label": "ハダン駅",
+      "context": "釜山西部を移動するときに見かける駅名です。"
+    },
+    {
+      "id": "busan-gwangalli-beach",
+      "koreanText": "국제금융센터·부산은행",
+      "label": "国際金融センター・釜山銀行駅",
+      "context": "釜山都市鉄道の駅名です。中央の点は二つの名称を区切っています。"
+    },
+    {
+      "id": "busan-swimming-prohibited",
+      "koreanText": "수영역",
+      "label": "水営駅",
+      "context": "釜山都市鉄道の駅名です。역は駅を意味します。"
+    },
+    {
+      "id": "busan-dwaeji-gukbap",
+      "koreanText": "서면역",
+      "label": "西面駅",
+      "context": "釜山中心部にある主要な地下鉄駅名です。"
+    },
+    {
+      "id": "jeju-olle-trail",
+      "koreanText": "올레길",
+      "label": "オルレ道",
+      "context": "済州のウォーキングコースです。青とオレンジの目印がルートを示します。"
+    },
+    {
+      "id": "jeju-olle-marker",
+      "koreanText": "올레 표식",
+      "label": "オルレの目印",
+      "context": "済州オルレのルートをたどるときに、この青とオレンジの目印を探します。"
+    },
+    {
+      "id": "jeju-black-pork",
+      "koreanText": "하이볼",
+      "label": "ハイボール",
+      "context": "済州のバーやカフェの看板で見かける飲み物の名前です。"
+    },
+    {
+      "id": "jeonju-hanok-village",
+      "koreanText": "전주한옥마을",
+      "label": "全州韓屋村",
+      "context": "観光地名です。한옥마을は伝統家屋が集まる村や街区を意味します。"
+    },
+    {
+      "id": "jeonju-bibimbap",
+      "koreanText": "모래내시장",
+      "label": "モレネ市場",
+      "context": "全州にある市場の入口看板です。시장は市場を意味します。"
+    },
+    {
+      "id": "jeonju-kongnamul-gukbap",
+      "koreanText": "전주역",
+      "label": "全州駅",
+      "context": "全州の主要な鉄道駅名です。역は駅を意味します。"
+    },
+    {
+      "id": "daejeon-government-complex-station",
+      "koreanText": "정부청사역",
+      "label": "政府庁舎駅",
+      "context": "大田都市鉄道の駅名です。역は駅を意味します。"
+    },
+    {
+      "id": "daejeon-sungsimdang",
+      "koreanText": "성심당",
+      "label": "ソンシムダン",
+      "context": "大田でよく知られるベーカリーです。店の看板で見かける名前です。"
+    },
+    {
+      "id": "daejeon-twigim-soboro",
+      "koreanText": "반석",
+      "label": "盤石駅",
+      "context": "大田都市鉄道1号線北側にある駅名です。"
+    },
+    {
+      "id": "jeju-tangerine",
+      "koreanText": "지질트레일",
+      "label": "地質トレイル",
+      "context": "済州の山房山・龍頭海岸にあるトレイル案内です。"
+    },
+    {
+      "id": "jeju-jeongbang-waterfall",
+      "koreanText": "정방폭포",
+      "label": "正房瀑布",
+      "context": "済州・西帰浦の正房瀑布にある案内板です。"
+    },
+    {
+      "id": "jeonju-station-weather",
+      "koreanText": "내일의 날씨",
+      "label": "明日の天気",
+      "context": "全州駅の外にある天気案内板です。"
+    },
+    {
+      "id": "jeonju-dongsan-station",
+      "koreanText": "동산",
+      "label": "東山",
+      "context": "全州駅のホーム案内に表示される隣駅名です。"
+    },
+    {
+      "id": "daejeon-daedeok-daero",
+      "koreanText": "대덕대로 577번길",
+      "label": "大徳大路577番通り",
+      "context": "大田の道路名標識です。번길は番号付きの脇道を示します。"
+    },
+    {
+      "id": "daejeon-city-hall-sign",
+      "koreanText": "대전광역시청",
+      "label": "大田広域市庁",
+      "context": "大田市役所の案内板にある名称です。"
+    }
+  ]
+}

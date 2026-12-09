@@ -1,0 +1,26 @@
+{
+  "phase": 25,
+  "locale": "en",
+  "cards": [
+    {"id":"extra-04","koreanText":"공릉","label":"Gongneung Station","context":"Read this station name on the platform signs when you are traveling on Seoul Subway Line 7 to Gongneung."},
+    {"id":"extra-05","koreanText":"가락시장","label":"Garak Market Station","context":"Use this subway stop for Garak Market, one of the largest wholesale and public markets in Seoul."},
+    {"id":"extra-06","koreanText":"신사","label":"Sinsa Station","context":"Recognize this name on Line 3 signs for Sinsa, a neighborhood known for Garosu-gil’s shops and cafés."},
+    {"id":"extra-07","koreanText":"강남","label":"Gangnam Station","context":"Follow this station name for Gangnam, a busy Seoul district with major shopping streets and office towers."},
+    {"id":"extra-08","koreanText":"종로3가","label":"Jongno 3-ga Station","context":"This station name appears across several subway lines near Insadong, traditional shops, and historic sites."},
+    {"id":"extra-09","koreanText":"석남","label":"Seoknam Station","context":"Look for this name on Incheon Subway signs when heading to Seoknam in the city’s western district."},
+    {"id":"extra-10","koreanText":"제천역","label":"Jecheon Station","context":"This railway station sign identifies Jecheon, a city in North Chungcheong Province and a gateway to nearby lakes and mountains."},
+    {"id":"extra-11","koreanText":"양산","label":"Yangsan Station","context":"The name marks a stop on Busan Metro Line 2 in Yangsan, a city just north of Busan."},
+    {"id":"extra-12","koreanText":"잠실","label":"Jamsil Station","context":"Use this station name for Lotte World, Lotte World Tower, and the nearby sports complex in eastern Seoul."},
+    {"id":"extra-13","koreanText":"신금호","label":"Singeumho Station","context":"This Line 5 station name helps you navigate the Geumho-dong area in central eastern Seoul."},
+    {"id":"extra-14","koreanText":"미아","label":"Mia Station","context":"Look for this name on Line 4 signs when traveling to the Mia neighborhood in northern Seoul."},
+    {"id":"extra-15","koreanText":"아현","label":"Ahyeon Station","context":"This Line 2 stop serves Ahyeon, between the central Seoul neighborhoods of City Hall and Hongdae."},
+    {"id":"extra-16","koreanText":"사당","label":"Sadang Station","context":"Recognize this major transfer station name on Lines 2 and 4 in southern Seoul."},
+    {"id":"extra-17","koreanText":"종합운동장","label":"Sports Complex Station","context":"This station name points to Seoul Sports Complex, home to Jamsil’s stadiums and large event venues."},
+    {"id":"extra-18","koreanText":"올림픽공원","label":"Olympic Park Station","context":"Follow this sign for Olympic Park, a large green space with museums, concert venues, and walking paths."},
+    {"id":"extra-19","koreanText":"녹번","label":"Nokbeon Station","context":"This Line 3 name identifies a stop in Eunpyeong, a residential district in northwest Seoul."},
+    {"id":"extra-20","koreanText":"용두","label":"Yongdu Station","context":"Read this station name on Line 2 when traveling around Yongdu-dong and nearby traditional markets."},
+    {"id":"extra-21","koreanText":"신도림","label":"Sindorim Station","context":"This busy transfer station name is useful when changing between Seoul Subway Lines 1 and 2."},
+    {"id":"extra-22","koreanText":"홍대입구","label":"Hongik University Station","context":"The station name for Hongdae appears on several lines; use it for the neighborhood’s nightlife and shopping streets."},
+    {"id":"extra-23","koreanText":"청량리","label":"Cheongnyangni Station","context":"This station name covers a major rail and subway hub, with trains connecting Seoul to destinations across Korea."}
+  ]
+}

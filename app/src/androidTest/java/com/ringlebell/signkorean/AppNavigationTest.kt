@@ -1,0 +1,310 @@
+package com.ringlebell.signkorean
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.Role
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class AppNavigationTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun launch_opensHomeDestination() {
+        completeOnboardingIfNeeded()
+        composeRule.onNodeWithText("Korea, one", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("home-start").assertIsDisplayed()
+    }
+
+    @Test
+    fun offlineLaunchShowsBundledDeckAndLocalSignImages() {
+        completeOnboardingIfNeeded()
+        composeRule.onNodeWithText("Your learning deck is ready offline.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertImageLoaded("current-card-image")
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("guide-korean-word").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("guide-korean-word").assertIsDisplayed()
+        composeRule.onNodeWithText("Sweet Korean pancake").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun selectingBusanStartsBusanCardsAndKeepsSharedCardsInDeck() {
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("home-region-busan").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("home-region-busan").performScrollTo().performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-known").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("1 / 19").assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+    }
+
+    @Test
+    fun replacementSignPhotosRenderOnTheirLearningCards() {
+        val replacementWords = setOf("호떡", "홍대입구역", "시장", "핫도그", "환전", "택시", "카페", "삼겹살", "치킨", "한복")
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        for (index in 1..17) {
+            val word = currentWord()
+            if (word in replacementWords) assertImageLoaded("current-card-image")
+            composeRule.onNodeWithTag("answer-known").performClick()
+            if (index < 17) {
+                val nextProgress = "${index + 1} / 96"
+                composeRule.waitUntil(10_000) {
+                    composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
+                }
+            }
+        }
+    }
+
+    @Test
+    fun homeActionsNavigateToFavoritesSettingsAndLearningDestinations() {
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
+        composeRule.onNodeWithText("Favorites").assertIsDisplayed()
+        composeRule.onNodeWithText("Back").performClick()
+
+        composeRule.onNodeWithContentDescription("Settings").performClick()
+        composeRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings-offline-content").performScrollTo().performClick()
+        composeRule.onNodeWithText("Offline content").assertIsDisplayed()
+        composeRule.onNodeWithText("Back").performClick()
+
+        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("호떡").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsOpensOfflineContentManagement() {
+        completeOnboardingIfNeeded()
+        composeRule.onNodeWithContentDescription("Settings").performClick()
+        composeRule.onNodeWithTag("settings-offline-content").performScrollTo().performClick()
+        composeRule.onNodeWithText("Offline content").assertIsDisplayed()
+    }
+
+    @Test
+    fun appearanceSelectionChangesAppThemeAndIsRestoredWhenSettingsReopens() {
+        completeOnboardingIfNeeded()
+        composeRule.onNodeWithContentDescription("Settings").performClick()
+        composeRule.onNodeWithTag("setting-theme-dark").performScrollTo().performClick()
+        composeRule.onNodeWithTag("setting-theme-dark").assertIsSelected()
+        composeRule.waitUntil(5_000) {
+            val window = composeRule.activity.window
+            val bars = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+            !bars.isAppearanceLightStatusBars && !bars.isAppearanceLightNavigationBars
+        }
+        composeRule.onNodeWithTag("setting-theme-dark").assertIsSelected()
+
+        composeRule.onNodeWithText("Back").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithContentDescription("Settings").performClick()
+        composeRule.onNodeWithTag("setting-theme-dark").performScrollTo().assertIsSelected()
+
+        composeRule.onNodeWithTag("setting-theme-light").performScrollTo().performClick()
+        composeRule.waitUntil(5_000) {
+            val window = composeRule.activity.window
+            val bars = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+            bars.isAppearanceLightStatusBars && bars.isAppearanceLightNavigationBars
+        }
+    }
+
+    @Test
+    fun notSureImmediatelyOpensWordGuideAndCanSaveFavoriteAndContinue() {
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Sweet Korean pancake").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithText("Sweet Korean pancake").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Add 호떡 to favorites").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("Remove 호떡 from favorites").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Next word").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("2 / 96").assertIsDisplayed()
+        composeRule.onNodeWithText("화장실").assertIsDisplayed()
+    }
+
+    @Test
+    fun closeButtonAndSystemBackReturnFromGuideToTheSameQuestion() {
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("close-word-guide").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("1 / 96").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
+        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+    }
+
+    @Test
+    fun fullRoundHasNinetySixDistinctCardsPersistsFavoriteAndCompletesAfterActivityRestart() {
+        completeOnboardingIfNeeded()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        val seenWords = linkedSetOf<String>()
+        seenWords += currentWord()
+        composeRule.onNodeWithTag("answer-not-sure").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("guide-favorite").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (composeRule.onAllNodesWithContentDescription("Add 호떡 to favorites").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithTag("guide-favorite").performClick()
+        }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("Remove 호떡 from favorites").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("guide-next-word").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        for (index in 2..96) {
+            seenWords += currentWord()
+            composeRule.onNodeWithTag("answer-known").performClick()
+            if (index < 96) {
+                val nextProgress = "${index + 1} / 96"
+                composeRule.waitUntil(10_000) {
+                    composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
+                }
+            }
+        }
+
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Round complete").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Known: 95").assertIsDisplayed()
+        org.junit.Assert.assertEquals("All 96 cards should be distinct", 96, seenWords.size)
+
+        composeRule.onNodeWithText("Return home").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("Favorites, 1 saved").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("favorite-vocab-01").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("favorite-vocab-01").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("favorite-detail-korean").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("favorite-detail-korean").assertIsDisplayed()
+        assertImageLoaded("favorite-detail-image")
+        composeRule.onNodeWithTag("favorite-detail-meaning").assertIsDisplayed()
+    }
+
+    private fun completeOnboardingIfNeeded() {
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (composeRule.onAllNodesWithTag("onboarding-continue").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithTag("onboarding-language-en").performClick()
+            composeRule.onNodeWithTag("onboarding-continue").performClick()
+            composeRule.waitUntil(10_000) {
+                composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
+            }
+        }
+    }
+
+    private fun currentWord(): String = composeRule.onNodeWithTag("current-word")
+        .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+
+    private fun assertImageLoaded(tag: String) {
+        val node = composeRule.onNodeWithTag(tag)
+        composeRule.waitUntil(10_000) {
+            runCatching {
+                node.fetchSemanticsNode().config[SemanticsProperties.Role] == Role.Image
+            }.getOrDefault(false)
+        }
+        node.assertIsDisplayed()
+        assertEquals(
+            "Expected $tag to contain a decoded image, not the placeholder surface",
+            Role.Image,
+            node.fetchSemanticsNode().config[SemanticsProperties.Role],
+        )
+    }
+}

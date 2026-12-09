@@ -1,0 +1,131 @@
+{
+  "locale": "en",
+  "cards": [
+    {
+      "id": "busan-haeundae-station",
+      "koreanText": "해운대역",
+      "label": "Haeundae Station",
+      "context": "A Busan Metro station for reaching the Haeundae area."
+    },
+    {
+      "id": "busan-jagalchi-station",
+      "koreanText": "자갈치역",
+      "label": "Jagalchi Station",
+      "context": "The station name used for the Jagalchi Market area in Busan."
+    },
+    {
+      "id": "busan-hadan-station",
+      "koreanText": "하단역",
+      "label": "Hadan Station",
+      "context": "A station name you may see when traveling in western Busan."
+    },
+    {
+      "id": "busan-gwangalli-beach",
+      "koreanText": "국제금융센터·부산은행",
+      "label": "International Finance Center · Busan Bank Station",
+      "context": "A Busan Metro station name. The centered dot separates the two names used for this stop."
+    },
+    {
+      "id": "busan-swimming-prohibited",
+      "koreanText": "수영역",
+      "label": "Suyeong Station",
+      "context": "A Busan Metro station name. 역 means station."
+    },
+    {
+      "id": "busan-dwaeji-gukbap",
+      "koreanText": "서면역",
+      "label": "Seomyeon Station",
+      "context": "A major Busan Metro station name in the city center."
+    },
+    {
+      "id": "jeju-olle-trail",
+      "koreanText": "올레길",
+      "label": "Olle Trail",
+      "context": "A walking trail network on Jeju; blue and orange markers help identify the route."
+    },
+    {
+      "id": "jeju-olle-marker",
+      "koreanText": "올레 표식",
+      "label": "Olle trail marker",
+      "context": "Look for these blue and orange markers when following a Jeju Olle route."
+    },
+    {
+      "id": "jeju-black-pork",
+      "koreanText": "하이볼",
+      "label": "Highball",
+      "context": "A drink name you may find on bar and café signs around Jeju."
+    },
+    {
+      "id": "jeonju-hanok-village",
+      "koreanText": "전주한옥마을",
+      "label": "Jeonju Hanok Village",
+      "context": "A destination name. 한옥마을 means a village or neighborhood known for traditional Korean houses."
+    },
+    {
+      "id": "jeonju-bibimbap",
+      "koreanText": "모래내시장",
+      "label": "Moraenae Market",
+      "context": "A market entrance sign in Jeonju. 시장 means market."
+    },
+    {
+      "id": "jeonju-kongnamul-gukbap",
+      "koreanText": "전주역",
+      "label": "Jeonju Station",
+      "context": "The main railway station name in Jeonju. 역 means station."
+    },
+    {
+      "id": "daejeon-government-complex-station",
+      "koreanText": "정부청사역",
+      "label": "Government Complex Daejeon Station",
+      "context": "A Daejeon Metro station name; 역 means station."
+    },
+    {
+      "id": "daejeon-sungsimdang",
+      "koreanText": "성심당",
+      "label": "Seongsimdang",
+      "context": "A well-known bakery in Daejeon. Its name is useful to recognize on shop signs."
+    },
+    {
+      "id": "daejeon-twigim-soboro",
+      "koreanText": "반석",
+      "label": "Banseok Station",
+      "context": "A Daejeon Metro station name near the northern end of Line 1."
+    },
+    {
+      "id": "jeju-tangerine",
+      "koreanText": "지질트레일",
+      "label": "Geopark trail",
+      "context": "A trail-direction sign at Sanbangsan and Yongmeori on Jeju."
+    },
+    {
+      "id": "jeju-jeongbang-waterfall",
+      "koreanText": "정방폭포",
+      "label": "Jeongbang Waterfall",
+      "context": "A direction and map sign at Jeongbang Waterfall in Seogwipo, Jeju."
+    },
+    {
+      "id": "jeonju-station-weather",
+      "koreanText": "내일의 날씨",
+      "label": "Tomorrow's weather",
+      "context": "A weather information board photographed outside Jeonju Station."
+    },
+    {
+      "id": "jeonju-dongsan-station",
+      "koreanText": "동산",
+      "label": "Dongsan",
+      "context": "The neighboring station name shown on the Jeonju railway platform sign."
+    },
+    {
+      "id": "daejeon-daedeok-daero",
+      "koreanText": "대덕대로 577번길",
+      "label": "Daedeok-daero 577beon-gil",
+      "context": "A Daejeon street-name sign. 번길 identifies a numbered side street."
+    },
+    {
+      "id": "daejeon-city-hall-sign",
+      "koreanText": "대전광역시청",
+      "label": "Daejeon Metropolitan City Hall",
+      "context": "The name on Daejeon's city hall sign."
+    }
+  ]
+}
