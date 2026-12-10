@@ -203,7 +203,8 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithTag("close-word-guide").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("1 / 101").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isEmpty() &&
+                composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
@@ -211,7 +212,8 @@ class AppNavigationTest {
         }
         composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isEmpty() &&
+                composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("1 / 101").assertIsDisplayed()
         composeRule.onNodeWithTag("current-word").assertTextEquals(word)
