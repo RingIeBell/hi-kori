@@ -55,11 +55,11 @@ class Phase61PerformanceTest {
         try {
             composeRule.onNodeWithTag("home-start").performScrollTo().performClick()
             composeRule.waitUntil(10_000) {
-                composeRule.onAllNodesWithText("1 / 96").fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithText("1 / 101").fetchSemanticsNodes().isNotEmpty()
             }
             composeRule.onNodeWithTag("answer-known").performClick()
             composeRule.waitUntil(10_000) {
-                composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithText("2 / 101").fetchSemanticsNodes().isNotEmpty()
             }
         } finally {
             composeRule.runOnUiThread { StrictMode.setThreadPolicy(previousPolicy) }

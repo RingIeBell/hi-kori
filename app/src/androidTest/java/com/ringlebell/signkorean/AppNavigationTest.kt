@@ -76,15 +76,15 @@ class AppNavigationTest {
         }
 
         val checkedWords = mutableSetOf<String>()
-        for (index in 1..96) {
+        for (index in 1..101) {
             val word = currentWord()
             if (word in replacementWords) {
                 assertImageLoaded("current-card-image")
                 checkedWords += word
             }
             composeRule.onNodeWithTag("answer-known").performClick()
-            if (index < 96) {
-                val nextProgress = "${index + 1} / 96"
+            if (index < 101) {
+                val nextProgress = "${index + 1} / 101"
                 composeRule.waitUntil(10_000) {
                     composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
                 }
@@ -108,14 +108,14 @@ class AppNavigationTest {
         composeRule.onNodeWithTag("settings-offline-content").performScrollTo().performClick()
         composeRule.onNodeWithText("Offline content").assertIsDisplayed()
         composeRule.onNodeWithText("Back").performClick()
-        composeRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeRule.onNodeWithText("Settings").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Back").performClick()
         composeRule.waitUntil(10_000) { composeRule.onAllNodesWithTag("home-start").fetchSemanticsNodes().isNotEmpty() }
         startLearning()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("current-word").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
+        composeRule.onNodeWithText("1 / 101").assertIsDisplayed()
         composeRule.onNodeWithTag("current-word").assertIsDisplayed()
     }
 
@@ -180,9 +180,9 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithText("Next word").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("2 / 101").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("2 / 96").assertIsDisplayed()
+        composeRule.onNodeWithText("2 / 101").assertIsDisplayed()
         composeRule.onNodeWithTag("current-word").assertIsDisplayed()
     }
 
@@ -203,7 +203,7 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithTag("close-word-guide").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("1 / 96").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("1 / 101").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
@@ -213,12 +213,12 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
+        composeRule.onNodeWithText("1 / 101").assertIsDisplayed()
         composeRule.onNodeWithTag("current-word").assertTextEquals(word)
     }
 
     @Test
-    fun fullRoundHasNinetySixDistinctCardsPersistsFavoriteAndCompletesAfterActivityRestart() {
+    fun fullRoundHasOneHundredOneDistinctCardsPersistsFavoriteAndCompletesAfterActivityRestart() {
         completeOnboardingIfNeeded()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
@@ -243,20 +243,20 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithTag("guide-next-word").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("2 / 101").fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.activityRule.scenario.recreate()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("2 / 101").fetchSemanticsNodes().isNotEmpty()
         }
 
-        for (index in 2..96) {
+        for (index in 2..101) {
             val word = currentWord()
         seenWords += word
             composeRule.onNodeWithTag("answer-known").performClick()
-            if (index < 96) {
-                val nextProgress = "${index + 1} / 96"
+            if (index < 101) {
+                val nextProgress = "${index + 1} / 101"
                 composeRule.waitUntil(10_000) {
                     composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
                 }
@@ -266,8 +266,8 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Round complete").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Known: 95").assertIsDisplayed()
-        org.junit.Assert.assertEquals("All 96 cards should be distinct", 96, seenWords.size)
+        composeRule.onNodeWithText("Known: 100").assertIsDisplayed()
+        org.junit.Assert.assertEquals("All 101 cards should be distinct", 101, seenWords.size)
 
         composeRule.onNodeWithText("Return home").performClick()
         composeRule.waitUntil(10_000) {
