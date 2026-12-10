@@ -1,6 +1,7 @@
 package com.ringlebell.signkorean
 
 import android.os.StrictMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -31,6 +32,10 @@ class Phase61PerformanceTest {
                 composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
             }
         }
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("home-start").fetchSemanticsNodes().firstOrNull()
+                ?.config?.contains(SemanticsProperties.Disabled) == false
+        }
         val violations = CopyOnWriteArrayList<String>()
         lateinit var previousPolicy: StrictMode.ThreadPolicy
         composeRule.runOnUiThread {
@@ -48,7 +53,7 @@ class Phase61PerformanceTest {
         }
 
         try {
-            composeRule.onNodeWithText("Learn all signs").performScrollTo().performClick()
+            composeRule.onNodeWithTag("home-start").performScrollTo().performClick()
             composeRule.waitUntil(10_000) {
                 composeRule.onAllNodesWithText("1 / 96").fetchSemanticsNodes().isNotEmpty()
             }

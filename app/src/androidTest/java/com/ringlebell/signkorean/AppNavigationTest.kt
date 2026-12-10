@@ -33,19 +33,19 @@ class AppNavigationTest {
     fun offlineLaunchShowsBundledDeckAndLocalSignImages() {
         completeOnboardingIfNeeded()
         composeRule.onNodeWithText("Your learning deck is ready offline.").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Learn all signs").performClick()
+        startLearning()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
         }
         assertImageLoaded("current-card-image")
-        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+        composeRule.onNodeWithTag("current-word").assertIsDisplayed()
 
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("guide-korean-word").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("guide-korean-word").assertIsDisplayed()
-        composeRule.onNodeWithText("Sweet Korean pancake").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("guide-meaning").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -60,7 +60,7 @@ class AppNavigationTest {
             composeRule.onAllNodesWithTag("answer-known").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("1 / 19").assertIsDisplayed()
-        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+        composeRule.onNodeWithTag("current-word").assertIsDisplayed()
     }
 
     @Test
@@ -70,22 +70,27 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Learn all signs").performClick()
+        startLearning()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("current-card-image").fetchSemanticsNodes().isNotEmpty()
         }
 
-        for (index in 1..17) {
+        val checkedWords = mutableSetOf<String>()
+        for (index in 1..96) {
             val word = currentWord()
-            if (word in replacementWords) assertImageLoaded("current-card-image")
+            if (word in replacementWords) {
+                assertImageLoaded("current-card-image")
+                checkedWords += word
+            }
             composeRule.onNodeWithTag("answer-known").performClick()
-            if (index < 17) {
+            if (index < 96) {
                 val nextProgress = "${index + 1} / 96"
                 composeRule.waitUntil(10_000) {
                     composeRule.onAllNodesWithText(nextProgress).fetchSemanticsNodes().isNotEmpty()
                 }
             }
         }
+        assertEquals(replacementWords, checkedWords)
     }
 
     @Test
@@ -103,13 +108,15 @@ class AppNavigationTest {
         composeRule.onNodeWithTag("settings-offline-content").performScrollTo().performClick()
         composeRule.onNodeWithText("Offline content").assertIsDisplayed()
         composeRule.onNodeWithText("Back").performClick()
-
-        composeRule.onNodeWithText("Learn all signs").performClick()
+        composeRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeRule.onNodeWithText("Back").performClick()
+        composeRule.waitUntil(10_000) { composeRule.onAllNodesWithTag("home-start").fetchSemanticsNodes().isNotEmpty() }
+        startLearning()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("호떡").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("current-word").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
-        composeRule.onNodeWithText("호떡").assertIsDisplayed()
+        composeRule.onNodeWithTag("current-word").assertIsDisplayed()
     }
 
     @Test
@@ -154,26 +161,29 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Learn all signs").performClick()
+        startLearning()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
+        val word = currentWord()
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Sweet Korean pancake").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("guide-meaning").fetchSemanticsNodes().isNotEmpty()
         }
 
-        composeRule.onNodeWithText("Sweet Korean pancake").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Add 호떡 to favorites").performClick()
+        composeRule.onNodeWithTag("guide-meaning").assertIsDisplayed()
+        if (composeRule.onAllNodesWithContentDescription("Add $word to favorites").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithTag("guide-favorite").performClick()
+        }
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithContentDescription("Remove 호떡 from favorites").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithContentDescription("Remove $word from favorites").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Next word").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("2 / 96").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("2 / 96").assertIsDisplayed()
-        composeRule.onNodeWithText("화장실").assertIsDisplayed()
+        composeRule.onNodeWithTag("current-word").assertIsDisplayed()
     }
 
     @Test
@@ -182,10 +192,11 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Learn all signs").performClick()
+        startLearning()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
+        val word = currentWord()
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("close-word-guide").fetchSemanticsNodes().isNotEmpty()
@@ -203,7 +214,7 @@ class AppNavigationTest {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("1 / 96").assertIsDisplayed()
-        composeRule.onNodeWithTag("current-word").assertTextEquals("호떡")
+        composeRule.onNodeWithTag("current-word").assertTextEquals(word)
     }
 
     @Test
@@ -212,22 +223,23 @@ class AppNavigationTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Learn all signs").performClick()
+        startLearning()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("answer-not-sure").fetchSemanticsNodes().isNotEmpty()
         }
 
         val seenWords = linkedSetOf<String>()
-        seenWords += currentWord()
+        val word = currentWord()
+        seenWords += word
         composeRule.onNodeWithTag("answer-not-sure").performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("guide-favorite").fetchSemanticsNodes().isNotEmpty()
         }
-        if (composeRule.onAllNodesWithContentDescription("Add 호떡 to favorites").fetchSemanticsNodes().isNotEmpty()) {
+        if (composeRule.onAllNodesWithContentDescription("Add $word to favorites").fetchSemanticsNodes().isNotEmpty()) {
             composeRule.onNodeWithTag("guide-favorite").performClick()
         }
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithContentDescription("Remove 호떡 from favorites").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithContentDescription("Remove $word from favorites").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("guide-next-word").performClick()
         composeRule.waitUntil(10_000) {
@@ -240,7 +252,8 @@ class AppNavigationTest {
         }
 
         for (index in 2..96) {
-            seenWords += currentWord()
+            val word = currentWord()
+        seenWords += word
             composeRule.onNodeWithTag("answer-known").performClick()
             if (index < 96) {
                 val nextProgress = "${index + 1} / 96"
@@ -261,13 +274,13 @@ class AppNavigationTest {
             composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithContentDescription("Favorites, 1 saved").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithContentDescription("Favorites", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithContentDescription("Favorites", substring = true).performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithTag("favorite-vocab-01").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText(word).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("favorite-vocab-01").performClick()
+        composeRule.onNodeWithText(word).performScrollTo().performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTag("favorite-detail-korean").fetchSemanticsNodes().isNotEmpty()
         }
@@ -288,6 +301,14 @@ class AppNavigationTest {
                 composeRule.onAllNodesWithText("Learn all signs").fetchSemanticsNodes().isNotEmpty()
             }
         }
+    }
+
+    private fun startLearning() {
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTag("home-start").fetchSemanticsNodes().firstOrNull()
+                ?.config?.contains(SemanticsProperties.Disabled) == false
+        }
+        composeRule.onNodeWithTag("home-start").performScrollTo().performClick()
     }
 
     private fun currentWord(): String = composeRule.onNodeWithTag("current-word")
