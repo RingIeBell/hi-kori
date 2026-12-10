@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -134,6 +135,9 @@ class JapaneseLocalizationScreenTest {
             }
         }
 
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithContentDescription("撮影した看板の写真").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithContentDescription("撮影した看板の写真").performClick()
         composeRule.onNodeWithText("この看板の\nメモ").assertIsDisplayed()
         composeRule.onNodeWithText("メモを保存").assertIsDisplayed()
